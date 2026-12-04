@@ -80,6 +80,11 @@ public class PipelineOrchestrator {
     private static final int DEBATE_EXPECTED_TOKENS = 600;
 
     /**
+     * 单次 delta 推送的最小字符数，避免逐 token 刷屏。
+     */
+    private static final int DELTA_BATCH_CHARS = 60;
+
+    /**
      * 数值校验失败的降级原因。
      */
     private static final String REASON_NUMERIC_MISMATCH = "NUMERIC_MISMATCH";
@@ -281,9 +286,21 @@ public class PipelineOrchestrator {
         }
         //流式生成报告，失败转为降级
         ParsedReport parsed;
+        StringBuilder deltaBuffer = new StringBuilder();
         try {
-            String raw = supervisorExecutor.synthesize(company, views, debate, priceRange, budget,
-                    text -> session.send(SseEventType.DELTA, new DeltaEvent(taskId, text)));
+            String raw = supervisorExecutor.synthesize(company, views, debate, priceRange, budget, text -> {
+                //按字符数合批推送，减少帧数
+                deltaBuffer.append(text);
+                if (deltaBuffer.length() >= DELTA_BATCH_CHARS) {
+                    session.send(SseEventType.DELTA, new DeltaEvent(taskId, deltaBuffer.toString()));
+                    deltaBuffer.setLength(0);
+                }
+            });
+            //推送剩余不足一批的内容
+            if (deltaBuffer.length() > 0) {
+                session.send(SseEventType.DELTA, new DeltaEvent(taskId, deltaBuffer.toString()));
+                deltaBuffer.setLength(0);
+            }
             parsed = supervisorOutputParser.parse(raw);
             //数值校验，不通过时修正一次
             ValidationResult validation = reportValidator.validate(parsed.markdown(), company, views, debate,

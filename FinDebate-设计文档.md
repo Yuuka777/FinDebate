@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | :--- | :--- |
-| 文档版本 | D1.20（对应 PRD V1.1） |
+| 文档版本 | D1.21（对应 PRD V1.1） |
 | 编写日期 | 2026-11-30 |
 | 技术栈 | Spring Boot 3.5.16 / Java 21 / LangChain4j 1.24.x / MySQL 8.0 / Redis 8.x / Vue 3 + Element Plus |
 | 文档定位 | 开发唯一依据。PRD 未定义的部分以本文档为准；本文档与 PRD 冲突时，先改本文档并登记到第 2 章体检表，再写代码 |
@@ -145,6 +145,7 @@
 | R16 | 降级矩阵落地 | 主管预算不足/调用失败拼模板报告，部分视角缺失标记降级，四视角全失败才置 `FAILED`；所有分支共用 `completeTask` 出口 |
 | R17 | 任务删除与列表交互调整 | 新增物理删除（主表 + 三张关联表，事务内完成，执行中拒绝）；历史列表去掉与「查看」重复的「查看报告」；从历史进入详情时左侧菜单保持「历史任务」 |
 | R18 | 详情返回与任务重命名 | 顶栏加左箭头（仅从历史进入时显示）返回列表；任务名右侧加铅笔图标，弹窗改名，确认后即时生效并持久化 |
+| R19 | 剩余收尾项落地 | 流程轨道接真实阶段；单视角试跑明确标注不计入进度；历史支持按任务名模糊搜索；主管正文按 60 字符合批推送（实测 180 帧降到 12 帧） |
 
 ---
 
@@ -296,7 +297,7 @@ findebate/
         ├── api/                       # request.js（axios 实例 + 统一错误处理）、analysis.js、company.js
         ├── composables/               # useAnalysisStream.js（SSE 帧解析，流水线接入时新增）
         ├── views/                     # AnalysisView.vue、HistoryView.vue
-        └── components/                # TaskStatusTag、PendingTrack、PendingPanel；接入流水线后补 PerspectiveCard、DebatePanel、ReportPanel
+        └── components/                # TaskStatusTag、PipelineTrack、PendingPanel、ReportPanel、UsageDrawer
 ```
 
 `findebate-server/` 与 `findebate-web/` 是彼此独立的两个工程根目录：Maven 命令在 `findebate-server/` 下执行，npm 命令在 `findebate-web/` 下执行，仓库根只放 README、设计文档、`.gitignore` 与 `docker-compose.yml`。后端不拆 `common`/`biz` 多模块，包内分层已足够；前端与后端只通过第 10 章的接口契约耦合，不共享代码、不做服务端模板渲染。
@@ -1117,7 +1118,7 @@ if (stage == RESEARCH && perspectiveUsed + estimate + expected > perPerspective 
 | GET | `/api/v1/analysis/tasks/{id}` | — | `TaskVO` |
 | DELETE | `/api/v1/analysis/tasks/{id}` | — | 物理删除任务与其视角/辩论/台账记录；执行中返回 409 `TASK_ALREADY_RUNNING` |
 | PUT | `/api/v1/analysis/tasks/{id}/name` | `{ "taskName": "茅台 十二月复盘" }` | 更新后的 `TaskVO`；空名或超长返回 400 |
-| GET | `/api/v1/analysis/tasks` | `companyCode?`、`status?`、`page=1`、`size=10`（上限 50） | `PageVO`：`{ total, page, size, list: TaskVO[] }` |
+| GET | `/api/v1/analysis/tasks` | `companyCode?`、`taskName?`（模糊）、`status?`、`page=1`、`size=10`（上限 50） | `PageVO`：`{ total, page, size, list: TaskVO[] }` |
 | POST | `/api/v1/analysis/tasks/{id}/perspectives/{perspective}` | `perspective` 取 `BUSINESS` / `VALUATION` / `RISK` / `LONG_TERM` | `PerspectiveVO` |
 | GET | `/api/v1/analysis/tasks/{id}/perspectives` | — | `PerspectiveVO[]`，回显已保存结果 |
 | GET | `/api/v1/analysis/tasks/{id}/debate` | — | `DebateVO`：焦点、多空论据；未触发时 `triggered=false` |
@@ -1349,12 +1350,12 @@ while (true) {
 
 ### 12.7 未实现功能的视觉规范
 
-当前流水线、SSE、报告接口尚未接入，前端对应位置按以下规范呈现，接入真实能力后只替换内容，不改容器尺寸与位置。
+流水线与 SSE 已接入，以下规范用于「报告尚未生成」「任务未开始」等过渡态，以及后续新增能力时的统一占位样式。
 
 | 状态 | 用途 | 视觉 | 交互 |
 | :--- | :--- | :--- | :--- |
 | `PENDING` 面板 | 整块功能未接入（分析结果、辩论区） | 白色面板 + 区块标题 + 右上角 `PENDING` 描边徽标 + 斜纹虚线区（近黑 5%） | 不响应点击，`aria-hidden` |
-| 轨道占位 | 流水线阶段（RESEARCH → DEBATE → SYNTHESIZE → REPORT） | 纵向空心节点 + 发丝连线，阶段代码用等宽字 | 无；接入后节点按阶段填充为红色，已完成阶段打勾文字 |
+| 流程轨道 | 流水线阶段（RESEARCH → DEBATE → SYNTHESIZE → REPORT） | 纵向节点 + 发丝连线；未开始空心、进行中红点脉冲、已完成实心、辩论未触发为虚线并标注「未触发辩论」 | 只读；状态来自任务 `status`，辩论节点额外看 `debate` 是否存在 |
 | 禁用按钮 | 入口已存在但功能未开放（启动分析、查看报告） | Element Plus 禁用态（灰底灰字），保持与真实按钮同尺寸 | 可聚焦，`el-tooltip` 一句说明原因 |
 | 空态 | 暂无数据（未创建任务） | 虚线描边面板 + 一句指引（不超过 20 字） | 无按钮 |
 | 加载态 | 请求中 | 表格用 `v-loading`，按钮用 loading 图标；不用全屏遮罩 | 不可重复提交 |
