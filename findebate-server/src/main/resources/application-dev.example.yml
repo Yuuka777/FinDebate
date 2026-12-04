@@ -1,0 +1,18 @@
+# 本机开发配置模板：复制为 application-dev.yml 后填入真实值
+# application-dev.yml 已被 .gitignore 排除，请勿提交真实账号与 Key
+spring:
+  datasource:
+    username: root
+    password: "your-mysql-password"
+  data:
+    redis:
+      # 本机 Redis 未设密码时保持空串
+      password: ""
+
+findebate:
+  llm:
+    # 模型服务（OpenAI 兼容接口）的密钥，必填
+    api-key: "sk-your-model-api-key"
+  vector:
+    # 向量检索默认关闭，未启用时留空即可
+    embedding-api-key: ""

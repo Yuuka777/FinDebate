@@ -1,0 +1,50 @@
+{
+  "code": "600276",
+  "name": "恒瑞医药",
+  "industry": "化学制药",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 45.51,
+    "sharesYi": 66.37,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 212.75,
+      "netProfitYi": 39.06,
+      "ocfYi": 12.65,
+      "equityYi": 378.24,
+      "totalDebtYi": 39.58,
+      "capexYi": null,
+      "grossMarginPct": 83.61,
+      "eps": 0.61
+    },
+    {
+      "year": 2023,
+      "revenueYi": 228.2,
+      "netProfitYi": 43.02,
+      "ocfYi": 76.44,
+      "equityYi": 404.66,
+      "totalDebtYi": 27.51,
+      "capexYi": null,
+      "grossMarginPct": 84.55,
+      "eps": 0.68
+    },
+    {
+      "year": 2024,
+      "revenueYi": 279.85,
+      "netProfitYi": 63.37,
+      "ocfYi": 74.23,
+      "equityYi": 455.2,
+      "totalDebtYi": 40.45,
+      "capexYi": null,
+      "grossMarginPct": 86.25,
+      "eps": 1.0
+    }
+  ],
+  "peers": [
+    "000333",
+    "600900"
+  ]
+}

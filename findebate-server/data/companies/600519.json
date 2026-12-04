@@ -1,0 +1,49 @@
+{
+  "code": "600519",
+  "name": "贵州茅台",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 1274.89,
+    "sharesYi": 12.5,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1241.0,
+      "netProfitYi": 627.17,
+      "ocfYi": 366.99,
+      "equityYi": 1974.8,
+      "totalDebtYi": 495.63,
+      "capexYi": null,
+      "grossMarginPct": 91.87,
+      "eps": 49.93
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1476.94,
+      "netProfitYi": 747.34,
+      "ocfYi": 665.93,
+      "equityYi": 2156.69,
+      "totalDebtYi": 490.43,
+      "capexYi": null,
+      "grossMarginPct": 91.96,
+      "eps": 59.49
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1708.99,
+      "netProfitYi": 862.28,
+      "ocfYi": 924.64,
+      "equityYi": 2331.06,
+      "totalDebtYi": 569.33,
+      "capexYi": null,
+      "grossMarginPct": 91.93,
+      "eps": 68.64
+    }
+  ],
+  "peers": [
+    "000858"
+  ]
+}

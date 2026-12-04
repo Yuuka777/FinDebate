@@ -1,0 +1,50 @@
+{
+  "code": "600036",
+  "name": "招商银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 42.8,
+    "sharesYi": 252.2,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 3447.83,
+      "netProfitYi": 1380.12,
+      "ocfYi": 5701.43,
+      "equityYi": 9455.03,
+      "totalDebtYi": 91846.74,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 5.26
+    },
+    {
+      "year": 2023,
+      "revenueYi": 3391.23,
+      "netProfitYi": 1466.02,
+      "ocfYi": 3577.53,
+      "equityYi": 10763.7,
+      "totalDebtYi": 99427.54,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 5.63
+    },
+    {
+      "year": 2024,
+      "revenueYi": 3374.88,
+      "netProfitYi": 1483.91,
+      "ocfYi": 4470.23,
+      "equityYi": 12260.14,
+      "totalDebtYi": 109185.61,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 5.66
+    }
+  ],
+  "peers": [
+    "000001",
+    "601318"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "code": "600900",
+  "name": "长江电力",
+  "industry": "电力行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 29.15,
+    "sharesYi": 244.68,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 688.63,
+      "netProfitYi": 237.26,
+      "ocfYi": 434.77,
+      "equityYi": 2276.73,
+      "totalDebtYi": 3224.36,
+      "capexYi": null,
+      "grossMarginPct": 57.13,
+      "eps": 0.97
+    },
+    {
+      "year": 2023,
+      "revenueYi": 781.44,
+      "netProfitYi": 272.45,
+      "ocfYi": 647.49,
+      "equityYi": 2014.53,
+      "totalDebtYi": 3603.98,
+      "capexYi": null,
+      "grossMarginPct": 57.82,
+      "eps": 1.11
+    },
+    {
+      "year": 2024,
+      "revenueYi": 844.92,
+      "netProfitYi": 324.96,
+      "ocfYi": 596.48,
+      "equityYi": 2103.49,
+      "totalDebtYi": 3445.01,
+      "capexYi": null,
+      "grossMarginPct": 59.13,
+      "eps": 1.33
+    }
+  ],
+  "peers": [
+    "000333",
+    "600276"
+  ]
+}

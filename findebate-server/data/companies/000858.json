@@ -1,0 +1,49 @@
+{
+  "code": "000858",
+  "name": "五粮液",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 70.46,
+    "sharesYi": 38.82,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 739.69,
+      "netProfitYi": 266.9,
+      "ocfYi": 244.31,
+      "equityYi": 1140.28,
+      "totalDebtYi": 361.25,
+      "capexYi": null,
+      "grossMarginPct": 75.42,
+      "eps": 6.88
+    },
+    {
+      "year": 2023,
+      "revenueYi": 832.72,
+      "netProfitYi": 302.11,
+      "ocfYi": 417.42,
+      "equityYi": 1295.58,
+      "totalDebtYi": 330.84,
+      "capexYi": null,
+      "grossMarginPct": 75.79,
+      "eps": 7.78
+    },
+    {
+      "year": 2024,
+      "revenueYi": 891.75,
+      "netProfitYi": 318.53,
+      "ocfYi": 339.4,
+      "equityYi": 1332.85,
+      "totalDebtYi": 518.57,
+      "capexYi": null,
+      "grossMarginPct": 77.05,
+      "eps": 8.21
+    }
+  ],
+  "peers": [
+    "600519"
+  ]
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.findebate.mapper.PerspectiveResultMapper">
+
+    <insert id="upsert" parameterType="com.findebate.model.entity.PerspectiveResult">
+        INSERT INTO perspective_result (task_id, perspective, score, headline, `arguments`, blind_spot, raw_output,
+                                        token_used)
+        VALUES (#{taskId}, #{perspective}, #{score}, #{headline}, #{arguments}, #{blindSpot}, #{rawOutput},
+                #{tokenUsed}) AS new
+        ON DUPLICATE KEY UPDATE score       = new.score,
+                                headline    = new.headline,
+                                `arguments` = new.`arguments`,
+                                blind_spot  = new.blind_spot,
+                                raw_output  = new.raw_output,
+                                token_used  = new.token_used
+    </insert>
+
+    <select id="selectByTaskId" resultType="com.findebate.model.entity.PerspectiveResult">
+        SELECT id,
+               task_id,
+               perspective,
+               score,
+               headline,
+               `arguments`,
+               blind_spot,
+               raw_output,
+               token_used,
+               create_time
+        FROM perspective_result
+        WHERE task_id = #{taskId}
+        ORDER BY id ASC
+    </select>
+
+    <delete id="deleteByTaskId">
+        DELETE FROM perspective_result WHERE task_id = #{taskId}
+    </delete>
+
+</mapper>

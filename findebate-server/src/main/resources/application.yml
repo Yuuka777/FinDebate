@@ -1,0 +1,124 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: findebate-server
+  profiles:
+    # 账号、密码、模型 Key 等本机私密值写在 application-dev.yml，按同名键覆盖
+    active: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/findebate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+      validation-timeout: 3000
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 2s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  mvc:
+    async:
+      # SSE 长连接的超时时间，与任务超时保持同一量级
+      request-timeout: 200000
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.findebate.model.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 枚举按名称与数据库列值互转
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+findebate:
+  # 财报数据源目录，相对后端启动目录
+  data-dir: ./data/companies
+  # 单任务最长执行时间（秒）
+  task-timeout-seconds: 180
+  # 同时执行的任务数上限
+  max-concurrent-tasks: 20
+  # SSE 心跳间隔（秒）
+  sse-heartbeat-seconds: 15
+  llm:
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    model-name: deepseek-v4.1-flash-1017
+    # 开发期打印请求报文，便于对照框架实际发送内容
+    log-requests: true
+    log-responses: false
+    timeout-seconds: 60
+    max-retries: 2
+    temperature:
+      business: 0.7
+      valuation: 0.1
+      risk: 0.9
+      long-term: 0.6
+      debate: 0.8
+      supervisor: 0.2
+    # 透传给接口的额外参数，该模型默认开启思考模式，会吃满输出额度
+    custom-parameters:
+      enable_thinking: false
+  budget:
+    # 单任务 Token 硬上限
+    total-tokens: 30000
+    # 达到该比例后停止新的模型调用
+    fuse-ratio: 0.85
+    # 字符数换算 Token 的估算系数，仅用于调用前预检
+    estimate-ratio: 0.85
+    # 阶段池的可用比例
+    stage-reserve-ratio: 0.90
+    # 单视角池的可用比例
+    perspective-reserve-ratio: 0.90
+    # 研究阶段池，四个视角共用
+    research-total-tokens: 18000
+    # 单视角上限，按实测 3600-5700 取值
+    research-per-perspective: 4500
+    debate-total-tokens: 6000
+    debate-per-side: 2500
+    synthesize-total-tokens: 6000
+    synthesize-compressed-tokens: 3500
+    compress-trigger-used: 21000
+    max-repair-times: 2
+    tool-result-max-chars: 400
+  validate:
+    # 报告数值与工具结果的相对误差容限
+    numeric-tolerance: 0.02
+    max-check-items: 50
+  vector:
+    # 历史报告向量检索，关闭时改用同公司最近一次报告摘要
+    enabled: false
+    index-name: fd-report
+    embedding-base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    embedding-model: qwen3.7-text-embedding-flash
+    embedding-dimension: 1024
+
+logging:
+  level:
+    com.findebate: info
+    dev.langchain4j: info
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%X{traceId:-}] %logger{36} - %msg%n"

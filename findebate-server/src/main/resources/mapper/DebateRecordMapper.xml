@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.findebate.mapper.DebateRecordMapper">
+
+    <insert id="upsert" parameterType="com.findebate.model.entity.DebateRecord">
+        INSERT INTO debate_record (task_id, focus, trigger_reason, bull_args, bear_args, token_used)
+        VALUES (#{taskId}, #{focus}, #{triggerReason}, #{bullArgs}, #{bearArgs}, #{tokenUsed}) AS new
+        ON DUPLICATE KEY UPDATE focus          = new.focus,
+                                trigger_reason = new.trigger_reason,
+                                bull_args      = new.bull_args,
+                                bear_args      = new.bear_args,
+                                token_used     = new.token_used
+    </insert>
+
+    <select id="selectByTaskId" resultType="com.findebate.model.entity.DebateRecord">
+        SELECT id,
+               task_id,
+               focus,
+               trigger_reason,
+               bull_args,
+               bear_args,
+               token_used,
+               create_time
+        FROM debate_record
+        WHERE task_id = #{taskId}
+    </select>
+
+    <delete id="deleteByTaskId">
+        DELETE FROM debate_record WHERE task_id = #{taskId}
+    </delete>
+
+</mapper>

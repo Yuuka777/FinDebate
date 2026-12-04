@@ -1,0 +1,50 @@
+{
+  "code": "000001",
+  "name": "平安银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 11.57,
+    "sharesYi": 194.06,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1798.95,
+      "netProfitYi": 455.16,
+      "ocfYi": 1345.72,
+      "equityYi": 4346.8,
+      "totalDebtYi": 48868.34,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 2.2
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1646.99,
+      "netProfitYi": 464.55,
+      "ocfYi": 924.61,
+      "equityYi": 4723.28,
+      "totalDebtYi": 51147.88,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 2.25
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1466.95,
+      "netProfitYi": 445.08,
+      "ocfYi": 633.36,
+      "equityYi": 4948.42,
+      "totalDebtYi": 52744.28,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 2.15
+    }
+  ],
+  "peers": [
+    "600036",
+    "601318"
+  ]
+}

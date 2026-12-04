@@ -1,0 +1,50 @@
+{
+  "code": "601318",
+  "name": "中国平安",
+  "industry": "保险",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 51.69,
+    "sharesYi": 181.08,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 8803.55,
+      "netProfitYi": 1110.08,
+      "ocfYi": 4767.76,
+      "equityYi": 8691.91,
+      "totalDebtYi": 98239.44,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 6.36
+    },
+    {
+      "year": 2023,
+      "revenueYi": 9137.89,
+      "netProfitYi": 856.65,
+      "ocfYi": 3604.03,
+      "equityYi": 8990.11,
+      "totalDebtYi": 103544.53,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 4.84
+    },
+    {
+      "year": 2024,
+      "revenueYi": 10289.25,
+      "netProfitYi": 1266.07,
+      "ocfYi": 3824.74,
+      "equityYi": 9286.0,
+      "totalDebtYi": 116531.15,
+      "capexYi": null,
+      "grossMarginPct": null,
+      "eps": 7.16
+    }
+  ],
+  "peers": [
+    "000001",
+    "600036"
+  ]
+}

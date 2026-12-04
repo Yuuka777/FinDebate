@@ -1,0 +1,65 @@
+:root {
+  /* 表面：白色工作台 */
+  --color-bg: #f7f6f4;
+  --color-bg-soft: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f4f2;
+  --color-surface-3: #ebe9e6;
+
+  /* 文字：暖调近黑 */
+  --color-text: #1c1917;
+  --color-text-soft: #44403c;
+  --color-muted: #78716c;
+
+  /* 强调色：红色，只给关键动作 */
+  --color-accent: #dc2626;
+  --color-accent-strong: #b91c1c;
+  --color-accent-soft: rgba(220, 38, 38, 0.08);
+  --color-on-accent: #ffffff;
+
+  /* 语义色 */
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-info: #2563eb;
+
+  /* 边框 */
+  --color-border: rgba(28, 25, 23, 0.1);
+  --color-border-strong: rgba(28, 25, 23, 0.2);
+
+  /* 字体：品牌与数字等宽，正文中文黑体 */
+  --font-display: 'Bebas Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* 字阶 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 阴影：浅色三级 */
+  --shadow-1: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --shadow-2: 0 8px 24px rgba(28, 25, 23, 0.08);
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+}

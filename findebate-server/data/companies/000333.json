@@ -1,0 +1,50 @@
+{
+  "code": "000333",
+  "name": "美的集团",
+  "industry": "家电行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 82.79,
+    "sharesYi": 76.3,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 3439.18,
+      "netProfitYi": 295.54,
+      "ocfYi": 346.58,
+      "equityYi": 1429.35,
+      "totalDebtYi": 2706.31,
+      "capexYi": null,
+      "grossMarginPct": 24.24,
+      "eps": 4.34
+    },
+    {
+      "year": 2023,
+      "revenueYi": 3720.37,
+      "netProfitYi": 337.2,
+      "ocfYi": 579.03,
+      "equityYi": 1628.79,
+      "totalDebtYi": 3117.39,
+      "capexYi": null,
+      "grossMarginPct": 25.7,
+      "eps": 4.93
+    },
+    {
+      "year": 2024,
+      "revenueYi": 4071.5,
+      "netProfitYi": 385.37,
+      "ocfYi": 605.12,
+      "equityYi": 2167.5,
+      "totalDebtYi": 3766.84,
+      "capexYi": null,
+      "grossMarginPct": 26.42,
+      "eps": 5.44
+    }
+  ],
+  "peers": [
+    "600900",
+    "600276"
+  ]
+}
