@@ -21,6 +21,11 @@ public class TaskPageQuery {
     private String status;
 
     /**
+     * 任务名关键词，模糊匹配，为空表示不限
+     */
+    private String taskName;
+
+    /**
      * 页码，从 1 开始
      */
     @Min(value = 1, message = "页码从 1 开始")

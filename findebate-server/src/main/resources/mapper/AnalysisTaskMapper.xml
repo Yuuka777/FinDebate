@@ -34,6 +34,9 @@
             <if test="q.status != null and q.status != ''">
                 AND status = #{q.status}
             </if>
+            <if test="q.taskName != null and q.taskName != ''">
+                AND task_name LIKE CONCAT('%', #{q.taskName}, '%')
+            </if>
         </where>
         ORDER BY id DESC
     </select>

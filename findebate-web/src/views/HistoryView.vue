@@ -11,6 +11,8 @@
         <el-option v-for="item in companies" :key="item.code"
                    :label="`${item.code} ${item.name}`" :value="item.code" />
       </el-select>
+      <el-input v-model="filters.taskName" clearable placeholder="任务名关键词" style="width: 200px"
+                @keyup.enter="handleSearch" />
       <el-select v-model="filters.status" clearable placeholder="全部状态" style="width: 160px">
         <el-option v-for="item in statusOptions" :key="item.value"
                    :label="item.label" :value="item.value" />
@@ -91,7 +93,7 @@ const rows = ref([])
 const total = ref(0)
 const page = ref(1)
 const size = ref(10)
-const filters = reactive({ companyCode: '', status: '' })
+const filters = reactive({ companyCode: '', taskName: '', status: '' })
 
 async function loadCompanies() {
   companiesLoading.value = true
@@ -107,6 +109,7 @@ async function loadTasks() {
   try {
     const data = await pageTasks({
       companyCode: filters.companyCode || undefined,
+      taskName: filters.taskName || undefined,
       status: filters.status || undefined,
       page: page.value,
       size: size.value
@@ -125,6 +128,7 @@ function handleSearch() {
 
 function handleReset() {
   filters.companyCode = ''
+  filters.taskName = ''
   filters.status = ''
   page.value = 1
   loadTasks()
