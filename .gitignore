@@ -27,3 +27,6 @@ Thumbs.db
 
 # 本地联调脚本
 verify-ui*.mjs
+
+# 联调截图
+shot-*.png
