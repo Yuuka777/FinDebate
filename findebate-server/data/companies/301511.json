@@ -1,0 +1,51 @@
+{
+  "code": "301511",
+  "name": "德福科技",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 82.46,
+    "sharesYi": 6.3,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 63.81,
+      "netProfitYi": 5.03,
+      "ocfYi": -3.72,
+      "equityYi": 23.95,
+      "totalDebtYi": 67.89,
+      "capexYi": 14.77,
+      "grossMarginPct": 16.63,
+      "eps": 0.8
+    },
+    {
+      "year": 2023,
+      "revenueYi": 65.31,
+      "netProfitYi": 1.33,
+      "ocfYi": -4.77,
+      "equityYi": 42.62,
+      "totalDebtYi": 91.35,
+      "capexYi": 14.57,
+      "grossMarginPct": 7.56,
+      "eps": 0.21
+    },
+    {
+      "year": 2024,
+      "revenueYi": 78.05,
+      "netProfitYi": -2.45,
+      "ocfYi": -5.5,
+      "equityYi": 39.91,
+      "totalDebtYi": 103.04,
+      "capexYi": 7.5,
+      "grossMarginPct": 2.14,
+      "eps": -0.39
+    }
+  ],
+  "peers": [
+    "300750",
+    "300014",
+    "300450"
+  ]
+}

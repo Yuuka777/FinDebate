@@ -1,0 +1,51 @@
+{
+  "code": "688008",
+  "name": "澜起科技",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 184.8,
+    "sharesYi": 12.21,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 36.72,
+      "netProfitYi": 12.99,
+      "ocfYi": 6.89,
+      "equityYi": 99.12,
+      "totalDebtYi": 7.59,
+      "capexYi": 2.27,
+      "grossMarginPct": 46.44,
+      "eps": 1.15
+    },
+    {
+      "year": 2023,
+      "revenueYi": 22.86,
+      "netProfitYi": 4.51,
+      "ocfYi": 7.31,
+      "equityYi": 101.91,
+      "totalDebtYi": 4.91,
+      "capexYi": 4.24,
+      "grossMarginPct": 58.91,
+      "eps": 0.4
+    },
+    {
+      "year": 2024,
+      "revenueYi": 36.39,
+      "netProfitYi": 14.12,
+      "ocfYi": 16.91,
+      "equityYi": 114.03,
+      "totalDebtYi": 8.22,
+      "capexYi": 3.79,
+      "grossMarginPct": 58.13,
+      "eps": 1.25
+    }
+  ],
+  "peers": [
+    "688981",
+    "688256",
+    "688041"
+  ]
+}

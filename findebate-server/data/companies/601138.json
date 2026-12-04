@@ -1,0 +1,51 @@
+{
+  "code": "601138",
+  "name": "工业富联",
+  "industry": "消费电子",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 52.29,
+    "sharesYi": 198.44,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 5118.5,
+      "netProfitYi": 200.73,
+      "ocfYi": 153.66,
+      "equityYi": 1289.75,
+      "totalDebtYi": 1548.54,
+      "capexYi": 80.93,
+      "grossMarginPct": 7.26,
+      "eps": 1.02
+    },
+    {
+      "year": 2023,
+      "revenueYi": 4763.4,
+      "netProfitYi": 210.4,
+      "ocfYi": 430.84,
+      "equityYi": 1401.87,
+      "totalDebtYi": 1471.1,
+      "capexYi": 91.9,
+      "grossMarginPct": 8.06,
+      "eps": 1.06
+    },
+    {
+      "year": 2024,
+      "revenueYi": 6091.35,
+      "netProfitYi": 232.16,
+      "ocfYi": 238.2,
+      "equityYi": 1526.91,
+      "totalDebtYi": 1643.87,
+      "capexYi": 112.81,
+      "grossMarginPct": 7.28,
+      "eps": 1.17
+    }
+  ],
+  "peers": [
+    "002475",
+    "300433",
+    "300857"
+  ]
+}

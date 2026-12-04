@@ -1,0 +1,51 @@
+{
+  "code": "002850",
+  "name": "科达利",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 146.95,
+    "sharesYi": 2.86,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 86.54,
+      "netProfitYi": 9.0,
+      "ocfYi": 4.38,
+      "equityYi": 57.29,
+      "totalDebtYi": 83.63,
+      "capexYi": 23.82,
+      "grossMarginPct": 23.86,
+      "eps": 3.14
+    },
+    {
+      "year": 2023,
+      "revenueYi": 105.11,
+      "netProfitYi": 12.01,
+      "ocfYi": 7.48,
+      "equityYi": 104.98,
+      "totalDebtYi": 67.11,
+      "capexYi": 24.11,
+      "grossMarginPct": 23.58,
+      "eps": 4.82
+    },
+    {
+      "year": 2024,
+      "revenueYi": 120.3,
+      "netProfitYi": 14.72,
+      "ocfYi": 21.48,
+      "equityYi": 116.41,
+      "totalDebtYi": 73.66,
+      "capexYi": 12.43,
+      "grossMarginPct": 24.36,
+      "eps": 5.44
+    }
+  ],
+  "peers": [
+    "300750",
+    "300014",
+    "300450"
+  ]
+}

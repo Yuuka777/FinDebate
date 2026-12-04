@@ -1,0 +1,51 @@
+{
+  "code": "600025",
+  "name": "华能水电",
+  "industry": "电力行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 10.12,
+    "sharesYi": 186.31,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 235.81,
+      "netProfitYi": 72.34,
+      "ocfYi": 177.6,
+      "equityYi": 717.87,
+      "totalDebtYi": 1065.26,
+      "capexYi": 97.99,
+      "grossMarginPct": 55.71,
+      "eps": 0.37
+    },
+    {
+      "year": 2023,
+      "revenueYi": 234.61,
+      "netProfitYi": 76.38,
+      "ocfYi": 170.63,
+      "equityYi": 673.29,
+      "totalDebtYi": 1245.16,
+      "capexYi": 181.29,
+      "grossMarginPct": 56.36,
+      "eps": 0.4
+    },
+    {
+      "year": 2024,
+      "revenueYi": 248.82,
+      "netProfitYi": 82.97,
+      "ocfYi": 175.54,
+      "equityYi": 736.01,
+      "totalDebtYi": 1354.39,
+      "capexYi": 203.81,
+      "grossMarginPct": 56.13,
+      "eps": 0.44
+    }
+  ],
+  "peers": [
+    "600900",
+    "003816",
+    "601985"
+  ]
+}

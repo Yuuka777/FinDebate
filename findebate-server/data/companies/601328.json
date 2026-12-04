@@ -1,0 +1,51 @@
+{
+  "code": "601328",
+  "name": "交通银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 7.98,
+    "sharesYi": 883.64,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 2567.96,
+      "netProfitYi": 921.02,
+      "ocfYi": 3682.21,
+      "equityYi": 10220.24,
+      "totalDebtYi": 119580.49,
+      "capexYi": 316.55,
+      "grossMarginPct": null,
+      "eps": 1.14
+    },
+    {
+      "year": 2023,
+      "revenueYi": 2575.95,
+      "netProfitYi": 927.28,
+      "ocfYi": 1373.23,
+      "equityYi": 10880.3,
+      "totalDebtYi": 129610.22,
+      "capexYi": 475.91,
+      "grossMarginPct": null,
+      "eps": 1.15
+    },
+    {
+      "year": 2024,
+      "revenueYi": 2598.26,
+      "netProfitYi": 935.86,
+      "ocfYi": -573.48,
+      "equityYi": 11443.06,
+      "totalDebtYi": 137451.2,
+      "capexYi": 421.75,
+      "grossMarginPct": null,
+      "eps": 1.16
+    }
+  ],
+  "peers": [
+    "601398",
+    "601939",
+    "601288"
+  ]
+}

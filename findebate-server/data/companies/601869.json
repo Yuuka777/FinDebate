@@ -1,0 +1,51 @@
+{
+  "code": "601869",
+  "name": "长飞光纤",
+  "industry": "通信设备",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 370.48,
+    "sharesYi": 8.28,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 138.3,
+      "netProfitYi": 11.67,
+      "ocfYi": 15.95,
+      "equityYi": 101.44,
+      "totalDebtYi": 136.66,
+      "capexYi": 22.28,
+      "grossMarginPct": 23.45,
+      "eps": 1.54
+    },
+    {
+      "year": 2023,
+      "revenueYi": 133.53,
+      "netProfitYi": 12.97,
+      "ocfYi": 15.14,
+      "equityYi": 113.07,
+      "totalDebtYi": 147.45,
+      "capexYi": 22.63,
+      "grossMarginPct": 24.5,
+      "eps": 1.71
+    },
+    {
+      "year": 2024,
+      "revenueYi": 121.97,
+      "netProfitYi": 6.76,
+      "ocfYi": 17.83,
+      "equityYi": 116.29,
+      "totalDebtYi": 161.45,
+      "capexYi": 13.86,
+      "grossMarginPct": 27.3,
+      "eps": 0.89
+    }
+  ],
+  "peers": [
+    "300308",
+    "300502",
+    "300394"
+  ]
+}

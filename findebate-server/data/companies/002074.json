@@ -1,0 +1,51 @@
+{
+  "code": "002074",
+  "name": "国轩高科",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 28.33,
+    "sharesYi": 18.15,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 230.52,
+      "netProfitYi": 3.12,
+      "ocfYi": 8.01,
+      "equityYi": 235.12,
+      "totalDebtYi": 481.3,
+      "capexYi": 134.09,
+      "grossMarginPct": 17.79,
+      "eps": 0.18
+    },
+    {
+      "year": 2023,
+      "revenueYi": 316.05,
+      "netProfitYi": 9.39,
+      "ocfYi": 24.19,
+      "equityYi": 250.67,
+      "totalDebtYi": 672.97,
+      "capexYi": 131.3,
+      "grossMarginPct": 15.77,
+      "eps": 0.53
+    },
+    {
+      "year": 2024,
+      "revenueYi": 353.92,
+      "netProfitYi": 12.07,
+      "ocfYi": 27.06,
+      "equityYi": 259.6,
+      "totalDebtYi": 779.43,
+      "capexYi": 90.68,
+      "grossMarginPct": 18.0,
+      "eps": 0.68
+    }
+  ],
+  "peers": [
+    "300750",
+    "300014",
+    "300450"
+  ]
+}

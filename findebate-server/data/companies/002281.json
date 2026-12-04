@@ -1,0 +1,51 @@
+{
+  "code": "002281",
+  "name": "光迅科技",
+  "industry": "通信设备",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 145.86,
+    "sharesYi": 8.28,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 69.12,
+      "netProfitYi": 6.08,
+      "ocfYi": 6.39,
+      "equityYi": 61.18,
+      "totalDebtYi": 37.92,
+      "capexYi": 4.28,
+      "grossMarginPct": 23.61,
+      "eps": 0.73
+    },
+    {
+      "year": 2023,
+      "revenueYi": 60.61,
+      "netProfitYi": 6.19,
+      "ocfYi": 10.5,
+      "equityYi": 84.37,
+      "totalDebtYi": 35.98,
+      "capexYi": 6.7,
+      "grossMarginPct": 22.59,
+      "eps": 0.83
+    },
+    {
+      "year": 2024,
+      "revenueYi": 82.72,
+      "netProfitYi": 6.61,
+      "ocfYi": -6.41,
+      "equityYi": 91.1,
+      "totalDebtYi": 56.29,
+      "capexYi": 7.07,
+      "grossMarginPct": 22.46,
+      "eps": 0.85
+    }
+  ],
+  "peers": [
+    "300308",
+    "300502",
+    "601869"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "002422",
+  "name": "科伦药业",
+  "industry": "化学制药",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 37.83,
+    "sharesYi": 15.91,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 190.38,
+      "netProfitYi": 17.05,
+      "ocfYi": 31.27,
+      "equityYi": 157.34,
+      "totalDebtYi": 173.35,
+      "capexYi": 8.97,
+      "grossMarginPct": 52.52,
+      "eps": 1.22
+    },
+    {
+      "year": 2023,
+      "revenueYi": 214.54,
+      "netProfitYi": 24.56,
+      "ocfYi": 53.37,
+      "equityYi": 196.72,
+      "totalDebtYi": 134.39,
+      "capexYi": 17.69,
+      "grossMarginPct": 52.43,
+      "eps": 1.69
+    },
+    {
+      "year": 2024,
+      "revenueYi": 218.12,
+      "netProfitYi": 29.36,
+      "ocfYi": 44.93,
+      "equityYi": 224.8,
+      "totalDebtYi": 105.78,
+      "capexYi": 16.78,
+      "grossMarginPct": 51.69,
+      "eps": 1.86
+    }
+  ],
+  "peers": [
+    "600276",
+    "002001",
+    "002653"
+  ]
+}

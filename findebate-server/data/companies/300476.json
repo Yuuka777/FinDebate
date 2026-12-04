@@ -1,0 +1,51 @@
+{
+  "code": "300476",
+  "name": "胜宏科技",
+  "industry": "电子元件",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 199.1,
+    "sharesYi": 9.83,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 78.85,
+      "netProfitYi": 7.91,
+      "ocfYi": 12.4,
+      "equityYi": 69.37,
+      "totalDebtYi": 73.67,
+      "capexYi": 10.61,
+      "grossMarginPct": 18.15,
+      "eps": 0.92
+    },
+    {
+      "year": 2023,
+      "revenueYi": 79.31,
+      "netProfitYi": 6.71,
+      "ocfYi": 12.8,
+      "equityYi": 76.26,
+      "totalDebtYi": 97.58,
+      "capexYi": 6.45,
+      "grossMarginPct": 20.72,
+      "eps": 0.78
+    },
+    {
+      "year": 2024,
+      "revenueYi": 107.31,
+      "netProfitYi": 11.54,
+      "ocfYi": 13.58,
+      "equityYi": 89.28,
+      "totalDebtYi": 102.47,
+      "capexYi": 8.34,
+      "grossMarginPct": 22.72,
+      "eps": 1.34
+    }
+  ],
+  "peers": [
+    "600183",
+    "002384",
+    "002916"
+  ]
+}

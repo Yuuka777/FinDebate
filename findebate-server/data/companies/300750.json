@@ -1,0 +1,51 @@
+{
+  "code": "300750",
+  "name": "宁德时代",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 289.1,
+    "sharesYi": 46.27,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 3285.94,
+      "netProfitYi": 307.29,
+      "ocfYi": 612.09,
+      "equityYi": 1644.81,
+      "totalDebtYi": 4240.43,
+      "capexYi": 482.15,
+      "grossMarginPct": 20.25,
+      "eps": 7.18
+    },
+    {
+      "year": 2023,
+      "revenueYi": 4009.17,
+      "netProfitYi": 441.21,
+      "ocfYi": 928.26,
+      "equityYi": 1977.08,
+      "totalDebtYi": 4972.85,
+      "capexYi": 336.25,
+      "grossMarginPct": 19.19,
+      "eps": 10.06
+    },
+    {
+      "year": 2024,
+      "revenueYi": 3620.13,
+      "netProfitYi": 507.45,
+      "ocfYi": 969.9,
+      "equityYi": 2469.3,
+      "totalDebtYi": 5132.02,
+      "capexYi": 311.8,
+      "grossMarginPct": 24.44,
+      "eps": 11.58
+    }
+  ],
+  "peers": [
+    "300014",
+    "300450",
+    "301511"
+  ]
+}

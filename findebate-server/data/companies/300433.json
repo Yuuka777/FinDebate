@@ -1,0 +1,51 @@
+{
+  "code": "300433",
+  "name": "蓝思科技",
+  "industry": "消费电子",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 26.33,
+    "sharesYi": 52.79,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 466.99,
+      "netProfitYi": 24.48,
+      "ocfYi": 91.81,
+      "equityYi": 441.72,
+      "totalDebtYi": 339.65,
+      "capexYi": 68.52,
+      "grossMarginPct": 19.21,
+      "eps": 0.5
+    },
+    {
+      "year": 2023,
+      "revenueYi": 544.91,
+      "netProfitYi": 30.21,
+      "ocfYi": 93.0,
+      "equityYi": 463.39,
+      "totalDebtYi": 309.48,
+      "capexYi": 54.43,
+      "grossMarginPct": 16.6,
+      "eps": 0.61
+    },
+    {
+      "year": 2024,
+      "revenueYi": 698.97,
+      "netProfitYi": 36.24,
+      "ocfYi": 108.89,
+      "equityYi": 486.57,
+      "totalDebtYi": 321.7,
+      "capexYi": 63.32,
+      "grossMarginPct": 15.89,
+      "eps": 0.73
+    }
+  ],
+  "peers": [
+    "601138",
+    "002475",
+    "300857"
+  ]
+}

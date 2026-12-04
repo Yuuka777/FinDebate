@@ -1,0 +1,51 @@
+{
+  "code": "600886",
+  "name": "国投电力",
+  "industry": "电力行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 15.88,
+    "sharesYi": 80.04,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 504.89,
+      "netProfitYi": 40.81,
+      "ocfYi": 219.64,
+      "equityYi": 545.14,
+      "totalDebtYi": 1646.78,
+      "capexYi": 152.06,
+      "grossMarginPct": 32.04,
+      "eps": 0.52
+    },
+    {
+      "year": 2023,
+      "revenueYi": 567.12,
+      "netProfitYi": 67.05,
+      "ocfYi": 212.68,
+      "equityYi": 590.67,
+      "totalDebtYi": 1752.46,
+      "capexYi": 202.53,
+      "grossMarginPct": 36.08,
+      "eps": 0.88
+    },
+    {
+      "year": 2024,
+      "revenueYi": 578.19,
+      "netProfitYi": 66.43,
+      "ocfYi": 246.57,
+      "equityYi": 619.87,
+      "totalDebtYi": 1874.63,
+      "capexYi": 217.66,
+      "grossMarginPct": 37.48,
+      "eps": 0.87
+    }
+  ],
+  "peers": [
+    "600900",
+    "003816",
+    "600025"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "601600",
+  "name": "中国铝业",
+  "industry": "有色金属",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 9.05,
+    "sharesYi": 171.55,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 2909.88,
+      "netProfitYi": 41.92,
+      "ocfYi": 278.06,
+      "equityYi": 544.02,
+      "totalDebtYi": 1245.93,
+      "capexYi": 47.51,
+      "grossMarginPct": 11.47,
+      "eps": 0.24
+    },
+    {
+      "year": 2023,
+      "revenueYi": 2253.19,
+      "netProfitYi": 66.89,
+      "ocfYi": 270.3,
+      "equityYi": 605.98,
+      "totalDebtYi": 1128.67,
+      "capexYi": 67.09,
+      "grossMarginPct": 12.87,
+      "eps": 0.39
+    },
+    {
+      "year": 2024,
+      "revenueYi": 2371.09,
+      "netProfitYi": 123.95,
+      "ocfYi": 328.09,
+      "equityYi": 692.04,
+      "totalDebtYi": 1038.87,
+      "capexYi": 103.69,
+      "grossMarginPct": 15.75,
+      "eps": 0.72
+    }
+  ],
+  "peers": [
+    "002379",
+    "600362",
+    "000807"
+  ]
+}

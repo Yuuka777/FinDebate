@@ -1,0 +1,51 @@
+{
+  "code": "000625",
+  "name": "长安汽车",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 7.06,
+    "sharesYi": 99.13,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1212.53,
+      "netProfitYi": 77.99,
+      "ocfYi": 56.66,
+      "equityYi": 628.59,
+      "totalDebtYi": 831.0,
+      "capexYi": 14.05,
+      "grossMarginPct": 20.49,
+      "eps": 0.8
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1512.98,
+      "netProfitYi": 113.27,
+      "ocfYi": 198.61,
+      "equityYi": 718.53,
+      "totalDebtYi": 1154.88,
+      "capexYi": 28.24,
+      "grossMarginPct": 17.26,
+      "eps": 1.15
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1597.33,
+      "netProfitYi": 73.21,
+      "ocfYi": 48.49,
+      "equityYi": 765.76,
+      "totalDebtYi": 1290.88,
+      "capexYi": 48.68,
+      "grossMarginPct": 14.94,
+      "eps": 0.74
+    }
+  ],
+  "peers": [
+    "002594",
+    "600104",
+    "601633"
+  ]
+}

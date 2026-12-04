@@ -1,0 +1,51 @@
+{
+  "code": "603296",
+  "name": "华勤技术",
+  "industry": "消费电子",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 71.55,
+    "sharesYi": 15.16,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 926.46,
+      "netProfitYi": 25.64,
+      "ocfYi": 25.67,
+      "equityYi": 123.83,
+      "totalDebtYi": 314.1,
+      "capexYi": 23.65,
+      "grossMarginPct": 9.85,
+      "eps": 1.69
+    },
+    {
+      "year": 2023,
+      "revenueYi": 853.38,
+      "netProfitYi": 27.07,
+      "ocfYi": 38.5,
+      "equityYi": 208.66,
+      "totalDebtYi": 306.67,
+      "capexYi": 14.65,
+      "grossMarginPct": 11.29,
+      "eps": 1.79
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1098.78,
+      "netProfitYi": 29.26,
+      "ocfYi": 13.76,
+      "equityYi": 225.43,
+      "totalDebtYi": 533.73,
+      "capexYi": 20.67,
+      "grossMarginPct": 9.3,
+      "eps": 1.93
+    }
+  ],
+  "peers": [
+    "601138",
+    "002475",
+    "300433"
+  ]
+}

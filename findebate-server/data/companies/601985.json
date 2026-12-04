@@ -1,0 +1,51 @@
+{
+  "code": "601985",
+  "name": "中国核电",
+  "industry": "电力行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 9.13,
+    "sharesYi": 205.68,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 712.86,
+      "netProfitYi": 90.1,
+      "ocfYi": 466.98,
+      "equityYi": 887.33,
+      "totalDebtYi": 3168.9,
+      "capexYi": 505.1,
+      "grossMarginPct": 45.63,
+      "eps": 0.47
+    },
+    {
+      "year": 2023,
+      "revenueYi": 749.57,
+      "netProfitYi": 106.24,
+      "ocfYi": 431.26,
+      "equityYi": 909.5,
+      "totalDebtYi": 3764.69,
+      "capexYi": 671.0,
+      "grossMarginPct": 44.62,
+      "eps": 0.55
+    },
+    {
+      "year": 2024,
+      "revenueYi": 772.72,
+      "netProfitYi": 87.77,
+      "ocfYi": 407.21,
+      "equityYi": 1102.17,
+      "totalDebtYi": 4503.71,
+      "capexYi": 907.08,
+      "grossMarginPct": 42.91,
+      "eps": 0.46
+    }
+  ],
+  "peers": [
+    "600900",
+    "003816",
+    "600025"
+  ]
+}

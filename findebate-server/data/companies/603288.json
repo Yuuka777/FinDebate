@@ -1,0 +1,51 @@
+{
+  "code": "603288",
+  "name": "海天味业",
+  "industry": "食品饮料",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 33.79,
+    "sharesYi": 58.44,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 256.1,
+      "netProfitYi": 61.98,
+      "ocfYi": 38.3,
+      "equityYi": 263.98,
+      "totalDebtYi": 71.75,
+      "capexYi": 15.18,
+      "grossMarginPct": 35.68,
+      "eps": 1.11
+    },
+    {
+      "year": 2023,
+      "revenueYi": 245.59,
+      "netProfitYi": 56.27,
+      "ocfYi": 73.56,
+      "equityYi": 285.31,
+      "totalDebtYi": 93.91,
+      "capexYi": 19.24,
+      "grossMarginPct": 34.74,
+      "eps": 1.01
+    },
+    {
+      "year": 2024,
+      "revenueYi": 269.05,
+      "netProfitYi": 63.44,
+      "ocfYi": 68.4,
+      "equityYi": 308.89,
+      "totalDebtYi": 94.79,
+      "capexYi": 15.76,
+      "grossMarginPct": 36.97,
+      "eps": 1.14
+    }
+  ],
+  "peers": [
+    "600887",
+    "300999",
+    "605499"
+  ]
+}

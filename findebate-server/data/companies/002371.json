@@ -1,0 +1,51 @@
+{
+  "code": "002371",
+  "name": "北方华创",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 591.0,
+    "sharesYi": 7.26,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 146.88,
+      "netProfitYi": 23.53,
+      "ocfYi": -7.28,
+      "equityYi": 197.46,
+      "totalDebtYi": 225.67,
+      "capexYi": 14.09,
+      "grossMarginPct": 43.83,
+      "eps": 3.24
+    },
+    {
+      "year": 2023,
+      "revenueYi": 220.79,
+      "netProfitYi": 38.99,
+      "ocfYi": 23.65,
+      "equityYi": 243.67,
+      "totalDebtYi": 288.0,
+      "capexYi": 19.8,
+      "grossMarginPct": 40.78,
+      "eps": 5.37
+    },
+    {
+      "year": 2024,
+      "revenueYi": 300.75,
+      "netProfitYi": 56.22,
+      "ocfYi": 15.52,
+      "equityYi": 310.82,
+      "totalDebtYi": 338.26,
+      "capexYi": 20.82,
+      "grossMarginPct": 42.94,
+      "eps": 7.83
+    }
+  ],
+  "peers": [
+    "688981",
+    "688256",
+    "688041"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "002812",
+  "name": "恩捷股份",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 44.42,
+    "sharesYi": 9.81,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 125.91,
+      "netProfitYi": 40.0,
+      "ocfYi": 5.04,
+      "equityYi": 177.26,
+      "totalDebtYi": 197.68,
+      "capexYi": 52.58,
+      "grossMarginPct": 47.83,
+      "eps": 4.48
+    },
+    {
+      "year": 2023,
+      "revenueYi": 120.42,
+      "netProfitYi": 25.27,
+      "ocfYi": 26.67,
+      "equityYi": 269.26,
+      "totalDebtYi": 185.19,
+      "capexYi": 78.24,
+      "grossMarginPct": 37.43,
+      "eps": 2.68
+    },
+    {
+      "year": 2024,
+      "revenueYi": 101.64,
+      "netProfitYi": -5.56,
+      "ocfYi": 11.58,
+      "equityYi": 244.71,
+      "totalDebtYi": 209.95,
+      "capexYi": 28.59,
+      "grossMarginPct": 11.07,
+      "eps": -0.57
+    }
+  ],
+  "peers": [
+    "300750",
+    "300014",
+    "300450"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "600690",
+  "name": "海尔智家",
+  "industry": "家电行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 20.6,
+    "sharesYi": 93.03,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 2435.79,
+      "netProfitYi": 147.12,
+      "ocfYi": 202.57,
+      "equityYi": 934.59,
+      "totalDebtYi": 1412.67,
+      "capexYi": 82.1,
+      "grossMarginPct": 31.33,
+      "eps": 1.58
+    },
+    {
+      "year": 2023,
+      "revenueYi": 2742.05,
+      "netProfitYi": 165.97,
+      "ocfYi": 265.36,
+      "equityYi": 1012.66,
+      "totalDebtYi": 1535.37,
+      "capexYi": 105.42,
+      "grossMarginPct": 27.49,
+      "eps": 1.79
+    },
+    {
+      "year": 2024,
+      "revenueYi": 2860.15,
+      "netProfitYi": 187.31,
+      "ocfYi": 263.18,
+      "equityYi": 1117.79,
+      "totalDebtYi": 1719.35,
+      "capexYi": 100.8,
+      "grossMarginPct": 27.82,
+      "eps": 2.02
+    }
+  ],
+  "peers": [
+    "000333",
+    "000651",
+    "002050"
+  ]
+}

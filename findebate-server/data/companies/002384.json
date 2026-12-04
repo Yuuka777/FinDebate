@@ -1,0 +1,51 @@
+{
+  "code": "002384",
+  "name": "东山精密",
+  "industry": "电子元件",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 139.75,
+    "sharesYi": 18.32,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 315.8,
+      "netProfitYi": 23.68,
+      "ocfYi": 46.3,
+      "equityYi": 163.79,
+      "totalDebtYi": 243.77,
+      "capexYi": 33.75,
+      "grossMarginPct": 17.6,
+      "eps": 1.39
+    },
+    {
+      "year": 2023,
+      "revenueYi": 336.51,
+      "netProfitYi": 19.65,
+      "ocfYi": 51.72,
+      "equityYi": 181.43,
+      "totalDebtYi": 261.81,
+      "capexYi": 34.67,
+      "grossMarginPct": 15.18,
+      "eps": 1.15
+    },
+    {
+      "year": 2024,
+      "revenueYi": 367.7,
+      "netProfitYi": 10.86,
+      "ocfYi": 49.86,
+      "equityYi": 188.26,
+      "totalDebtYi": 271.28,
+      "capexYi": 37.92,
+      "grossMarginPct": 14.02,
+      "eps": 0.64
+    }
+  ],
+  "peers": [
+    "600183",
+    "002916",
+    "002463"
+  ]
+}

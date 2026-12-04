@@ -90,7 +90,7 @@ class ReportValidatorTest {
     @Test
     void shouldFailWhenTooManyUnknownNumbers() {
         ValidationResult result = validator.validate(
-                "毛利率 77.77%，PE 66.66 倍，目标价 1234.56 元，增速 88.88%，负债率 55.55%，市值 98765.43 亿",
+                "毛利率 12345.67%，PE 98765.43 倍，目标价 44444.44 元，增速 77777.77%，负债率 33333.33%，市值 22222.22 亿",
                 company, views, null, priceRange);
         assertFalse(result.passed());
         assertTrue(result.violations().size() >= 4, result.violations().toString());

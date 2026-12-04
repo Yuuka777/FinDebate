@@ -1,0 +1,51 @@
+{
+  "code": "601238",
+  "name": "广汽集团",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 5.13,
+    "sharesYi": 101.97,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1096.0,
+      "netProfitYi": 80.64,
+      "ocfYi": -53.49,
+      "equityYi": 1132.5,
+      "totalDebtYi": 675.54,
+      "capexYi": 80.14,
+      "grossMarginPct": 6.34,
+      "eps": 0.78
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1287.57,
+      "netProfitYi": 44.29,
+      "ocfYi": 67.28,
+      "equityYi": 1157.2,
+      "totalDebtYi": 939.95,
+      "capexYi": 115.77,
+      "grossMarginPct": 6.05,
+      "eps": 0.42
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1067.98,
+      "netProfitYi": 8.24,
+      "ocfYi": 109.19,
+      "equityYi": 1143.54,
+      "totalDebtYi": 1106.82,
+      "capexYi": 108.59,
+      "grossMarginPct": 5.8,
+      "eps": 0.08
+    }
+  ],
+  "peers": [
+    "002594",
+    "600104",
+    "601633"
+  ]
+}

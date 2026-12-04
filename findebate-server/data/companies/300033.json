@@ -1,0 +1,51 @@
+{
+  "code": "300033",
+  "name": "同花顺",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 201.32,
+    "sharesYi": 7.53,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 35.59,
+      "netProfitYi": 16.91,
+      "ocfYi": 17.5,
+      "equityYi": 72.45,
+      "totalDebtYi": 17.82,
+      "capexYi": 2.82,
+      "grossMarginPct": 89.61,
+      "eps": 2.25
+    },
+    {
+      "year": 2023,
+      "revenueYi": 35.64,
+      "netProfitYi": 14.02,
+      "ocfYi": 15.92,
+      "equityYi": 73.19,
+      "totalDebtYi": 25.26,
+      "capexYi": 2.01,
+      "grossMarginPct": 89.09,
+      "eps": 1.86
+    },
+    {
+      "year": 2024,
+      "revenueYi": 41.87,
+      "netProfitYi": 18.23,
+      "ocfYi": 23.16,
+      "equityYi": 79.74,
+      "totalDebtYi": 30.02,
+      "capexYi": 1.04,
+      "grossMarginPct": 89.41,
+      "eps": 2.42
+    }
+  ],
+  "peers": [
+    "688111",
+    "002230",
+    "601360"
+  ]
+}

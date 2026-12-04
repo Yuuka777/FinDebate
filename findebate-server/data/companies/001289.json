@@ -1,0 +1,51 @@
+{
+  "code": "001289",
+  "name": "龙源电力",
+  "industry": "电力行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 14.84,
+    "sharesYi": 83.6,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 398.63,
+      "netProfitYi": 51.11,
+      "ocfYi": 296.05,
+      "equityYi": 688.06,
+      "totalDebtYi": 1431.57,
+      "capexYi": 224.06,
+      "grossMarginPct": 34.43,
+      "eps": 0.58
+    },
+    {
+      "year": 2023,
+      "revenueYi": 380.52,
+      "netProfitYi": 63.03,
+      "ocfYi": 143.46,
+      "equityYi": 722.84,
+      "totalDebtYi": 1528.58,
+      "capexYi": 216.65,
+      "grossMarginPct": 36.51,
+      "eps": 0.73
+    },
+    {
+      "year": 2024,
+      "revenueYi": 371.64,
+      "netProfitYi": 63.55,
+      "ocfYi": 171.09,
+      "equityYi": 733.43,
+      "totalDebtYi": 1713.38,
+      "capexYi": 268.81,
+      "grossMarginPct": 37.54,
+      "eps": 0.75
+    }
+  ],
+  "peers": [
+    "600900",
+    "003816",
+    "600025"
+  ]
+}

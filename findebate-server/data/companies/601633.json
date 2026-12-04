@@ -1,0 +1,51 @@
+{
+  "code": "601633",
+  "name": "长城汽车",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 13.86,
+    "sharesYi": 85.78,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1373.4,
+      "netProfitYi": 82.66,
+      "ocfYi": 123.11,
+      "equityYi": 652.01,
+      "totalDebtYi": 1201.41,
+      "capexYi": 163.01,
+      "grossMarginPct": 19.37,
+      "eps": 0.91
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1732.12,
+      "netProfitYi": 70.22,
+      "ocfYi": 177.54,
+      "equityYi": 685.01,
+      "totalDebtYi": 1327.62,
+      "capexYi": 167.13,
+      "grossMarginPct": 18.15,
+      "eps": 0.82
+    },
+    {
+      "year": 2024,
+      "revenueYi": 2021.94,
+      "netProfitYi": 126.6,
+      "ocfYi": 277.71,
+      "equityYi": 789.85,
+      "totalDebtYi": 1387.27,
+      "capexYi": 118.78,
+      "grossMarginPct": 19.51,
+      "eps": 1.49
+    }
+  ],
+  "peers": [
+    "002594",
+    "600104",
+    "601127"
+  ]
+}

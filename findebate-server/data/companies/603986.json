@@ -1,0 +1,51 @@
+{
+  "code": "603986",
+  "name": "兆易创新",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 306.22,
+    "sharesYi": 7.04,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 81.3,
+      "netProfitYi": 20.53,
+      "ocfYi": 9.5,
+      "equityYi": 151.87,
+      "totalDebtYi": 14.6,
+      "capexYi": 5.51,
+      "grossMarginPct": 47.66,
+      "eps": 3.1
+    },
+    {
+      "year": 2023,
+      "revenueYi": 57.61,
+      "netProfitYi": 1.61,
+      "ocfYi": 11.87,
+      "equityYi": 152.0,
+      "totalDebtYi": 12.56,
+      "capexYi": 3.48,
+      "grossMarginPct": 34.42,
+      "eps": 0.24
+    },
+    {
+      "year": 2024,
+      "revenueYi": 73.56,
+      "netProfitYi": 11.03,
+      "ocfYi": 20.32,
+      "equityYi": 164.99,
+      "totalDebtYi": 25.5,
+      "capexYi": 4.99,
+      "grossMarginPct": 38.0,
+      "eps": 1.66
+    }
+  ],
+  "peers": [
+    "688981",
+    "688256",
+    "688041"
+  ]
+}

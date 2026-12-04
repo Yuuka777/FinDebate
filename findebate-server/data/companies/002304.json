@@ -1,0 +1,51 @@
+{
+  "code": "002304",
+  "name": "洋河股份",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 37.29,
+    "sharesYi": 15.06,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 301.05,
+      "netProfitYi": 93.78,
+      "ocfYi": 36.48,
+      "equityYi": 474.75,
+      "totalDebtYi": 204.48,
+      "capexYi": 5.39,
+      "grossMarginPct": 74.6,
+      "eps": 6.23
+    },
+    {
+      "year": 2023,
+      "revenueYi": 331.26,
+      "netProfitYi": 100.16,
+      "ocfYi": 61.3,
+      "equityYi": 519.39,
+      "totalDebtYi": 177.42,
+      "capexYi": 11.12,
+      "grossMarginPct": 75.25,
+      "eps": 6.65
+    },
+    {
+      "year": 2024,
+      "revenueYi": 288.76,
+      "netProfitYi": 66.73,
+      "ocfYi": 46.29,
+      "equityYi": 515.88,
+      "totalDebtYi": 156.52,
+      "capexYi": 14.54,
+      "grossMarginPct": 73.16,
+      "eps": 4.43
+    }
+  ],
+  "peers": [
+    "600519",
+    "000858",
+    "600809"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "000651",
+  "name": "格力电器",
+  "industry": "家电行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 39.63,
+    "sharesYi": 56.01,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1889.88,
+      "netProfitYi": 245.07,
+      "ocfYi": 286.68,
+      "equityYi": 967.59,
+      "totalDebtYi": 2531.95,
+      "capexYi": 60.36,
+      "grossMarginPct": 26.04,
+      "eps": 4.43
+    },
+    {
+      "year": 2023,
+      "revenueYi": 2039.79,
+      "netProfitYi": 290.17,
+      "ocfYi": 563.98,
+      "equityYi": 1167.94,
+      "totalDebtYi": 2474.08,
+      "capexYi": 54.26,
+      "grossMarginPct": 29.43,
+      "eps": 5.22
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1891.64,
+      "netProfitYi": 321.85,
+      "ocfYi": 293.69,
+      "equityYi": 1374.17,
+      "totalDebtYi": 2265.18,
+      "capexYi": 33.0,
+      "grossMarginPct": 29.43,
+      "eps": 5.83
+    }
+  ],
+  "peers": [
+    "000333",
+    "600690",
+    "002050"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "300394",
+  "name": "天孚通信",
+  "industry": "通信设备",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 246.7,
+    "sharesYi": 10.91,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 11.96,
+      "netProfitYi": 4.03,
+      "ocfYi": 4.64,
+      "equityYi": 26.26,
+      "totalDebtYi": 2.64,
+      "capexYi": 1.12,
+      "grossMarginPct": 51.62,
+      "eps": 0.37
+    },
+    {
+      "year": 2023,
+      "revenueYi": 19.39,
+      "netProfitYi": 7.3,
+      "ocfYi": 9.02,
+      "equityYi": 31.93,
+      "totalDebtYi": 5.35,
+      "capexYi": 2.04,
+      "grossMarginPct": 54.3,
+      "eps": 0.67
+    },
+    {
+      "year": 2024,
+      "revenueYi": 32.52,
+      "netProfitYi": 13.44,
+      "ocfYi": 12.63,
+      "equityYi": 39.8,
+      "totalDebtYi": 7.51,
+      "capexYi": 4.51,
+      "grossMarginPct": 57.22,
+      "eps": 1.23
+    }
+  ],
+  "peers": [
+    "300308",
+    "300502",
+    "601869"
+  ]
+}

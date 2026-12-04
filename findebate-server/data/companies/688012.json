@@ -1,0 +1,51 @@
+{
+  "code": "688012",
+  "name": "中微公司",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 307.69,
+    "sharesYi": 9.58,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 47.4,
+      "netProfitYi": 11.7,
+      "ocfYi": 6.18,
+      "equityYi": 154.84,
+      "totalDebtYi": 45.52,
+      "capexYi": 15.05,
+      "grossMarginPct": 45.74,
+      "eps": 1.22
+    },
+    {
+      "year": 2023,
+      "revenueYi": 62.64,
+      "netProfitYi": 17.86,
+      "ocfYi": -9.77,
+      "equityYi": 178.26,
+      "totalDebtYi": 37.02,
+      "capexYi": 8.7,
+      "grossMarginPct": 43.81,
+      "eps": 1.86
+    },
+    {
+      "year": 2024,
+      "revenueYi": 90.65,
+      "netProfitYi": 16.16,
+      "ocfYi": 14.58,
+      "equityYi": 197.37,
+      "totalDebtYi": 64.82,
+      "capexYi": 8.95,
+      "grossMarginPct": 41.06,
+      "eps": 1.69
+    }
+  ],
+  "peers": [
+    "688981",
+    "688256",
+    "688041"
+  ]
+}

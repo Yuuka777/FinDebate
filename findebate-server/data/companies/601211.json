@@ -1,0 +1,51 @@
+{
+  "code": "601211",
+  "name": "国泰君安",
+  "industry": "证券",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 17.03,
+    "sharesYi": 175.81,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 354.71,
+      "netProfitYi": 115.09,
+      "ocfYi": 507.32,
+      "equityYi": 1577.18,
+      "totalDebtYi": 6968.62,
+      "capexYi": 17.84,
+      "grossMarginPct": null,
+      "eps": 0.65
+    },
+    {
+      "year": 2023,
+      "revenueYi": 361.41,
+      "netProfitYi": 93.74,
+      "ocfYi": 72.04,
+      "equityYi": 1669.69,
+      "totalDebtYi": 7520.24,
+      "capexYi": 11.65,
+      "grossMarginPct": null,
+      "eps": 0.53
+    },
+    {
+      "year": 2024,
+      "revenueYi": 336.75,
+      "netProfitYi": 130.24,
+      "ocfYi": 561.05,
+      "equityYi": 1707.75,
+      "totalDebtYi": 8702.72,
+      "capexYi": 11.6,
+      "grossMarginPct": null,
+      "eps": 0.74
+    }
+  ],
+  "peers": [
+    "600030",
+    "601066",
+    "601688"
+  ]
+}

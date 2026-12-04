@@ -1,0 +1,51 @@
+{
+  "code": "688111",
+  "name": "金山办公",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 232.44,
+    "sharesYi": 4.64,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 38.85,
+      "netProfitYi": 11.18,
+      "ocfYi": 16.03,
+      "equityYi": 87.24,
+      "totalDebtYi": 32.59,
+      "capexYi": 1.76,
+      "grossMarginPct": 85.0,
+      "eps": 2.42
+    },
+    {
+      "year": 2023,
+      "revenueYi": 45.56,
+      "netProfitYi": 13.18,
+      "ocfYi": 20.58,
+      "equityYi": 99.49,
+      "totalDebtYi": 39.54,
+      "capexYi": 1.66,
+      "grossMarginPct": 85.3,
+      "eps": 2.86
+    },
+    {
+      "year": 2024,
+      "revenueYi": 51.21,
+      "netProfitYi": 16.45,
+      "ocfYi": 21.96,
+      "equityYi": 113.56,
+      "totalDebtYi": 44.76,
+      "capexYi": 1.75,
+      "grossMarginPct": 85.14,
+      "eps": 3.56
+    }
+  ],
+  "peers": [
+    "300033",
+    "002230",
+    "601360"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "002379",
+  "name": "宏创控股",
+  "industry": "有色金属",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 16.06,
+    "sharesYi": 130.31,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 35.29,
+      "netProfitYi": 0.23,
+      "ocfYi": 3.28,
+      "equityYi": 13.88,
+      "totalDebtYi": 12.08,
+      "capexYi": 0.96,
+      "grossMarginPct": 5.75,
+      "eps": 0.0
+    },
+    {
+      "year": 2023,
+      "revenueYi": 26.87,
+      "netProfitYi": -1.45,
+      "ocfYi": -2.16,
+      "equityYi": 20.29,
+      "totalDebtYi": 9.53,
+      "capexYi": 0.59,
+      "grossMarginPct": 0.97,
+      "eps": -0.01
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1503.36,
+      "netProfitYi": 172.28,
+      "ocfYi": 252.82,
+      "equityYi": 426.9,
+      "totalDebtYi": 633.27,
+      "capexYi": 90.91,
+      "grossMarginPct": 20.07,
+      "eps": 1.32
+    }
+  ],
+  "peers": [
+    "601600",
+    "600362",
+    "000807"
+  ]
+}

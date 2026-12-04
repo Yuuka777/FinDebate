@@ -1,0 +1,51 @@
+{
+  "code": "300408",
+  "name": "三环集团",
+  "industry": "电子元件",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 102.8,
+    "sharesYi": 19.97,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 51.49,
+      "netProfitYi": 15.05,
+      "ocfYi": 20.74,
+      "equityYi": 171.0,
+      "totalDebtYi": 24.9,
+      "capexYi": 11.25,
+      "grossMarginPct": 44.1,
+      "eps": 0.79
+    },
+    {
+      "year": 2023,
+      "revenueYi": 57.27,
+      "netProfitYi": 15.81,
+      "ocfYi": 17.19,
+      "equityYi": 182.33,
+      "totalDebtYi": 35.88,
+      "capexYi": 5.46,
+      "grossMarginPct": 39.83,
+      "eps": 0.82
+    },
+    {
+      "year": 2024,
+      "revenueYi": 73.75,
+      "netProfitYi": 21.9,
+      "ocfYi": 24.03,
+      "equityYi": 198.66,
+      "totalDebtYi": 40.44,
+      "capexYi": 6.39,
+      "grossMarginPct": 42.98,
+      "eps": 1.14
+    }
+  ],
+  "peers": [
+    "600183",
+    "002384",
+    "002916"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "000630",
+  "name": "铜陵有色",
+  "industry": "有色金属",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 5.73,
+    "sharesYi": 134.09,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1218.48,
+      "netProfitYi": 41.84,
+      "ocfYi": 91.56,
+      "equityYi": 301.68,
+      "totalDebtYi": 395.19,
+      "capexYi": 21.76,
+      "grossMarginPct": 9.65,
+      "eps": 0.33
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1374.54,
+      "netProfitYi": 26.99,
+      "ocfYi": 59.25,
+      "equityYi": 318.17,
+      "totalDebtYi": 387.48,
+      "capexYi": 27.51,
+      "grossMarginPct": 7.26,
+      "eps": 0.21
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1455.31,
+      "netProfitYi": 28.09,
+      "ocfYi": 13.88,
+      "equityYi": 343.26,
+      "totalDebtYi": 372.88,
+      "capexYi": 43.59,
+      "grossMarginPct": 7.09,
+      "eps": 0.22
+    }
+  ],
+  "peers": [
+    "002379",
+    "601600",
+    "600362"
+  ]
+}

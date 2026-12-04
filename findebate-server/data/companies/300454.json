@@ -1,0 +1,51 @@
+{
+  "code": "300454",
+  "name": "深信服",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 134.98,
+    "sharesYi": 4.32,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 74.13,
+      "netProfitYi": 1.94,
+      "ocfYi": 7.46,
+      "equityYi": 77.2,
+      "totalDebtYi": 44.63,
+      "capexYi": 4.62,
+      "grossMarginPct": 63.82,
+      "eps": 0.47
+    },
+    {
+      "year": 2023,
+      "revenueYi": 76.62,
+      "netProfitYi": 1.98,
+      "ocfYi": 9.47,
+      "equityYi": 88.05,
+      "totalDebtYi": 62.21,
+      "capexYi": 3.28,
+      "grossMarginPct": 65.13,
+      "eps": 0.47
+    },
+    {
+      "year": 2024,
+      "revenueYi": 75.2,
+      "netProfitYi": 1.97,
+      "ocfYi": 8.12,
+      "equityYi": 91.68,
+      "totalDebtYi": 60.54,
+      "capexYi": 4.08,
+      "grossMarginPct": 61.47,
+      "eps": 0.47
+    }
+  ],
+  "peers": [
+    "300033",
+    "688111",
+    "002230"
+  ]
+}

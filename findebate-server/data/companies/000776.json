@@ -1,0 +1,51 @@
+{
+  "code": "000776",
+  "name": "广发证券",
+  "industry": "证券",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 19.83,
+    "sharesYi": 78.25,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 251.32,
+      "netProfitYi": 79.29,
+      "ocfYi": 500.22,
+      "equityYi": 1201.46,
+      "totalDebtYi": 4924.63,
+      "capexYi": 7.18,
+      "grossMarginPct": null,
+      "eps": 1.02
+    },
+    {
+      "year": 2023,
+      "revenueYi": 233.0,
+      "netProfitYi": 69.78,
+      "ocfYi": -89.19,
+      "equityYi": 1357.18,
+      "totalDebtYi": 5415.06,
+      "capexYi": 9.41,
+      "grossMarginPct": null,
+      "eps": 0.83
+    },
+    {
+      "year": 2024,
+      "revenueYi": 264.22,
+      "netProfitYi": 96.37,
+      "ocfYi": 99.71,
+      "equityYi": 1476.02,
+      "totalDebtYi": 6056.6,
+      "capexYi": 7.36,
+      "grossMarginPct": null,
+      "eps": 1.15
+    }
+  ],
+  "peers": [
+    "600030",
+    "601211",
+    "601066"
+  ]
+}

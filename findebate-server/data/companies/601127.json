@@ -1,0 +1,51 @@
+{
+  "code": "601127",
+  "name": "赛力斯",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 52.33,
+    "sharesYi": 17.42,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 341.05,
+      "netProfitYi": -38.32,
+      "ocfYi": -11.69,
+      "equityYi": 114.2,
+      "totalDebtYi": 372.45,
+      "capexYi": 33.67,
+      "grossMarginPct": 11.32,
+      "eps": -2.2
+    },
+    {
+      "year": 2023,
+      "revenueYi": 358.42,
+      "netProfitYi": -24.5,
+      "ocfYi": 63.98,
+      "equityYi": 114.06,
+      "totalDebtYi": 440.45,
+      "capexYi": 34.65,
+      "grossMarginPct": 9.86,
+      "eps": -1.41
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1451.76,
+      "netProfitYi": 59.46,
+      "ocfYi": 225.15,
+      "equityYi": 122.64,
+      "totalDebtYi": 824.58,
+      "capexYi": 71.44,
+      "grossMarginPct": 26.15,
+      "eps": 3.41
+    }
+  ],
+  "peers": [
+    "002594",
+    "600104",
+    "601633"
+  ]
+}

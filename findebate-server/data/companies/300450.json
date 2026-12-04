@@ -1,0 +1,51 @@
+{
+  "code": "300450",
+  "name": "先导智能",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 34.25,
+    "sharesYi": 16.74,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 139.32,
+      "netProfitYi": 23.18,
+      "ocfYi": 16.91,
+      "equityYi": 111.25,
+      "totalDebtYi": 218.52,
+      "capexYi": 9.87,
+      "grossMarginPct": 37.75,
+      "eps": 1.48
+    },
+    {
+      "year": 2023,
+      "revenueYi": 166.28,
+      "netProfitYi": 17.75,
+      "ocfYi": -8.63,
+      "equityYi": 118.48,
+      "totalDebtYi": 234.46,
+      "capexYi": 5.52,
+      "grossMarginPct": 35.6,
+      "eps": 1.13
+    },
+    {
+      "year": 2024,
+      "revenueYi": 118.55,
+      "netProfitYi": 2.86,
+      "ocfYi": -15.67,
+      "equityYi": 115.98,
+      "totalDebtYi": 246.03,
+      "capexYi": 8.73,
+      "grossMarginPct": 34.98,
+      "eps": 0.18
+    }
+  ],
+  "peers": [
+    "300750",
+    "300014",
+    "301511"
+  ]
+}

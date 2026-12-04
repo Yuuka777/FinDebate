@@ -1,0 +1,51 @@
+{
+  "code": "600030",
+  "name": "中信证券",
+  "industry": "证券",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 25.99,
+    "sharesYi": 156.24,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 651.09,
+      "netProfitYi": 213.17,
+      "ocfYi": 785.23,
+      "equityYi": 2531.18,
+      "totalDebtYi": 10502.31,
+      "capexYi": 13.04,
+      "grossMarginPct": null,
+      "eps": 1.42
+    },
+    {
+      "year": 2023,
+      "revenueYi": 600.68,
+      "netProfitYi": 197.21,
+      "ocfYi": -408.37,
+      "equityYi": 2688.4,
+      "totalDebtYi": 11791.6,
+      "capexYi": 15.8,
+      "grossMarginPct": null,
+      "eps": 1.3
+    },
+    {
+      "year": 2024,
+      "revenueYi": 581.19,
+      "netProfitYi": 217.04,
+      "ocfYi": 1725.63,
+      "equityYi": 2931.09,
+      "totalDebtYi": 14119.44,
+      "capexYi": 12.93,
+      "grossMarginPct": null,
+      "eps": 1.41
+    }
+  ],
+  "peers": [
+    "601211",
+    "601066",
+    "601688"
+  ]
+}

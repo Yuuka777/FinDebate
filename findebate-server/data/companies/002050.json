@@ -1,0 +1,51 @@
+{
+  "code": "002050",
+  "name": "三花智控",
+  "industry": "家电行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 32.43,
+    "sharesYi": 42.08,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 213.48,
+      "netProfitYi": 25.73,
+      "ocfYi": 25.1,
+      "equityYi": 129.41,
+      "totalDebtYi": 148.42,
+      "capexYi": 29.42,
+      "grossMarginPct": 26.08,
+      "eps": 0.61
+    },
+    {
+      "year": 2023,
+      "revenueYi": 245.58,
+      "netProfitYi": 29.21,
+      "ocfYi": 37.24,
+      "equityYi": 178.94,
+      "totalDebtYi": 138.27,
+      "capexYi": 27.45,
+      "grossMarginPct": 27.62,
+      "eps": 0.69
+    },
+    {
+      "year": 2024,
+      "revenueYi": 279.47,
+      "netProfitYi": 30.99,
+      "ocfYi": 43.67,
+      "equityYi": 192.98,
+      "totalDebtYi": 168.35,
+      "capexYi": 32.9,
+      "grossMarginPct": 27.47,
+      "eps": 0.84
+    }
+  ],
+  "peers": [
+    "000333",
+    "000651",
+    "600690"
+  ]
+}

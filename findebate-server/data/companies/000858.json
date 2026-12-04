@@ -16,7 +16,7 @@
       "ocfYi": 244.31,
       "equityYi": 1140.28,
       "totalDebtYi": 361.25,
-      "capexYi": null,
+      "capexYi": 17.81,
       "grossMarginPct": 75.42,
       "eps": 6.88
     },
@@ -27,7 +27,7 @@
       "ocfYi": 417.42,
       "equityYi": 1295.58,
       "totalDebtYi": 330.84,
-      "capexYi": null,
+      "capexYi": 29.57,
       "grossMarginPct": 75.79,
       "eps": 7.78
     },
@@ -38,12 +38,14 @@
       "ocfYi": 339.4,
       "equityYi": 1332.85,
       "totalDebtYi": 518.57,
-      "capexYi": null,
+      "capexYi": 26.66,
       "grossMarginPct": 77.05,
       "eps": 8.21
     }
   ],
   "peers": [
-    "600519"
+    "600519",
+    "600809",
+    "000568"
   ]
 }

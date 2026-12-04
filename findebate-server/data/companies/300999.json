@@ -1,0 +1,51 @@
+{
+  "code": "300999",
+  "name": "金龙鱼",
+  "industry": "食品饮料",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 25.19,
+    "sharesYi": 54.22,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 2574.85,
+      "netProfitYi": 30.11,
+      "ocfYi": 7.25,
+      "equityYi": 887.07,
+      "totalDebtYi": 1346.6,
+      "capexYi": 113.61,
+      "grossMarginPct": 5.68,
+      "eps": 0.56
+    },
+    {
+      "year": 2023,
+      "revenueYi": 2515.24,
+      "netProfitYi": 28.48,
+      "ocfYi": 149.21,
+      "equityYi": 914.96,
+      "totalDebtYi": 1425.35,
+      "capexYi": 106.99,
+      "grossMarginPct": 4.83,
+      "eps": 0.53
+    },
+    {
+      "year": 2024,
+      "revenueYi": 2382.79,
+      "netProfitYi": 25.02,
+      "ocfYi": 60.38,
+      "equityYi": 937.37,
+      "totalDebtYi": 1268.54,
+      "capexYi": 70.79,
+      "grossMarginPct": 5.36,
+      "eps": 0.46
+    }
+  ],
+  "peers": [
+    "603288",
+    "600887",
+    "605499"
+  ]
+}

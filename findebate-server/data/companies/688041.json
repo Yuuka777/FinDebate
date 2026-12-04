@@ -1,0 +1,51 @@
+{
+  "code": "688041",
+  "name": "海光信息",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 209.74,
+    "sharesYi": 23.24,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 51.25,
+      "netProfitYi": 8.04,
+      "ocfYi": -0.43,
+      "equityYi": 170.53,
+      "totalDebtYi": 37.04,
+      "capexYi": 13.81,
+      "grossMarginPct": 52.42,
+      "eps": 0.38
+    },
+    {
+      "year": 2023,
+      "revenueYi": 60.12,
+      "netProfitYi": 12.63,
+      "ocfYi": 8.14,
+      "equityYi": 187.05,
+      "totalDebtYi": 25.82,
+      "capexYi": 9.18,
+      "grossMarginPct": 59.67,
+      "eps": 0.54
+    },
+    {
+      "year": 2024,
+      "revenueYi": 91.62,
+      "netProfitYi": 19.31,
+      "ocfYi": 9.77,
+      "equityYi": 202.51,
+      "totalDebtYi": 59.08,
+      "capexYi": 9.45,
+      "grossMarginPct": 63.72,
+      "eps": 0.83
+    }
+  ],
+  "peers": [
+    "688981",
+    "688256",
+    "002371"
+  ]
+}

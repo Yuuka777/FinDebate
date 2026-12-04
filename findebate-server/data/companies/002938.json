@@ -1,0 +1,51 @@
+{
+  "code": "002938",
+  "name": "鹏鼎控股",
+  "industry": "电子元件",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 80.53,
+    "sharesYi": 23.18,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 362.11,
+      "netProfitYi": 50.12,
+      "ocfYi": 109.57,
+      "equityYi": 279.37,
+      "totalDebtYi": 108.66,
+      "capexYi": 43.42,
+      "grossMarginPct": 24.0,
+      "eps": 2.16
+    },
+    {
+      "year": 2023,
+      "revenueYi": 320.66,
+      "netProfitYi": 32.87,
+      "ocfYi": 79.69,
+      "equityYi": 296.51,
+      "totalDebtYi": 126.03,
+      "capexYi": 35.12,
+      "grossMarginPct": 21.34,
+      "eps": 1.42
+    },
+    {
+      "year": 2024,
+      "revenueYi": 351.4,
+      "netProfitYi": 36.2,
+      "ocfYi": 70.82,
+      "equityYi": 321.1,
+      "totalDebtYi": 122.21,
+      "capexYi": 28.44,
+      "grossMarginPct": 20.76,
+      "eps": 1.56
+    }
+  ],
+  "peers": [
+    "600183",
+    "002384",
+    "002916"
+  ]
+}

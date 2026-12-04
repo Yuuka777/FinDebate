@@ -1,0 +1,51 @@
+{
+  "code": "002475",
+  "name": "立讯精密",
+  "industry": "消费电子",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 46.15,
+    "sharesYi": 77.43,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 2140.28,
+      "netProfitYi": 91.63,
+      "ocfYi": 127.28,
+      "equityYi": 453.43,
+      "totalDebtYi": 896.0,
+      "capexYi": 135.84,
+      "grossMarginPct": 12.19,
+      "eps": 1.29
+    },
+    {
+      "year": 2023,
+      "revenueYi": 2319.05,
+      "netProfitYi": 109.53,
+      "ocfYi": 276.05,
+      "equityYi": 563.1,
+      "totalDebtYi": 917.07,
+      "capexYi": 113.87,
+      "grossMarginPct": 11.58,
+      "eps": 1.54
+    },
+    {
+      "year": 2024,
+      "revenueYi": 2687.95,
+      "netProfitYi": 133.66,
+      "ocfYi": 271.17,
+      "equityYi": 693.27,
+      "totalDebtYi": 1391.4,
+      "capexYi": 121.11,
+      "grossMarginPct": 10.41,
+      "eps": 1.86
+    }
+  ],
+  "peers": [
+    "601138",
+    "300433",
+    "300857"
+  ]
+}

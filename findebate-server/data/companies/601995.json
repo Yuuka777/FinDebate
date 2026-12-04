@@ -1,0 +1,51 @@
+{
+  "code": "601995",
+  "name": "中金公司",
+  "industry": "证券",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 30.83,
+    "sharesYi": 48.27,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 260.87,
+      "netProfitYi": 75.98,
+      "ocfYi": 499.42,
+      "equityYi": 991.88,
+      "totalDebtYi": 5492.89,
+      "capexYi": 15.86,
+      "grossMarginPct": null,
+      "eps": 1.46
+    },
+    {
+      "year": 2023,
+      "revenueYi": 229.9,
+      "netProfitYi": 61.56,
+      "ocfYi": -105.84,
+      "equityYi": 1046.03,
+      "totalDebtYi": 5194.09,
+      "capexYi": 14.6,
+      "grossMarginPct": null,
+      "eps": 1.14
+    },
+    {
+      "year": 2024,
+      "revenueYi": 213.33,
+      "netProfitYi": 56.94,
+      "ocfYi": 418.74,
+      "equityYi": 1153.48,
+      "totalDebtYi": 5590.94,
+      "capexYi": 9.42,
+      "grossMarginPct": null,
+      "eps": 1.04
+    }
+  ],
+  "peers": [
+    "600030",
+    "601211",
+    "601066"
+  ]
+}

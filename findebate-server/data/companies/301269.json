@@ -1,0 +1,51 @@
+{
+  "code": "301269",
+  "name": "华大九天",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 97.82,
+    "sharesYi": 5.48,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 7.98,
+      "netProfitYi": 1.86,
+      "ocfYi": 4.46,
+      "equityYi": 46.52,
+      "totalDebtYi": 7.44,
+      "capexYi": 4.2,
+      "grossMarginPct": 90.25,
+      "eps": 0.34
+    },
+    {
+      "year": 2023,
+      "revenueYi": 10.1,
+      "netProfitYi": 2.01,
+      "ocfYi": 2.49,
+      "equityYi": 47.83,
+      "totalDebtYi": 7.52,
+      "capexYi": 1.15,
+      "grossMarginPct": 93.78,
+      "eps": 0.37
+    },
+    {
+      "year": 2024,
+      "revenueYi": 12.22,
+      "netProfitYi": 1.09,
+      "ocfYi": -0.52,
+      "equityYi": 50.04,
+      "totalDebtYi": 6.25,
+      "capexYi": 0.79,
+      "grossMarginPct": 93.31,
+      "eps": 0.2
+    }
+  ],
+  "peers": [
+    "300033",
+    "688111",
+    "002230"
+  ]
+}

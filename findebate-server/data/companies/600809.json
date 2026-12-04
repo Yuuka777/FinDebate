@@ -1,0 +1,51 @@
+{
+  "code": "600809",
+  "name": "山西汾酒",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 114.29,
+    "sharesYi": 12.2,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 262.14,
+      "netProfitYi": 80.96,
+      "ocfYi": 103.1,
+      "equityYi": 213.21,
+      "totalDebtYi": 149.45,
+      "capexYi": 8.26,
+      "grossMarginPct": 75.36,
+      "eps": 6.65
+    },
+    {
+      "year": 2023,
+      "revenueYi": 319.28,
+      "netProfitYi": 104.38,
+      "ocfYi": 72.25,
+      "equityYi": 278.37,
+      "totalDebtYi": 158.21,
+      "capexYi": 4.85,
+      "grossMarginPct": 75.31,
+      "eps": 8.56
+    },
+    {
+      "year": 2024,
+      "revenueYi": 360.11,
+      "netProfitYi": 122.43,
+      "ocfYi": 121.72,
+      "equityYi": 347.54,
+      "totalDebtYi": 182.91,
+      "capexYi": 6.38,
+      "grossMarginPct": 76.2,
+      "eps": 10.04
+    }
+  ],
+  "peers": [
+    "600519",
+    "000858",
+    "000568"
+  ]
+}

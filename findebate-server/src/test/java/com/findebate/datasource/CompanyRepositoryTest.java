@@ -27,7 +27,7 @@ class CompanyRepositoryTest {
     void shouldLoadAllCompaniesWithValidData() {
         //读取全部公司
         List<CompanyData> companies = companyRepository.findAll();
-        assertEquals(8, companies.size());
+        assertTrue(companies.size() >= 100);
         assertEquals("000001", companies.getFirst().getCode());
 
         //逐家检查年度条数、年度顺序与同业引用

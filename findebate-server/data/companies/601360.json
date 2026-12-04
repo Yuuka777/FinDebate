@@ -1,0 +1,51 @@
+{
+  "code": "601360",
+  "name": "三六零",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 8.92,
+    "sharesYi": 70.0,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 95.21,
+      "netProfitYi": -22.04,
+      "ocfYi": 5.57,
+      "equityYi": 317.33,
+      "totalDebtYi": 69.38,
+      "capexYi": 4.54,
+      "grossMarginPct": 58.8,
+      "eps": -0.31
+    },
+    {
+      "year": 2023,
+      "revenueYi": 90.55,
+      "netProfitYi": -4.92,
+      "ocfYi": 9.24,
+      "equityYi": 319.08,
+      "totalDebtYi": 83.18,
+      "capexYi": 5.01,
+      "grossMarginPct": 60.61,
+      "eps": -0.07
+    },
+    {
+      "year": 2024,
+      "revenueYi": 79.48,
+      "netProfitYi": -10.94,
+      "ocfYi": 3.26,
+      "equityYi": 302.06,
+      "totalDebtYi": 81.21,
+      "capexYi": 7.59,
+      "grossMarginPct": 66.1,
+      "eps": -0.16
+    }
+  ],
+  "peers": [
+    "300033",
+    "688111",
+    "002230"
+  ]
+}

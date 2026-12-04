@@ -1,0 +1,51 @@
+{
+  "code": "601939",
+  "name": "建设银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 11.37,
+    "sharesYi": 2616.0,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 7837.6,
+      "netProfitYi": 3247.27,
+      "ocfYi": 9784.19,
+      "equityYi": 28554.5,
+      "totalDebtYi": 317244.67,
+      "capexYi": 237.51,
+      "grossMarginPct": null,
+      "eps": 1.28
+    },
+    {
+      "year": 2023,
+      "revenueYi": 7697.36,
+      "netProfitYi": 3326.53,
+      "ocfYi": 6428.5,
+      "equityYi": 31501.45,
+      "totalDebtYi": 351527.52,
+      "capexYi": 250.93,
+      "grossMarginPct": null,
+      "eps": 1.31
+    },
+    {
+      "year": 2024,
+      "revenueYi": 7469.7,
+      "netProfitYi": 3355.77,
+      "ocfYi": 3380.23,
+      "equityYi": 33221.27,
+      "totalDebtYi": 372271.84,
+      "capexYi": 291.72,
+      "grossMarginPct": null,
+      "eps": 1.31
+    }
+  ],
+  "peers": [
+    "601398",
+    "601288",
+    "601988"
+  ]
+}

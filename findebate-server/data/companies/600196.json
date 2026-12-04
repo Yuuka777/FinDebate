@@ -1,0 +1,51 @@
+{
+  "code": "600196",
+  "name": "复星医药",
+  "industry": "化学制药",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 23.51,
+    "sharesYi": 26.7,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 439.52,
+      "netProfitYi": 37.31,
+      "ocfYi": 42.18,
+      "equityYi": 445.82,
+      "totalDebtYi": 530.55,
+      "capexYi": 58.89,
+      "grossMarginPct": 47.28,
+      "eps": 1.43
+    },
+    {
+      "year": 2023,
+      "revenueYi": 414.0,
+      "netProfitYi": 23.86,
+      "ocfYi": 34.14,
+      "equityYi": 456.85,
+      "totalDebtYi": 568.53,
+      "capexYi": 53.37,
+      "grossMarginPct": 47.84,
+      "eps": 0.89
+    },
+    {
+      "year": 2024,
+      "revenueYi": 410.67,
+      "netProfitYi": 27.7,
+      "ocfYi": 44.77,
+      "equityYi": 472.61,
+      "totalDebtYi": 575.27,
+      "capexYi": 44.1,
+      "grossMarginPct": 47.97,
+      "eps": 1.04
+    }
+  ],
+  "peers": [
+    "600276",
+    "002001",
+    "002653"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "002594",
+  "name": "比亚迪",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 82.18,
+    "sharesYi": 91.17,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 4240.61,
+      "netProfitYi": 166.22,
+      "ocfYi": 1408.38,
+      "equityYi": 1110.29,
+      "totalDebtYi": 3724.71,
+      "capexYi": 974.57,
+      "grossMarginPct": 17.04,
+      "eps": 1.82
+    },
+    {
+      "year": 2023,
+      "revenueYi": 6023.15,
+      "netProfitYi": 300.41,
+      "ocfYi": 1697.25,
+      "equityYi": 1388.1,
+      "totalDebtYi": 5290.86,
+      "capexYi": 1220.94,
+      "grossMarginPct": 18.58,
+      "eps": 3.29
+    },
+    {
+      "year": 2024,
+      "revenueYi": 7771.02,
+      "netProfitYi": 402.54,
+      "ocfYi": 1334.54,
+      "equityYi": 1852.51,
+      "totalDebtYi": 5846.68,
+      "capexYi": 973.6,
+      "grossMarginPct": 19.44,
+      "eps": 4.61
+    }
+  ],
+  "peers": [
+    "600104",
+    "601633",
+    "601127"
+  ]
+}

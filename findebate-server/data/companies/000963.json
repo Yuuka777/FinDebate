@@ -1,0 +1,51 @@
+{
+  "code": "000963",
+  "name": "华东医药",
+  "industry": "化学制药",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 26.58,
+    "sharesYi": 17.54,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 377.15,
+      "netProfitYi": 24.99,
+      "ocfYi": 23.82,
+      "equityYi": 185.78,
+      "totalDebtYi": 120.16,
+      "capexYi": 11.93,
+      "grossMarginPct": 31.9,
+      "eps": 1.43
+    },
+    {
+      "year": 2023,
+      "revenueYi": 406.24,
+      "netProfitYi": 28.39,
+      "ocfYi": 39.29,
+      "equityYi": 210.48,
+      "totalDebtYi": 119.27,
+      "capexYi": 16.07,
+      "grossMarginPct": 32.4,
+      "eps": 1.62
+    },
+    {
+      "year": 2024,
+      "revenueYi": 419.06,
+      "netProfitYi": 35.12,
+      "ocfYi": 37.49,
+      "equityYi": 230.6,
+      "totalDebtYi": 143.15,
+      "capexYi": 17.28,
+      "grossMarginPct": 33.21,
+      "eps": 2.0
+    }
+  ],
+  "peers": [
+    "600276",
+    "002001",
+    "002653"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "002230",
+  "name": "科大讯飞",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 37.22,
+    "sharesYi": 24.02,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 188.2,
+      "netProfitYi": 5.61,
+      "ocfYi": 6.31,
+      "equityYi": 164.0,
+      "totalDebtYi": 160.12,
+      "capexYi": 22.68,
+      "grossMarginPct": 40.83,
+      "eps": 0.24
+    },
+    {
+      "year": 2023,
+      "revenueYi": 196.5,
+      "netProfitYi": 6.57,
+      "ocfYi": 3.5,
+      "equityYi": 170.32,
+      "totalDebtYi": 200.99,
+      "capexYi": 40.82,
+      "grossMarginPct": 42.66,
+      "eps": 0.28
+    },
+    {
+      "year": 2024,
+      "revenueYi": 233.43,
+      "netProfitYi": 5.6,
+      "ocfYi": 24.95,
+      "equityYi": 177.93,
+      "totalDebtYi": 227.64,
+      "capexYi": 32.2,
+      "grossMarginPct": 42.63,
+      "eps": 0.24
+    }
+  ],
+  "peers": [
+    "300033",
+    "688111",
+    "601360"
+  ]
+}

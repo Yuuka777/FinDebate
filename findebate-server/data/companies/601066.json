@@ -1,0 +1,51 @@
+{
+  "code": "601066",
+  "name": "中信建投",
+  "industry": "证券",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 23.06,
+    "sharesYi": 77.57,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 275.65,
+      "netProfitYi": 75.19,
+      "ocfYi": 399.9,
+      "equityYi": 932.51,
+      "totalDebtYi": 4159.1,
+      "capexYi": 5.47,
+      "grossMarginPct": null,
+      "eps": 0.86
+    },
+    {
+      "year": 2023,
+      "revenueYi": 232.43,
+      "netProfitYi": 70.34,
+      "ocfYi": -200.57,
+      "equityYi": 974.78,
+      "totalDebtYi": 4252.26,
+      "capexYi": 10.78,
+      "grossMarginPct": null,
+      "eps": 0.78
+    },
+    {
+      "year": 2024,
+      "revenueYi": 190.53,
+      "netProfitYi": 72.23,
+      "ocfYi": 295.0,
+      "equityYi": 1064.69,
+      "totalDebtYi": 4598.99,
+      "capexYi": 5.39,
+      "grossMarginPct": null,
+      "eps": 0.93
+    }
+  ],
+  "peers": [
+    "600030",
+    "601211",
+    "601688"
+  ]
+}

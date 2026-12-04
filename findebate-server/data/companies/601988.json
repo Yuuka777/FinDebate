@@ -1,0 +1,51 @@
+{
+  "code": "601988",
+  "name": "中国银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 7.07,
+    "sharesYi": 3222.12,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 5853.67,
+      "netProfitYi": 2265.22,
+      "ocfYi": -218.55,
+      "equityYi": 24239.73,
+      "totalDebtYi": 263302.47,
+      "capexYi": 277.38,
+      "grossMarginPct": null,
+      "eps": 0.72
+    },
+    {
+      "year": 2023,
+      "revenueYi": 6228.89,
+      "netProfitYi": 2319.04,
+      "ocfYi": 8164.46,
+      "equityYi": 26295.1,
+      "totalDebtYi": 296753.51,
+      "capexYi": 291.48,
+      "grossMarginPct": null,
+      "eps": 0.74
+    },
+    {
+      "year": 2024,
+      "revenueYi": 6300.9,
+      "netProfitYi": 2378.41,
+      "ocfYi": 5509.66,
+      "equityYi": 28162.31,
+      "totalDebtYi": 321083.35,
+      "capexYi": 272.36,
+      "grossMarginPct": null,
+      "eps": 0.75
+    }
+  ],
+  "peers": [
+    "601398",
+    "601939",
+    "601288"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "688981",
+  "name": "中芯国际",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 106.0,
+    "sharesYi": 85.62,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 495.16,
+      "netProfitYi": 121.33,
+      "ocfYi": 365.91,
+      "equityYi": 1333.72,
+      "totalDebtYi": 1033.99,
+      "capexYi": 422.06,
+      "grossMarginPct": 38.3,
+      "eps": 1.53
+    },
+    {
+      "year": 2023,
+      "revenueYi": 452.5,
+      "netProfitYi": 48.23,
+      "ocfYi": 230.48,
+      "equityYi": 1424.76,
+      "totalDebtYi": 1199.93,
+      "capexYi": 538.65,
+      "grossMarginPct": 21.89,
+      "eps": 0.61
+    },
+    {
+      "year": 2024,
+      "revenueYi": 577.96,
+      "netProfitYi": 36.99,
+      "ocfYi": 226.59,
+      "equityYi": 1481.91,
+      "totalDebtYi": 1243.08,
+      "capexYi": 545.59,
+      "grossMarginPct": 18.59,
+      "eps": 0.46
+    }
+  ],
+  "peers": [
+    "688256",
+    "688041",
+    "002371"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "605499",
+  "name": "东鹏饮料",
+  "industry": "食品饮料",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 111.98,
+    "sharesYi": 7.34,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 85.05,
+      "netProfitYi": 14.41,
+      "ocfYi": 20.26,
+      "equityYi": 50.65,
+      "totalDebtYi": 68.05,
+      "capexYi": 7.93,
+      "grossMarginPct": 42.33,
+      "eps": 1.96
+    },
+    {
+      "year": 2023,
+      "revenueYi": 112.63,
+      "netProfitYi": 20.4,
+      "ocfYi": 32.81,
+      "equityYi": 63.24,
+      "totalDebtYi": 83.86,
+      "capexYi": 9.18,
+      "grossMarginPct": 43.07,
+      "eps": 2.78
+    },
+    {
+      "year": 2024,
+      "revenueYi": 158.39,
+      "netProfitYi": 33.27,
+      "ocfYi": 57.89,
+      "equityYi": 76.88,
+      "totalDebtYi": 149.85,
+      "capexYi": 16.87,
+      "grossMarginPct": 44.81,
+      "eps": 4.53
+    }
+  ],
+  "peers": [
+    "603288",
+    "600887",
+    "300999"
+  ]
+}

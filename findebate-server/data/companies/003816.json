@@ -1,0 +1,51 @@
+{
+  "code": "003816",
+  "name": "中国广核",
+  "industry": "电力行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 4.43,
+    "sharesYi": 504.99,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 828.22,
+      "netProfitYi": 99.64,
+      "ocfYi": 313.68,
+      "equityYi": 1070.26,
+      "totalDebtYi": 2510.83,
+      "capexYi": 118.4,
+      "grossMarginPct": 33.25,
+      "eps": 0.2
+    },
+    {
+      "year": 2023,
+      "revenueYi": 825.49,
+      "netProfitYi": 107.25,
+      "ocfYi": 331.2,
+      "equityYi": 1132.36,
+      "totalDebtYi": 2499.46,
+      "capexYi": 142.46,
+      "grossMarginPct": 35.97,
+      "eps": 0.21
+    },
+    {
+      "year": 2024,
+      "revenueYi": 789.45,
+      "netProfitYi": 108.38,
+      "ocfYi": 375.06,
+      "equityYi": 1285.85,
+      "totalDebtYi": 2885.88,
+      "capexYi": 319.33,
+      "grossMarginPct": 37.43,
+      "eps": 0.22
+    }
+  ],
+  "peers": [
+    "600900",
+    "600025",
+    "601985"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "601398",
+  "name": "工商银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 8.49,
+    "sharesYi": 3564.06,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 8757.34,
+      "netProfitYi": 3611.32,
+      "ocfYi": 14046.57,
+      "equityYi": 34961.09,
+      "totalDebtYi": 360947.27,
+      "capexYi": 137.13,
+      "grossMarginPct": null,
+      "eps": 0.97
+    },
+    {
+      "year": 2023,
+      "revenueYi": 8430.7,
+      "netProfitYi": 3639.93,
+      "ocfYi": 14170.02,
+      "equityYi": 37568.87,
+      "totalDebtYi": 409204.91,
+      "capexYi": 144.94,
+      "grossMarginPct": null,
+      "eps": 0.98
+    },
+    {
+      "year": 2024,
+      "revenueYi": 8218.03,
+      "netProfitYi": 3658.63,
+      "ocfYi": 5791.94,
+      "equityYi": 39698.41,
+      "totalDebtYi": 448344.8,
+      "capexYi": 355.85,
+      "grossMarginPct": null,
+      "eps": 0.98
+    }
+  ],
+  "peers": [
+    "601939",
+    "601288",
+    "601988"
+  ]
+}

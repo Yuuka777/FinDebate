@@ -1,0 +1,51 @@
+{
+  "code": "600362",
+  "name": "江西铜业",
+  "industry": "有色金属",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 41.55,
+    "sharesYi": 34.63,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 4799.38,
+      "netProfitYi": 59.94,
+      "ocfYi": 106.41,
+      "equityYi": 735.19,
+      "totalDebtYi": 853.8,
+      "capexYi": 53.15,
+      "grossMarginPct": 2.99,
+      "eps": 1.73
+    },
+    {
+      "year": 2023,
+      "revenueYi": 5218.93,
+      "netProfitYi": 65.05,
+      "ocfYi": 109.31,
+      "equityYi": 674.22,
+      "totalDebtYi": 914.02,
+      "capexYi": 68.11,
+      "grossMarginPct": 2.68,
+      "eps": 1.88
+    },
+    {
+      "year": 2024,
+      "revenueYi": 5166.09,
+      "netProfitYi": 69.62,
+      "ocfYi": 24.28,
+      "equityYi": 779.45,
+      "totalDebtYi": 1053.26,
+      "capexYi": 65.91,
+      "grossMarginPct": 3.55,
+      "eps": 2.01
+    }
+  ],
+  "peers": [
+    "002379",
+    "601600",
+    "000807"
+  ]
+}

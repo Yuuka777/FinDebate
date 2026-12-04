@@ -1,0 +1,51 @@
+{
+  "code": "603195",
+  "name": "公牛集团",
+  "industry": "家电行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 38.98,
+    "sharesYi": 18.03,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 140.81,
+      "netProfitYi": 31.89,
+      "ocfYi": 30.58,
+      "equityYi": 123.99,
+      "totalDebtYi": 42.37,
+      "capexYi": 10.19,
+      "grossMarginPct": 38.0,
+      "eps": 1.77
+    },
+    {
+      "year": 2023,
+      "revenueYi": 156.95,
+      "netProfitYi": 38.7,
+      "ocfYi": 48.27,
+      "equityYi": 144.46,
+      "totalDebtYi": 53.02,
+      "capexYi": 6.55,
+      "grossMarginPct": 43.2,
+      "eps": 2.15
+    },
+    {
+      "year": 2024,
+      "revenueYi": 168.31,
+      "netProfitYi": 42.72,
+      "ocfYi": 37.3,
+      "equityYi": 158.66,
+      "totalDebtYi": 46.19,
+      "capexYi": 9.39,
+      "grossMarginPct": 43.25,
+      "eps": 2.36
+    }
+  ],
+  "peers": [
+    "000333",
+    "000651",
+    "600690"
+  ]
+}

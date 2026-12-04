@@ -1,0 +1,51 @@
+{
+  "code": "600104",
+  "name": "上汽集团",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 10.76,
+    "sharesYi": 114.95,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 7209.88,
+      "netProfitYi": 161.18,
+      "ocfYi": 95.05,
+      "equityYi": 2792.34,
+      "totalDebtYi": 6538.07,
+      "capexYi": 229.35,
+      "grossMarginPct": 9.61,
+      "eps": 1.4
+    },
+    {
+      "year": 2023,
+      "revenueYi": 7261.99,
+      "netProfitYi": 141.06,
+      "ocfYi": 423.34,
+      "equityYi": 2863.19,
+      "totalDebtYi": 6637.43,
+      "capexYi": 194.1,
+      "grossMarginPct": 9.49,
+      "eps": 1.23
+    },
+    {
+      "year": 2024,
+      "revenueYi": 6140.74,
+      "netProfitYi": 16.66,
+      "ocfYi": 692.68,
+      "equityYi": 2878.4,
+      "totalDebtYi": 6104.08,
+      "capexYi": 208.02,
+      "grossMarginPct": 9.38,
+      "eps": 0.15
+    }
+  ],
+  "peers": [
+    "002594",
+    "601633",
+    "601127"
+  ]
+}

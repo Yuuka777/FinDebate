@@ -1,0 +1,51 @@
+{
+  "code": "000596",
+  "name": "古井贡酒",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 87.88,
+    "sharesYi": 5.29,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 167.13,
+      "netProfitYi": 31.43,
+      "ocfYi": 31.08,
+      "equityYi": 185.21,
+      "totalDebtYi": 104.57,
+      "capexYi": 15.8,
+      "grossMarginPct": 77.17,
+      "eps": 5.95
+    },
+    {
+      "year": 2023,
+      "revenueYi": 202.54,
+      "netProfitYi": 45.89,
+      "ocfYi": 44.96,
+      "equityYi": 215.25,
+      "totalDebtYi": 130.07,
+      "capexYi": 23.81,
+      "grossMarginPct": 79.07,
+      "eps": 8.68
+    },
+    {
+      "year": 2024,
+      "revenueYi": 235.78,
+      "netProfitYi": 55.17,
+      "ocfYi": 47.28,
+      "equityYi": 246.57,
+      "totalDebtYi": 148.29,
+      "capexYi": 24.27,
+      "grossMarginPct": 79.9,
+      "eps": 10.44
+    }
+  ],
+  "peers": [
+    "600519",
+    "000858",
+    "600809"
+  ]
+}

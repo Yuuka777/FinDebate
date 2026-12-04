@@ -1,0 +1,51 @@
+{
+  "code": "688256",
+  "name": "寒武纪",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 976.49,
+    "sharesYi": 6.29,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 7.29,
+      "netProfitYi": -12.56,
+      "ocfYi": -13.3,
+      "equityYi": 48.55,
+      "totalDebtYi": 8.31,
+      "capexYi": 2.84,
+      "grossMarginPct": 65.76,
+      "eps": -2.0
+    },
+    {
+      "year": 2023,
+      "revenueYi": 7.09,
+      "netProfitYi": -8.48,
+      "ocfYi": -5.96,
+      "equityYi": 56.5,
+      "totalDebtYi": 6.89,
+      "capexYi": 1.0,
+      "grossMarginPct": 69.16,
+      "eps": -1.35
+    },
+    {
+      "year": 2024,
+      "revenueYi": 11.74,
+      "netProfitYi": -4.52,
+      "ocfYi": -16.18,
+      "equityYi": 54.23,
+      "totalDebtYi": 12.87,
+      "capexYi": 3.66,
+      "grossMarginPct": 56.71,
+      "eps": -0.72
+    }
+  ],
+  "peers": [
+    "688981",
+    "688041",
+    "002371"
+  ]
+}

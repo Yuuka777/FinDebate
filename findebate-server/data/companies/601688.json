@@ -1,0 +1,51 @@
+{
+  "code": "601688",
+  "name": "华泰证券",
+  "industry": "证券",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 17.89,
+    "sharesYi": 90.27,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 320.32,
+      "netProfitYi": 110.54,
+      "ocfYi": 671.65,
+      "equityYi": 1650.95,
+      "totalDebtYi": 6787.14,
+      "capexYi": 14.32,
+      "grossMarginPct": null,
+      "eps": 1.18
+    },
+    {
+      "year": 2023,
+      "revenueYi": 365.78,
+      "netProfitYi": 127.51,
+      "ocfYi": -314.58,
+      "equityYi": 1791.08,
+      "totalDebtYi": 7232.91,
+      "capexYi": 16.76,
+      "grossMarginPct": null,
+      "eps": 1.35
+    },
+    {
+      "year": 2024,
+      "revenueYi": 335.19,
+      "netProfitYi": 153.51,
+      "ocfYi": 681.68,
+      "equityYi": 1916.74,
+      "totalDebtYi": 6223.77,
+      "capexYi": 18.06,
+      "grossMarginPct": null,
+      "eps": 1.62
+    }
+  ],
+  "peers": [
+    "600030",
+    "601211",
+    "601066"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "000063",
+  "name": "中兴通讯",
+  "industry": "通信设备",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 28.02,
+    "sharesYi": 47.84,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 1229.54,
+      "netProfitYi": 80.8,
+      "ocfYi": 75.78,
+      "equityYi": 586.41,
+      "totalDebtYi": 1214.1,
+      "capexYi": 49.52,
+      "grossMarginPct": 37.19,
+      "eps": 1.71
+    },
+    {
+      "year": 2023,
+      "revenueYi": 1242.51,
+      "netProfitYi": 93.26,
+      "ocfYi": 174.06,
+      "equityYi": 680.08,
+      "totalDebtYi": 1326.27,
+      "capexYi": 40.05,
+      "grossMarginPct": 41.49,
+      "eps": 1.96
+    },
+    {
+      "year": 2024,
+      "revenueYi": 1212.99,
+      "netProfitYi": 84.25,
+      "ocfYi": 114.8,
+      "equityYi": 728.08,
+      "totalDebtYi": 1342.13,
+      "capexYi": 40.15,
+      "grossMarginPct": 37.91,
+      "eps": 1.76
+    }
+  ],
+  "peers": [
+    "300308",
+    "300502",
+    "601869"
+  ]
+}

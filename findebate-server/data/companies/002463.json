@@ -1,0 +1,51 @@
+{
+  "code": "002463",
+  "name": "沪电股份",
+  "industry": "电子元件",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 115.9,
+    "sharesYi": 19.24,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 83.36,
+      "netProfitYi": 13.62,
+      "ocfYi": 15.66,
+      "equityYi": 82.67,
+      "totalDebtYi": 42.34,
+      "capexYi": 8.77,
+      "grossMarginPct": 30.28,
+      "eps": 0.72
+    },
+    {
+      "year": 2023,
+      "revenueYi": 89.38,
+      "netProfitYi": 15.13,
+      "ocfYi": 22.43,
+      "equityYi": 97.85,
+      "totalDebtYi": 61.98,
+      "capexYi": 8.1,
+      "grossMarginPct": 31.01,
+      "eps": 0.79
+    },
+    {
+      "year": 2024,
+      "revenueYi": 133.42,
+      "netProfitYi": 25.87,
+      "ocfYi": 23.25,
+      "equityYi": 118.41,
+      "totalDebtYi": 92.79,
+      "capexYi": 21.48,
+      "grossMarginPct": 34.54,
+      "eps": 1.35
+    }
+  ],
+  "peers": [
+    "600183",
+    "002384",
+    "002916"
+  ]
+}

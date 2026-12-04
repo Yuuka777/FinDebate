@@ -1,0 +1,51 @@
+{
+  "code": "000895",
+  "name": "双汇发展",
+  "industry": "食品饮料",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 23.44,
+    "sharesYi": 34.65,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 625.76,
+      "netProfitYi": 56.21,
+      "ocfYi": 75.65,
+      "equityYi": 218.53,
+      "totalDebtYi": 142.3,
+      "capexYi": 35.49,
+      "grossMarginPct": 16.39,
+      "eps": 1.62
+    },
+    {
+      "year": 2023,
+      "revenueYi": 598.93,
+      "netProfitYi": 50.53,
+      "ocfYi": 33.88,
+      "equityYi": 208.43,
+      "totalDebtYi": 155.29,
+      "capexYi": 24.12,
+      "grossMarginPct": 17.05,
+      "eps": 1.46
+    },
+    {
+      "year": 2024,
+      "revenueYi": 595.61,
+      "netProfitYi": 49.89,
+      "ocfYi": 84.16,
+      "equityYi": 211.18,
+      "totalDebtYi": 159.6,
+      "capexYi": 13.88,
+      "grossMarginPct": 17.69,
+      "eps": 1.44
+    }
+  ],
+  "peers": [
+    "603288",
+    "600887",
+    "300999"
+  ]
+}

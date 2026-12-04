@@ -1,0 +1,51 @@
+{
+  "code": "601168",
+  "name": "西部矿业",
+  "industry": "有色金属",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 35.31,
+    "sharesYi": 23.83,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 402.38,
+      "netProfitYi": 34.17,
+      "ocfYi": 102.97,
+      "equityYi": 162.21,
+      "totalDebtYi": 328.84,
+      "capexYi": 18.93,
+      "grossMarginPct": 19.12,
+      "eps": 1.43
+    },
+    {
+      "year": 2023,
+      "revenueYi": 427.48,
+      "netProfitYi": 27.89,
+      "ocfYi": 62.39,
+      "equityYi": 152.68,
+      "totalDebtYi": 317.23,
+      "capexYi": 28.89,
+      "grossMarginPct": 18.04,
+      "eps": 1.17
+    },
+    {
+      "year": 2024,
+      "revenueYi": 500.26,
+      "netProfitYi": 29.32,
+      "ocfYi": 82.46,
+      "equityYi": 170.9,
+      "totalDebtYi": 321.78,
+      "capexYi": 32.91,
+      "grossMarginPct": 19.9,
+      "eps": 1.23
+    }
+  ],
+  "peers": [
+    "002379",
+    "601600",
+    "600362"
+  ]
+}

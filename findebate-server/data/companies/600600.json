@@ -1,0 +1,51 @@
+{
+  "code": "600600",
+  "name": "青岛啤酒",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 51.25,
+    "sharesYi": 13.64,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 321.72,
+      "netProfitYi": 37.11,
+      "ocfYi": 48.79,
+      "equityYi": 254.95,
+      "totalDebtYi": 240.39,
+      "capexYi": 17.8,
+      "grossMarginPct": 36.85,
+      "eps": 2.74
+    },
+    {
+      "year": 2023,
+      "revenueYi": 339.37,
+      "netProfitYi": 42.68,
+      "ocfYi": 27.78,
+      "equityYi": 274.49,
+      "totalDebtYi": 210.01,
+      "capexYi": 16.18,
+      "grossMarginPct": 38.66,
+      "eps": 3.14
+    },
+    {
+      "year": 2024,
+      "revenueYi": 321.38,
+      "netProfitYi": 43.45,
+      "ocfYi": 51.55,
+      "equityYi": 290.6,
+      "totalDebtYi": 215.61,
+      "capexYi": 21.41,
+      "grossMarginPct": 40.23,
+      "eps": 3.19
+    }
+  ],
+  "peers": [
+    "600519",
+    "000858",
+    "600809"
+  ]
+}

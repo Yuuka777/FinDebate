@@ -1,0 +1,51 @@
+{
+  "code": "300765",
+  "name": "新诺威",
+  "industry": "食品饮料",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 43.5,
+    "sharesYi": 14.05,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 26.26,
+      "netProfitYi": 7.26,
+      "ocfYi": 6.41,
+      "equityYi": 39.36,
+      "totalDebtYi": 6.4,
+      "capexYi": 1.14,
+      "grossMarginPct": 43.21,
+      "eps": 0.52
+    },
+    {
+      "year": 2023,
+      "revenueYi": 25.39,
+      "netProfitYi": 4.34,
+      "ocfYi": 7.21,
+      "equityYi": 52.81,
+      "totalDebtYi": 19.89,
+      "capexYi": 5.81,
+      "grossMarginPct": 46.07,
+      "eps": 0.31
+    },
+    {
+      "year": 2024,
+      "revenueYi": 19.81,
+      "netProfitYi": 0.54,
+      "ocfYi": -12.35,
+      "equityYi": 37.31,
+      "totalDebtYi": 15.26,
+      "capexYi": 4.78,
+      "grossMarginPct": 41.97,
+      "eps": 0.04
+    }
+  ],
+  "peers": [
+    "603288",
+    "600887",
+    "300999"
+  ]
+}

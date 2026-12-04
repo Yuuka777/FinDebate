@@ -1,0 +1,51 @@
+{
+  "code": "000568",
+  "name": "泸州老窖",
+  "industry": "酿酒行业",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 70.4,
+    "sharesYi": 14.72,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 251.24,
+      "netProfitYi": 103.65,
+      "ocfYi": 82.63,
+      "equityYi": 342.08,
+      "totalDebtYi": 170.57,
+      "capexYi": 10.35,
+      "grossMarginPct": 86.59,
+      "eps": 7.06
+    },
+    {
+      "year": 2023,
+      "revenueYi": 302.33,
+      "netProfitYi": 132.46,
+      "ocfYi": 106.48,
+      "equityYi": 413.91,
+      "totalDebtYi": 217.63,
+      "capexYi": 15.02,
+      "grossMarginPct": 88.3,
+      "eps": 9.02
+    },
+    {
+      "year": 2024,
+      "revenueYi": 311.96,
+      "netProfitYi": 134.73,
+      "ocfYi": 191.82,
+      "equityYi": 473.89,
+      "totalDebtYi": 208.27,
+      "capexYi": 11.88,
+      "grossMarginPct": 87.54,
+      "eps": 9.18
+    }
+  ],
+  "peers": [
+    "600519",
+    "000858",
+    "600809"
+  ]
+}

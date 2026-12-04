@@ -1,0 +1,51 @@
+{
+  "code": "688777",
+  "name": "中控技术",
+  "industry": "软件开发",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 72.23,
+    "sharesYi": 7.91,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 66.24,
+      "netProfitYi": 7.98,
+      "ocfYi": 3.6,
+      "equityYi": 52.58,
+      "totalDebtYi": 77.47,
+      "capexYi": 1.57,
+      "grossMarginPct": 35.68,
+      "eps": 1.11
+    },
+    {
+      "year": 2023,
+      "revenueYi": 86.2,
+      "netProfitYi": 11.02,
+      "ocfYi": 1.91,
+      "equityYi": 98.25,
+      "totalDebtYi": 79.41,
+      "capexYi": 1.26,
+      "grossMarginPct": 33.19,
+      "eps": 1.44
+    },
+    {
+      "year": 2024,
+      "revenueYi": 91.39,
+      "netProfitYi": 11.17,
+      "ocfYi": 4.34,
+      "equityYi": 103.09,
+      "totalDebtYi": 78.86,
+      "capexYi": 1.06,
+      "grossMarginPct": 33.86,
+      "eps": 1.42
+    }
+  ],
+  "peers": [
+    "300033",
+    "688111",
+    "002230"
+  ]
+}

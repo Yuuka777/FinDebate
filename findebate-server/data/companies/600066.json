@@ -1,0 +1,51 @@
+{
+  "code": "600066",
+  "name": "宇通客车",
+  "industry": "汽车整车",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 28.0,
+    "sharesYi": 22.14,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 217.99,
+      "netProfitYi": 7.59,
+      "ocfYi": 32.54,
+      "equityYi": 144.73,
+      "totalDebtYi": 154.02,
+      "capexYi": 9.76,
+      "grossMarginPct": 22.83,
+      "eps": 0.34
+    },
+    {
+      "year": 2023,
+      "revenueYi": 270.42,
+      "netProfitYi": 18.17,
+      "ocfYi": 47.17,
+      "equityYi": 139.19,
+      "totalDebtYi": 168.0,
+      "capexYi": 5.67,
+      "grossMarginPct": 22.96,
+      "eps": 0.82
+    },
+    {
+      "year": 2024,
+      "revenueYi": 372.18,
+      "netProfitYi": 41.16,
+      "ocfYi": 72.11,
+      "equityYi": 134.24,
+      "totalDebtYi": 184.93,
+      "capexYi": 6.96,
+      "grossMarginPct": 22.94,
+      "eps": 1.86
+    }
+  ],
+  "peers": [
+    "002594",
+    "600104",
+    "601633"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "600183",
+  "name": "生益科技",
+  "industry": "电子元件",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 122.54,
+    "sharesYi": 24.29,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 180.14,
+      "netProfitYi": 15.31,
+      "ocfYi": 28.2,
+      "equityYi": 134.98,
+      "totalDebtYi": 98.99,
+      "capexYi": 15.34,
+      "grossMarginPct": 22.03,
+      "eps": 0.66
+    },
+    {
+      "year": 2023,
+      "revenueYi": 165.86,
+      "netProfitYi": 11.64,
+      "ocfYi": 27.43,
+      "equityYi": 139.83,
+      "totalDebtYi": 92.56,
+      "capexYi": 11.09,
+      "grossMarginPct": 19.19,
+      "eps": 0.5
+    },
+    {
+      "year": 2024,
+      "revenueYi": 203.88,
+      "netProfitYi": 17.39,
+      "ocfYi": 14.56,
+      "equityYi": 149.05,
+      "totalDebtYi": 111.38,
+      "capexYi": 9.26,
+      "grossMarginPct": 22.04,
+      "eps": 0.74
+    }
+  ],
+  "peers": [
+    "002384",
+    "002916",
+    "002463"
+  ]
+}

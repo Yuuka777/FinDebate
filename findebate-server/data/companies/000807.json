@@ -1,0 +1,51 @@
+{
+  "code": "000807",
+  "name": "云铝股份",
+  "industry": "有色金属",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 26.55,
+    "sharesYi": 34.68,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 484.63,
+      "netProfitYi": 45.68,
+      "ocfYi": 69.14,
+      "equityYi": 223.5,
+      "totalDebtYi": 137.83,
+      "capexYi": 9.64,
+      "grossMarginPct": 14.94,
+      "eps": 1.32
+    },
+    {
+      "year": 2023,
+      "revenueYi": 426.69,
+      "netProfitYi": 39.56,
+      "ocfYi": 58.71,
+      "equityYi": 257.29,
+      "totalDebtYi": 100.63,
+      "capexYi": 7.33,
+      "grossMarginPct": 15.81,
+      "eps": 1.14
+    },
+    {
+      "year": 2024,
+      "revenueYi": 544.5,
+      "netProfitYi": 44.12,
+      "ocfYi": 69.47,
+      "equityYi": 283.2,
+      "totalDebtYi": 97.54,
+      "capexYi": 6.58,
+      "grossMarginPct": 13.23,
+      "eps": 1.27
+    }
+  ],
+  "peers": [
+    "002379",
+    "601600",
+    "600362"
+  ]
+}

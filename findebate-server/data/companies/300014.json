@@ -1,0 +1,51 @@
+{
+  "code": "300014",
+  "name": "亿纬锂能",
+  "industry": "电池",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 48.37,
+    "sharesYi": 21.73,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 363.04,
+      "netProfitYi": 35.09,
+      "ocfYi": 28.6,
+      "equityYi": 304.13,
+      "totalDebtYi": 504.78,
+      "capexYi": 138.35,
+      "grossMarginPct": 16.43,
+      "eps": 1.84
+    },
+    {
+      "year": 2023,
+      "revenueYi": 487.84,
+      "netProfitYi": 40.5,
+      "ocfYi": 86.76,
+      "equityYi": 347.33,
+      "totalDebtYi": 563.5,
+      "capexYi": 50.03,
+      "grossMarginPct": 16.64,
+      "eps": 1.98
+    },
+    {
+      "year": 2024,
+      "revenueYi": 486.15,
+      "netProfitYi": 40.76,
+      "ocfYi": 44.34,
+      "equityYi": 375.81,
+      "totalDebtYi": 598.91,
+      "capexYi": 55.45,
+      "grossMarginPct": 17.41,
+      "eps": 1.99
+    }
+  ],
+  "peers": [
+    "300750",
+    "300450",
+    "301511"
+  ]
+}

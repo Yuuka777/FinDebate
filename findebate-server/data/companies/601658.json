@@ -1,0 +1,51 @@
+{
+  "code": "601658",
+  "name": "邮储银行",
+  "industry": "银行",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 5.55,
+    "sharesYi": 1200.95,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 3349.56,
+      "netProfitYi": 852.24,
+      "ocfYi": 4749.14,
+      "equityYi": 8242.25,
+      "totalDebtYi": 132414.68,
+      "capexYi": 124.02,
+      "grossMarginPct": null,
+      "eps": 0.71
+    },
+    {
+      "year": 2023,
+      "revenueYi": 3425.07,
+      "netProfitYi": 862.7,
+      "ocfYi": 2633.37,
+      "equityYi": 9548.73,
+      "totalDebtYi": 147700.15,
+      "capexYi": 129.63,
+      "grossMarginPct": null,
+      "eps": 0.72
+    },
+    {
+      "year": 2024,
+      "revenueYi": 3487.75,
+      "netProfitYi": 864.79,
+      "ocfYi": 3972.76,
+      "equityYi": 10296.69,
+      "totalDebtYi": 160532.61,
+      "capexYi": 203.5,
+      "grossMarginPct": null,
+      "eps": 0.81
+    }
+  ],
+  "peers": [
+    "601398",
+    "601939",
+    "601288"
+  ]
+}

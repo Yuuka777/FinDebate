@@ -1,0 +1,51 @@
+{
+  "code": "002653",
+  "name": "海思科",
+  "industry": "化学制药",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 59.82,
+    "sharesYi": 11.41,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 30.15,
+      "netProfitYi": 2.77,
+      "ocfYi": 0.95,
+      "equityYi": 30.36,
+      "totalDebtYi": 29.14,
+      "capexYi": 7.0,
+      "grossMarginPct": 69.51,
+      "eps": 0.26
+    },
+    {
+      "year": 2023,
+      "revenueYi": 33.55,
+      "netProfitYi": 2.95,
+      "ocfYi": 4.5,
+      "equityYi": 41.8,
+      "totalDebtYi": 24.82,
+      "capexYi": 3.91,
+      "grossMarginPct": 71.02,
+      "eps": 0.27
+    },
+    {
+      "year": 2024,
+      "revenueYi": 37.21,
+      "netProfitYi": 3.95,
+      "ocfYi": 4.42,
+      "equityYi": 42.13,
+      "totalDebtYi": 25.96,
+      "capexYi": 4.41,
+      "grossMarginPct": 71.46,
+      "eps": 0.35
+    }
+  ],
+  "peers": [
+    "600276",
+    "002001",
+    "600196"
+  ]
+}

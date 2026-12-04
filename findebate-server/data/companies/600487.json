@@ -1,0 +1,51 @@
+{
+  "code": "600487",
+  "name": "亨通光电",
+  "industry": "通信设备",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 49.83,
+    "sharesYi": 24.66,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 464.64,
+      "netProfitYi": 15.86,
+      "ocfYi": 8.55,
+      "equityYi": 237.05,
+      "totalDebtYi": 287.74,
+      "capexYi": 26.43,
+      "grossMarginPct": 14.17,
+      "eps": 0.67
+    },
+    {
+      "year": 2023,
+      "revenueYi": 476.22,
+      "netProfitYi": 21.54,
+      "ocfYi": 18.57,
+      "equityYi": 256.43,
+      "totalDebtYi": 343.72,
+      "capexYi": 21.06,
+      "grossMarginPct": 15.22,
+      "eps": 0.87
+    },
+    {
+      "year": 2024,
+      "revenueYi": 599.84,
+      "netProfitYi": 27.69,
+      "ocfYi": 32.62,
+      "equityYi": 285.35,
+      "totalDebtYi": 355.38,
+      "capexYi": 20.34,
+      "grossMarginPct": 13.21,
+      "eps": 1.14
+    }
+  ],
+  "peers": [
+    "300308",
+    "300502",
+    "601869"
+  ]
+}

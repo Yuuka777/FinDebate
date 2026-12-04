@@ -2,7 +2,7 @@
 
 财报多视角分析工具：四个 AI 分析师看同一份财报，分歧时自动多空辩论，最后由主管写出一份带价格区间与结论的报告。
 
-数据全部来自本地 JSON（8 家 A 股公司，2022–2024 三年），不抓网页、不依赖第三方数据接口，只有模型调用走外部 API。
+数据全部来自本地 JSON（102 家 A 股公司，2022–2024 三年），不抓网页、不依赖第三方数据接口，只有模型调用走外部 API。
 
 ## 功能
 
@@ -24,7 +24,7 @@
 ```
 findebate/
 ├── findebate-server/          # 后端
-│   ├── data/companies/        # 财报数据（8 家 JSON）
+│   ├── data/companies/        # 财报数据（102 家 JSON）
 │   ├── sql/schema.sql         # 建库建表
 │   └── src/main/java/com/findebate/
 ├── findebate-web/             # 前端

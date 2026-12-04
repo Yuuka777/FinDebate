@@ -1,0 +1,51 @@
+{
+  "code": "002600",
+  "name": "领益智造",
+  "industry": "消费电子",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 10.77,
+    "sharesYi": 81.67,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 344.85,
+      "netProfitYi": 15.96,
+      "ocfYi": 41.25,
+      "equityYi": 171.67,
+      "totalDebtYi": 189.35,
+      "capexYi": 22.18,
+      "grossMarginPct": 20.73,
+      "eps": 0.2
+    },
+    {
+      "year": 2023,
+      "revenueYi": 341.24,
+      "netProfitYi": 20.51,
+      "ocfYi": 52.95,
+      "equityYi": 182.51,
+      "totalDebtYi": 188.77,
+      "capexYi": 22.82,
+      "grossMarginPct": 19.94,
+      "eps": 0.25
+    },
+    {
+      "year": 2024,
+      "revenueYi": 442.6,
+      "netProfitYi": 17.55,
+      "ocfYi": 40.15,
+      "equityYi": 197.86,
+      "totalDebtYi": 253.45,
+      "capexYi": 36.23,
+      "grossMarginPct": 15.77,
+      "eps": 0.21
+    }
+  ],
+  "peers": [
+    "601138",
+    "002475",
+    "300433"
+  ]
+}

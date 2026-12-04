@@ -1,0 +1,51 @@
+{
+  "code": "002001",
+  "name": "新和成",
+  "industry": "化学制药",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 25.95,
+    "sharesYi": 30.73,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 159.34,
+      "netProfitYi": 36.2,
+      "ocfYi": 43.61,
+      "equityYi": 235.75,
+      "totalDebtYi": 146.05,
+      "capexYi": 49.32,
+      "grossMarginPct": 36.94,
+      "eps": 1.17
+    },
+    {
+      "year": 2023,
+      "revenueYi": 151.17,
+      "netProfitYi": 27.04,
+      "ocfYi": 51.19,
+      "equityYi": 248.05,
+      "totalDebtYi": 142.37,
+      "capexYi": 44.46,
+      "grossMarginPct": 32.98,
+      "eps": 0.87
+    },
+    {
+      "year": 2024,
+      "revenueYi": 216.1,
+      "netProfitYi": 58.69,
+      "ocfYi": 70.73,
+      "equityYi": 293.25,
+      "totalDebtYi": 135.44,
+      "capexYi": 16.0,
+      "grossMarginPct": 41.78,
+      "eps": 1.91
+    }
+  ],
+  "peers": [
+    "600276",
+    "002653",
+    "600196"
+  ]
+}

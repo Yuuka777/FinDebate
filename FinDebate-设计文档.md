@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | :--- | :--- |
-| 文档版本 | D1.21（对应 PRD V1.1） |
+| 文档版本 | D1.22（对应 PRD V1.1） |
 | 编写日期 | 2026-11-30 |
 | 技术栈 | Spring Boot 3.5.16 / Java 21 / LangChain4j 1.24.x / MySQL 8.0 / Redis 8.x / Vue 3 + Element Plus |
 | 文档定位 | 开发唯一依据。PRD 未定义的部分以本文档为准；本文档与 PRD 冲突时，先改本文档并登记到第 2 章体检表，再写代码 |
@@ -53,7 +53,7 @@
 | :--- | :--- |
 | 用户体系 / 登录 / 鉴权 / 多租户 | 单机演示项目，增加 3 天工作量却无技术增量 |
 | 分布式锁、分布式幂等、集群会话 | 单节点部署，任务互斥用数据库状态条件更新即可 |
-| 全量金融指标覆盖（现金流表、附注、行业数据库） | 数据源为本地 CSV/JSON，覆盖 3 年 8 家公司核心科目即可 |
+| 全量金融指标覆盖（现金流表、附注、行业数据库） | 数据源为本地 JSON，覆盖 3 年 102 家公司核心科目即可 |
 | 实时行情 / 爬虫 / 付费数据源 | 保证离线可跑，`asOf` 字段固定 |
 | 消息队列、异步任务中心、任务调度 | 一个任务一条虚拟线程，SSE 就地推进 |
 | 完整 SSE 断线回放 | 断线后走 `GET /tasks/{id}` 拉状态与报告，不做事件重放缓冲 |
@@ -82,7 +82,7 @@
 | 12 | 缺口 | Redis 8 "Query Engine" 向量检索依赖 embedding 模型，未说明 Key 缺失时的行为 | 向量检索做成开关 `findebate.vector.enabled`，关闭时用"同公司最近一次已完成报告摘要"替代（MySQL 查询，零成本）。主流程不依赖向量能力（见 11.2） |
 | 13 | 缺口 | SSE 无心跳、无超时、无并发写保护 | 15s 心跳注释帧、单任务 180s 硬超时、`SsePublisher` 内同步发送（见 10.4） |
 | 14 | 缺口 | 任务重复 `run`、`run` 已完成任务、服务重启后状态悬挂，均未定义 | 状态条件更新实现互斥（`WHERE status IN (...)`），重复触发返回 `TASK_ALREADY_RUNNING`；启动时把 `RESEARCHING/DEBATING/SYNTHESIZING` 的悬挂任务标记 `FAILED(SERVER_RESTART)`（见 4.4） |
-| 15 | 缺口 | 数据源公司范围、财报年份、字段口径未定义 | 8 家 A 股、2022-2024 三个完整年度、单位为"亿元"与"百分比"，行业不做限定、以数据源实际收录为准；现金流只取经营现金流净额，源数据无资本开支（见 5.1） |
+| 15 | 缺口 | 数据源公司范围、财报年份、字段口径未定义 | 102 家 A 股、16 个行业、2022-2024 三个完整年度、单位为"亿元"与"百分比"；现金流只取经营现金流净额，资本开支字段已提供但暂未参与计算（见 5.1） |
 | 16 | 缺口 | 单视角 1800 Token 与阶段池 7500 Token 的关系（4×1800=7200） | 单视角 1800 为硬上限，剩 300 作为阶段内工具轮次的缓冲，不再分配给其它视角 |
 | 17 | 缺口 | `error` 事件的 HTTP 语义 | 流已建立时一律 HTTP 200 + `error` 事件；流建立前失败走统一响应体（见 10.1） |
 
@@ -132,7 +132,7 @@
 | R3 | 新增 `POST /tasks/{id}/run` | 返回 `text/event-stream`，已推送 `stage` / `perspective_done` / `done` / `error` |
 | R4 | 单视角逻辑抽为 `PerspectiveExecutor` | 单视角接口与并行编排复用同一段装配、解析、落库逻辑，不重复实现 |
 | R5 | 并行执行用虚拟线程 | `Executors.newVirtualThreadPerTaskExecutor()`，四个视角共享一个 `TaskBudget`，完成一个推送一个 |
-| R6 | 数据源不限定行业 | 8 家公司由数据源决定行业构成，文档不再写死行业比例 |
+| R6 | 数据源不限定行业 | 公司数量与行业构成由数据源决定，文档不写死行业比例；当前 102 家、16 个行业 |
 | R7 | 视角输出增加 `claim`（一句话主张） | 原先打算用代码常量拼焦点，四句话与具体分析无关；改为模型自己写一句判断，落库到 `headline` 列，前端展示并作为辩论焦点素材 |
 | R8 | 分歧判定与焦点生成落地 | 方向相反（≥3.5 且 ≤2.5）优先、分差 ≥2.0 次之；焦点直接用双方 `claim` 拼接，标点做了收尾处理 |
 | R9 | 多空辩论落地 | 双方并行、各自只见己方材料、不挂工具；每方 2 条论据；结果写 `debate_record`，`GET /debate` 回显 |
@@ -613,7 +613,7 @@ stateDiagram-v2
 
 ### 5.1 本地数据源格式
 
-`data/companies/{code}.json`，启动时全量加载进内存（8 家公司、每家 3 个年度，合计不到 10KB）。
+`data/companies/{code}.json`，启动时全量加载进内存（102 家公司、每家 3 个年度，合计约 400KB）。
 
 ```json
 {
@@ -634,20 +634,20 @@ stateDiagram-v2
       "ocfYi": 924.64,
       "equityYi": 2331.06,
       "totalDebtYi": 569.33,
-      "capexYi": null,
+      "capexYi": 46.79,
       "grossMarginPct": 91.93,
       "eps": 68.64
     }
   ],
-  "peers": ["000858"]
+  "peers": ["000858", "600809", "000568"]
 }
 ```
 
 字段口径（`data/companies/README.md` 同步维护）：
 - `*Yi` 一律为"亿元"，保留 2 位小数；`grossMarginPct` 为百分数数值（91.93 表示 91.93%）；`eps` 为元/股。
 - `annual` 按年份升序，固定 3 条，覆盖 2022–2024 三个完整年度。
-- `ocfYi` 为**经营现金流净额**，不是扣掉资本开支后的自由现金流。源数据没有资本开支，只保留这个口径，工具层统称"经营现金流"。
-- `capexYi` 固定为 `null`，因此不计算任何依赖资本开支的指标（见 5.3）。
+- `ocfYi` 为**经营现金流净额**，不是扣掉资本开支后的自由现金流，工具层统称"经营现金流"。
+- `capexYi` 已随数据提供（早期两家为 `null`），但当前工具层不计算依赖资本开支的指标，字段保留供后续扩展（见 5.3）。
 - `asOf` 是行情快照日（2026-10-13），不是财报截止日；三年 annual 共用同一行情，市值口径一致。
 - 公司构成不设行业门槛：目录里有几家、分别属于什么行业，由数据源决定，新增公司只需按结构补文件。当前 8 家覆盖银行、白酒、保险、家电、电力、医药。银行等不适用毛利率的行业，`grossMarginPct` 为 `null`，工具层返回"不适用"。
 - `peers` 中白酒、金融为真实同业；家电/电力/医药三家互设为"演示用可比对象"，`getPeerComparison` 对这三家的结论只作演示。
@@ -1580,7 +1580,7 @@ npm run build                            # 产物 findebate-web/dist 由 nginx �
 | :--- | :--- | :--- | :--- |
 | 0.1 | `findebate-server/` 工程初始化 + 依赖对齐（含 MP 分页插件、commons-lang3） | `findebate-server/pom.xml`、`FinDebateApplication`、`application.yml` | `mvn -q compile` 通过 |
 | 0.2 | 建表脚本 + 4 个实体（MP 注解）+ Mapper（BaseMapper + XML） | `findebate-server/sql/schema.sql`、`entity/`、`mapper/` | 启动后可插入查询，JSON 列读写正常 |
-| 0.3 | 数据源加载 + `GET /companies` | `CompanyRepository`、`CompanyController` | 返回 8 家公司 |
+| 0.3 | 数据源加载 + `GET /companies` | `CompanyRepository`、`CompanyController` | 返回全部已收录公司 |
 | 0.4 | `JsonCodec` / `SsePublisher` / `GlobalExceptionHandler` / `TraceIdFilter` | 公共层 | 单测覆盖序列化与错误映射 |
 
 ### M1 V1.0：单 Agent 跑通

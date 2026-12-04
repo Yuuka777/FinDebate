@@ -1,0 +1,51 @@
+{
+  "code": "688347",
+  "name": "华虹公司",
+  "industry": "半导体",
+  "asOf": "2026-10-13",
+  "quote": {
+    "price": 185.0,
+    "sharesYi": 19.28,
+    "currency": "CNY"
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "revenueYi": 167.86,
+      "netProfitYi": 30.09,
+      "ocfYi": 55.24,
+      "equityYi": 198.45,
+      "totalDebtYi": 203.36,
+      "capexYi": 67.3,
+      "grossMarginPct": 35.86,
+      "eps": 1.56
+    },
+    {
+      "year": 2023,
+      "revenueYi": 162.32,
+      "netProfitYi": 19.36,
+      "ocfYi": 51.05,
+      "equityYi": 433.54,
+      "totalDebtYi": 207.36,
+      "capexYi": 63.96,
+      "grossMarginPct": 27.1,
+      "eps": 1.0
+    },
+    {
+      "year": 2024,
+      "revenueYi": 143.88,
+      "netProfitYi": 3.81,
+      "ocfYi": 36.08,
+      "equityYi": 436.02,
+      "totalDebtYi": 252.15,
+      "capexYi": 197.82,
+      "grossMarginPct": 17.43,
+      "eps": 0.22
+    }
+  ],
+  "peers": [
+    "688981",
+    "688256",
+    "688041"
+  ]
+}
