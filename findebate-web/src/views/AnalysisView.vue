@@ -107,6 +107,10 @@
           <span class="hint">{{ streaming ? '并行执行中，完成一个显示一个' : '可整体启动，也可单独试跑' }}</span>
         </div>
 
+        <p v-if="trialCount > 0 && task.status === 'CREATED'" class="trial-hint">
+          已试跑 {{ trialCount }} 个视角，结果已保存，但不会推进任务进度。
+        </p>
+
         <div class="perspective-grid">
           <article v-for="item in perspectiveOptions" :key="item.code" class="pcard"
                    :class="{ done: results[item.code] }">
@@ -235,6 +239,7 @@ const running = reactive({})
 const results = reactive({})
 const debate = ref(null)
 const report = ref(null)
+const trialCount = computed(() => Object.values(results).filter(Boolean).length)
 const reportText = ref('')
 const usageOpen = ref(false)
 
@@ -686,6 +691,14 @@ watch(
   font-size: 30px;
   font-weight: 600;
   line-height: 1;
+}
+
+.trial-hint {
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--color-border-strong);
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
 }
 
 .pcard-claim {
