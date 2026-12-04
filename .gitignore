@@ -24,3 +24,6 @@ Thumbs.db
 # 私密配置备份
 *.local.yml
 .env
+
+# 本地联调脚本
+verify-ui*.mjs

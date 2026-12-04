@@ -192,7 +192,8 @@
     <UsageDrawer v-if="task" v-model="usageOpen" :task-id="task.id" />
 
     <aside class="col-side">
-      <PendingTrack class="reveal" />
+      <PipelineTrack v-if="task" class="reveal" :status="task.status" :status-name="task.statusName"
+                     :debate-triggered="Boolean(debate)" />
       <ReportPanel v-if="report || reportText" class="reveal" :report="report" :text="reportText" />
       <PendingPanel v-else class="reveal" title="综合报告" height="220px" />
     </aside>
@@ -207,7 +208,7 @@ import { listCompanies } from '../api/company'
 import { createTask, getDebate, getReport, getTask, listPerspectives, renameTask as renameTaskApi, runPerspective } from '../api/analysis'
 import { useAnalysisStream } from '../composables/useAnalysisStream'
 import TaskStatusTag from '../components/TaskStatusTag.vue'
-import PendingTrack from '../components/PendingTrack.vue'
+import PipelineTrack from '../components/PipelineTrack.vue'
 import PendingPanel from '../components/PendingPanel.vue'
 import ReportPanel from '../components/ReportPanel.vue'
 import UsageDrawer from '../components/UsageDrawer.vue'
