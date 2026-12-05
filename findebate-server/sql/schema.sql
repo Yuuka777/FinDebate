@@ -85,3 +85,41 @@ CREATE TABLE IF NOT EXISTS llm_call_log
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci COMMENT = '模型调用台账，只增不改';
+
+CREATE TABLE IF NOT EXISTS industry_rule
+(
+    id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+    industry    VARCHAR(64)     NOT NULL COMMENT '行业名，与数据源的 industry 完全一致',
+    rule_text   VARCHAR(512)    NOT NULL COMMENT '规则文本，注入视角系统提示词',
+    sort_no     INT             NOT NULL DEFAULT 0 COMMENT '同行业内的展示顺序',
+    enabled     TINYINT         NOT NULL DEFAULT 1 COMMENT '是否启用：0 否 1 是',
+    create_time DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    update_time DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_industry_rule (industry, rule_text),
+    KEY idx_industry (industry, enabled)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci COMMENT = '行业规则，按行业精确匹配后注入视角提示词';
+
+INSERT IGNORE INTO industry_rule (industry, rule_text, sort_no)
+VALUES ('银行', '不适用毛利率，grossMarginPct 为 null，禁止讨论毛利率高低', 1),
+       ('银行', '利润受拨备计提影响，应关注净息差、不良率与资本充足率', 2),
+       ('证券', '业绩与市场成交量高度相关，牛熊切换会显著放大利润波动', 1),
+       ('证券', '自营投资收益占比高时，PE 在牛市高点容易失真', 2),
+       ('保险', '利润受准备金折现率假设影响，新业务价值比净利润更能反映经营质量', 1),
+       ('房地产', '关注合同负债与存货周转，毛利率受项目结算节奏影响', 1),
+       ('半导体', '强周期行业，盈利低点 PE 失效，应结合 PB 与资本开支周期判断', 1),
+       ('电池', '关注产能利用率与价格竞争，资本开支强度高会侵蚀自由现金流', 1),
+       ('酿酒行业', '关注合同负债与渠道库存，毛利率高可能被渠道囤货放大', 1),
+       ('家电行业', '关注地产后周期与出口占比，毛利率受铜、钢等原材料价格影响', 1),
+       ('电力行业', '受电价政策与燃料成本影响，资本开支大但现金流相对稳定', 1),
+       ('化学制药', '受集采与医保谈判影响，关注研发费用资本化比例', 1),
+       ('汽车整车', '关注销量、单车利润与价格竞争，降价会直接压缩毛利率', 1),
+       ('通信设备', '受运营商资本开支周期影响，订单与收入确认波动较大', 1),
+       ('软件开发', '关注收入确认方式与研发资本化比例，合同负债反映续费情况', 1),
+       ('电子元件', '关注下游景气度与库存周期，毛利率随产能利用率波动', 1),
+       ('消费电子', '关注大客户集中度与新品周期，代工业务毛利率天然偏低', 1),
+       ('有色金属', '强周期行业，利润随金属价格波动，PE 在盈利高点容易失真', 1),
+       ('食品饮料', '关注渠道库存与提价能力，成本端受农产品价格影响', 1);
+

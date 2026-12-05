@@ -2,32 +2,37 @@ package com.findebate.properties;
 
 import com.findebate.agent.PromptLoader;
 import com.findebate.common.enums.PerspectiveType;
+import com.findebate.mapper.IndustryRuleMapper;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * 行业规则绑定与注入测试。
+ * 行业规则查询与注入测试。
  */
 @SpringBootTest
+@Transactional
 class IndustryRuleTest {
 
     @Resource
-    private IndustryRuleProperties industryRuleProperties;
+    private IndustryRuleMapper industryRuleMapper;
     @Resource
     private PromptLoader promptLoader;
 
     /**
-     * 验证银行业规则已绑定。
+     * 验证银行业规则已入库并可查询。
      */
     @Test
-    void shouldLoadBankRules() {
-        assertFalse(industryRuleProperties.rulesOf("银行").isEmpty());
-        assertTrue(industryRuleProperties.rulesOf("银行").stream()
-                .anyMatch(rule -> rule.contains("毛利率")));
+    void shouldLoadBankRulesFromDatabase() {
+        List<String> rules = industryRuleMapper.selectTextsByIndustry("银行");
+        assertFalse(rules.isEmpty());
+        assertTrue(rules.stream().anyMatch(rule -> rule.contains("毛利率")));
     }
 
     /**
@@ -35,8 +40,8 @@ class IndustryRuleTest {
      */
     @Test
     void shouldReturnEmptyForUnknownIndustry() {
-        assertTrue(industryRuleProperties.rulesOf("未知行业").isEmpty());
-        assertTrue(industryRuleProperties.rulesOf(null).isEmpty());
+        assertTrue(industryRuleMapper.selectTextsByIndustry("未知行业").isEmpty());
+        assertTrue(industryRuleMapper.selectTextsByIndustry(null).isEmpty());
     }
 
     /**

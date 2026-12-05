@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | :--- | :--- |
-| 文档版本 | D1.23（对应 PRD V1.1） |
+| 文档版本 | D1.24（对应 PRD V1.1） |
 | 编写日期 | 2026-11-30 |
 | 技术栈 | Spring Boot 3.5.16 / Java 21 / LangChain4j 1.24.x / MySQL 8.0 / Redis 8.x / Vue 3 + Element Plus |
 | 文档定位 | 开发唯一依据。PRD 未定义的部分以本文档为准；本文档与 PRD 冲突时，先改本文档并登记到第 2 章体检表，再写代码 |
@@ -146,7 +146,7 @@
 | R17 | 任务删除与列表交互调整 | 新增物理删除（主表 + 三张关联表，事务内完成，执行中拒绝）；历史列表去掉与「查看」重复的「查看报告」；从历史进入详情时左侧菜单保持「历史任务」 |
 | R18 | 详情返回与任务重命名 | 顶栏加左箭头（仅从历史进入时显示）返回列表；任务名右侧加铅笔图标，弹窗改名，确认后即时生效并持久化 |
 | R19 | 剩余收尾项落地 | 流程轨道接真实阶段；单视角试跑明确标注不计入进度；历史支持按任务名模糊搜索；主管正文按 60 字符合批推送（实测 180 帧降到 12 帧） |
-| R20 | 行业规则知识注入 | 规则存配置文件，按数据源 `industry` 精确匹配后追加到四个视角的系统提示词；不使用向量检索，保证 100% 命中；同时创建专用 Redis 容器（AOF + 512MB + allkeys-lru） |
+| R20 | 行业规则知识注入 | 规则落 `industry_rule` 表（19 条、17 个行业），按 `industry` 精确匹配后追加到四个视角的系统提示词；不使用向量检索与配置文件，保证 100% 命中且便于扩宽；同时创建专用 Redis 容器（AOF + 512MB + allkeys-lru） |
 
 ---
 
@@ -653,20 +653,25 @@ stateDiagram-v2
 - 公司构成不设行业门槛：目录里有几家、分别属于什么行业，由数据源决定，新增公司只需按结构补文件。当前 8 家覆盖银行、白酒、保险、家电、电力、医药。银行等不适用毛利率的行业，`grossMarginPct` 为 `null`，工具层返回"不适用"。
 - `peers` 来自数据源，均为真实同业；同业数量随公司不同，工具层按传入代码逐个比对。
 
-**行业规则（`findebate.industry-rules`）**
+**行业规则（`industry_rule` 表）**
 
-财务口径的常识约束，按数据源里的 `industry` 精确匹配，注入四个视角的系统提示词。规则用列表而非 Map，因为 Spring 的配置名不支持中文键：
+财务口径的常识约束，存 MySQL 而不是配置文件：规则会随行业知识扩宽，配置里堆几百条既难维护也难追溯。
 
-```yaml
-findebate:
-  industry-rules:
-    - industry: 银行
-      texts:
-        - 不适用毛利率，grossMarginPct 为 null，禁止讨论毛利率高低
-        - 利润受拨备计提影响，应关注净息差、不良率与资本充足率
+```sql
+CREATE TABLE industry_rule (
+  id          BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  industry    VARCHAR(64)  NOT NULL COMMENT '行业名，与数据源 industry 完全一致',
+  rule_text   VARCHAR(512) NOT NULL COMMENT '规则文本，注入视角系统提示词',
+  sort_no     INT          NOT NULL DEFAULT 0,
+  enabled     TINYINT      NOT NULL DEFAULT 1,
+  UNIQUE KEY uk_industry_rule (industry, rule_text)
+);
 ```
 
-规则只在命中行业时追加，未配置的行业不改变提示词；内容随配置更新，无需调用模型。
+- 按 `industry` 精确匹配、`enabled = 1` 过滤、`sort_no` 排序，`PromptLoader` 每次组装提示词时查一次（单任务 4 次，本地查询耗时可忽略）。
+- 规则只在命中行业时追加到系统提示词末尾，未配置的行业不改变提示词。
+- 初始化数据随 `sql/schema.sql` 提供，`INSERT IGNORE` 保证重复执行不产生重复行。
+- 不使用向量检索：规则是硬约束，必须 100% 命中，漏召回会直接导致常识性错误。
 
 ### 5.2 加载与白名单
 
@@ -1464,11 +1469,6 @@ findebate:
     compress-trigger-used: 10500
     max-repair-times: 2
     tool-result-max-chars: 400
-  # 行业规则，按数据源 industry 精确匹配
-  industry-rules:
-    - industry: 银行
-      texts:
-        - 不适用毛利率，grossMarginPct 为 null
   validate:
     numeric-tolerance: 0.02
     max-check-items: 50

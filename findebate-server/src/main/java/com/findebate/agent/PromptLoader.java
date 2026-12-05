@@ -2,7 +2,7 @@ package com.findebate.agent;
 
 import com.findebate.common.enums.DebateSide;
 import com.findebate.common.enums.PerspectiveType;
-import com.findebate.properties.IndustryRuleProperties;
+import com.findebate.mapper.IndustryRuleMapper;
 import jakarta.annotation.Resource;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
@@ -69,10 +69,10 @@ public class PromptLoader {
     private static final String PLACEHOLDER_FOCUS = "{{focus}}";
 
     /**
-     * 行业规则配置。
+     * 行业规则持久层。
      */
     @Resource
-    private IndustryRuleProperties industryRuleProperties;
+    private IndustryRuleMapper industryRuleMapper;
 
     /**
      * 视角与提示词模板的对应关系。
@@ -135,7 +135,7 @@ public class PromptLoader {
      * @return 追加后的提示词
      */
     private String appendIndustryRules(String prompt, String industry) {
-        var rules = industryRuleProperties.rulesOf(industry);
+        var rules = industryRuleMapper.selectTextsByIndustry(industry);
         if (rules.isEmpty()) {
             return prompt;
         }
