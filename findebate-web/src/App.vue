@@ -15,6 +15,9 @@
         <router-link to="/history" class="nav-item" :class="{ active: activeMenu === '/history' }">
           历史任务
         </router-link>
+        <router-link to="/chat" class="nav-item" :class="{ active: activeMenu === '/chat' }">
+          对话
+        </router-link>
       </nav>
 
       <div class="side-foot">
@@ -65,6 +68,9 @@ const activeMenu = computed(() => {
   if (route.path.startsWith('/history')) {
     return '/history'
   }
+  if (route.path.startsWith('/chat')) {
+    return '/chat'
+  }
   // 从历史列表进入详情时，菜单仍停留在历史任务
   return route.query.from === 'history' ? '/history' : '/'
 })
@@ -78,6 +84,9 @@ function goBack() {
 const pageTitle = computed(() => {
   if (route.path.startsWith('/history')) {
     return '历史任务'
+  }
+  if (route.path.startsWith('/chat')) {
+    return '对话'
   }
   return route.params.id ? `任务详情 #${route.params.id}` : '分析工作台'
 })

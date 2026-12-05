@@ -94,6 +94,7 @@
           <el-button v-if="streaming" @click="stopRun">停止</el-button>
           <el-button :disabled="streaming" :loading="refreshing" @click="loadTask(task.id)">刷新状态</el-button>
           <el-button @click="usageOpen = true">用量</el-button>
+          <el-button :disabled="!report" @click="goChat">去对话</el-button>
         </div>
       </section>
 
@@ -373,6 +374,10 @@ async function renameTask() {
   const updated = await renameTaskApi(task.value.id, value)
   task.value = updated
   ElMessage.success('任务已重命名')
+}
+
+function goChat() {
+  router.push({ path: '/chat', query: { report: task.value.id } })
 }
 
 function stopRun() {

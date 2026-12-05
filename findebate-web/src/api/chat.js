@@ -1,0 +1,54 @@
+import request from './request'
+
+/**
+ * 查询可引用的报告。
+ *
+ * @param {string} keyword 关键词，可为空
+ * @returns {Promise<Array>} 报告列表
+ */
+export function listChatReports(keyword = '') {
+  return request.get('/chat/reports', { params: keyword ? { keyword } : {} })
+}
+
+/**
+ * 新建会话。
+ *
+ * @returns {Promise<Object>} 会话信息
+ */
+export function createChatSession() {
+  return request.post('/chat/sessions')
+}
+
+/**
+ * 查询会话信息。
+ *
+ * @param {number|string} id 会话主键
+ * @returns {Promise<Object>} 会话信息
+ */
+export function getChatSession(id) {
+  return request.get(`/chat/sessions/${id}`)
+}
+
+/**
+ * 查询会话消息。
+ *
+ * @param {number|string} sessionId 会话主键
+ * @returns {Promise<Array>} 消息列表
+ */
+export function getChatMessages(sessionId) {
+  return request.get('/chat/messages', { params: { sessionId } })
+}
+
+/**
+ * 发送一轮提问，返回原始响应以便逐帧解析。
+ *
+ * @param {{sessionId:number, content:string, taskIds:number[]}} payload 请求体
+ * @returns {Promise<Response>} fetch 响应
+ */
+export function sendChatMessage(payload) {
+  return fetch('/api/v1/chat/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+}
