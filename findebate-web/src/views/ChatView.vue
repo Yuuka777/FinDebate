@@ -370,7 +370,7 @@ function format(value) {
   padding: var(--space-5) 8px var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 30px;
   scrollbar-width: thin;
 }
 
@@ -437,7 +437,7 @@ function format(value) {
 }
 
 .msg.user .bubble {
-  border-bottom-right-radius: 5px;
+  border-radius: 16px;
 }
 
 .msg.assistant .bubble {
@@ -449,8 +449,8 @@ function format(value) {
 
 .content {
   margin: 0;
-  font-size: var(--fs-base);
-  line-height: 1.8;
+  font-size: 15px;
+  line-height: 1.85;
   color: var(--color-text);
   white-space: pre-wrap;
   word-break: break-word;
