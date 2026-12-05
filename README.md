@@ -33,6 +33,42 @@ findebate/
 
 ## 部署步骤
 
+### 方式 A：Docker Compose（一条命令）
+
+前置：安装 Docker Desktop；确保主机 8080、8081、3307、6380 端口空闲。
+
+```bash
+cp .env.example .env
+# 编辑 .env，至少填入 LLM_API_KEY
+docker compose up -d --build
+```
+
+首次构建会下载 Maven、Node 基础镜像并拉取依赖，约 5–10 分钟；之后启动只需十几秒。
+
+| 服务 | 地址 |
+| :--- | :--- |
+| 前端 | http://localhost:8081 |
+| 后端 | http://localhost:8080 |
+| MySQL | localhost:3307（用户 root，密码见 `.env`） |
+| Redis | localhost:6380 |
+
+- 建表脚本在容器首次启动时自动执行（`sql/schema.sql` 挂载到 `/docker-entrypoint-initdb.d`）；
+- 数据保存在命名卷 `mysql-data`、`redis-data`，`docker compose down` 不会丢数据，加 `-v` 才会删除；
+- 后端通过环境变量注入数据库、Redis 与模型密钥，镜像里不含任何真实密钥；
+- 前端由 Nginx 托管，`/api` 反向代理到后端，SSE 已关闭缓冲。
+
+环境变量（`.env`）：
+
+| 变量 | 说明 |
+| :--- | :--- |
+| `MYSQL_ROOT_PASSWORD` | MySQL root 密码，同时供后端连接使用 |
+| `LLM_API_KEY` | 模型服务密钥，必填 |
+| `LLM_BASE_URL` | 模型服务地址，默认百炼兼容接口 |
+| `EMBEDDING_API_KEY` | 向量检索密钥，关闭时留空 |
+
+### 方式 B：本地手动启动（开发调试）
+
+
 ### 1. 环境要求
 
 | 组件 | 版本 | 说明 |

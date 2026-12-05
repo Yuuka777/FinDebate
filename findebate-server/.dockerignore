@@ -1,0 +1,6 @@
+target/
+run.log
+*.log
+.git/
+.idea/
+src/main/resources/application-dev.yml

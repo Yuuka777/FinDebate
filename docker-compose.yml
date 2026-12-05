@@ -1,0 +1,64 @@
+# 一键拉起：MySQL + Redis + 后端 + 前端
+# 使用前先复制 .env.example 为 .env 并填入模型密钥
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-findebate123}
+      MYSQL_DATABASE: findebate
+      TZ: Asia/Shanghai
+    ports:
+      # 主机端口错开，避免与本机已有的 MySQL 冲突
+      - "3307:3306"
+    volumes:
+      - ./findebate-server/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-findebate123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  redis:
+    image: redis:latest
+    # 与专用容器一致的淘汰策略：AOF + 512MB + 最近最少使用淘汰
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb",
+              "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis-data:/data
+
+  server:
+    build: ./findebate-server
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-findebate123}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      SPRING_PROFILES_ACTIVE: docker
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  web:
+    build: ./findebate-web
+    depends_on:
+      - server
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql-data:
+  redis-data:

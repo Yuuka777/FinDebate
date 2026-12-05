@@ -9,7 +9,10 @@ spring:
     active: dev
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://127.0.0.1:3306/findebate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    # 容器部署时由环境变量覆盖，本机默认连本地库
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/findebate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
@@ -17,8 +20,9 @@ spring:
       validation-timeout: 3000
   data:
     redis:
-      host: 127.0.0.1
-      port: 6379
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
       timeout: 2s
       lettuce:
         pool:
@@ -65,7 +69,9 @@ findebate:
   # SSE 心跳间隔（秒）
   sse-heartbeat-seconds: 15
   llm:
-    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    # 密钥从环境变量或 application-dev.yml 注入，仓库里不留真实值
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
     model-name: deepseek-v4.1-flash-1017
     # 开发期打印请求报文，便于对照框架实际发送内容
     log-requests: true
@@ -112,7 +118,8 @@ findebate:
     # 历史报告向量检索，关闭时改用同公司最近一次报告摘要
     enabled: true
     index-name: fd:kb:report
-    embedding-base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    embedding-api-key: ${EMBEDDING_API_KEY:}
+    embedding-base-url: ${EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
     embedding-model: qwen3.7-text-embedding-flash
     embedding-dimension: 1024
 

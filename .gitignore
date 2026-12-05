@@ -30,3 +30,6 @@ verify-ui*.mjs
 
 # 联调截图
 shot-*.png
+
+# 容器部署环境变量
+.env
