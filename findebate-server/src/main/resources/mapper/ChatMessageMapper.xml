@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.findebate.mapper.ChatMessageMapper">
+
+    <select id="selectRecent" resultType="com.findebate.model.entity.ChatMessage">
+        SELECT *
+        FROM (SELECT id, session_id, role, content, refer_task_ids, token_used, create_time
+              FROM chat_message
+              WHERE session_id = #{sessionId}
+              ORDER BY id DESC
+              LIMIT #{limit}) recent
+        ORDER BY id ASC
+    </select>
+
+</mapper>

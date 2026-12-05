@@ -123,3 +123,31 @@ VALUES ('银行', '不适用毛利率，grossMarginPct 为 null，禁止讨论�
        ('有色金属', '强周期行业，利润随金属价格波动，PE 在盈利高点容易失真', 1),
        ('食品饮料', '关注渠道库存与提价能力，成本端受农产品价格影响', 1);
 
+CREATE TABLE IF NOT EXISTS chat_session
+(
+    id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+    title         VARCHAR(128)    NOT NULL DEFAULT '新对话' COMMENT '会话标题，取首条提问前 20 字',
+    token_used    INT             NOT NULL DEFAULT 0 COMMENT '会话累计 Token',
+    message_count INT             NOT NULL DEFAULT 0 COMMENT '消息条数，含用户与助手',
+    create_time   DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    update_time   DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+    PRIMARY KEY (id)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci COMMENT = '对话会话';
+
+CREATE TABLE IF NOT EXISTS chat_message
+(
+    id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+    session_id     BIGINT UNSIGNED NOT NULL COMMENT '所属会话',
+    role           VARCHAR(16)     NOT NULL COMMENT 'user / assistant',
+    content        TEXT            NOT NULL COMMENT '消息正文',
+    refer_task_ids VARCHAR(255)    NOT NULL DEFAULT '' COMMENT '引用的报告任务 id，逗号分隔',
+    token_used     INT             NOT NULL DEFAULT 0 COMMENT '本条的模型用量，用户消息为 0',
+    create_time    DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    PRIMARY KEY (id),
+    KEY idx_session (session_id, id)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci COMMENT = '对话消息';
+

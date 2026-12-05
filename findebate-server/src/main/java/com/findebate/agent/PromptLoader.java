@@ -54,6 +54,11 @@ public class PromptLoader {
     private static final String SUPERVISOR_PROMPT = "prompts/supervisor.md";
 
     /**
+     * 对话解读提示词路径。
+     */
+    private static final String CHAT_PROMPT = "prompts/chat.md";
+
+    /**
      * 公司名称占位符。
      */
     private static final String PLACEHOLDER_COMPANY_NAME = "{{companyName}}";
@@ -90,6 +95,11 @@ public class PromptLoader {
     private String supervisorTemplate;
 
     /**
+     * 对话解读提示词。
+     */
+    private String chatTemplate;
+
+    /**
      * 启动时加载全部提示词。
      */
     @PostConstruct
@@ -104,6 +114,8 @@ public class PromptLoader {
         debateTemplates.put(DebateSide.BEAR, read(DEBATE_DIRECTORY + BEAR_FILE + PROMPT_SUFFIX));
         //读取主管提示词
         supervisorTemplate = read(SUPERVISOR_PROMPT);
+        //读取对话解读提示词
+        chatTemplate = read(CHAT_PROMPT);
         //记录加载结果
         log.info("提示词加载完成，视角={}，辩论立场={}", perspectiveTemplates.size(), debateTemplates.size());
     }
@@ -169,6 +181,15 @@ public class PromptLoader {
      */
     public String supervisorPrompt() {
         return supervisorTemplate;
+    }
+
+    /**
+     * 获取对话解读系统提示词。
+     *
+     * @return 系统提示词
+     */
+    public String chatPrompt() {
+        return chatTemplate;
     }
 
     /**

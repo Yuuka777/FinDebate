@@ -70,6 +70,11 @@ public enum ErrorCode {
     BUDGET_EXCEEDED("Token 预算耗尽", HttpStatus.INTERNAL_SERVER_ERROR),
 
     /**
+     * 对话会话额度不足或并发提交
+     */
+    CHAT_LIMIT_EXCEEDED("对话额度已用完或正在回答", HttpStatus.BAD_REQUEST),
+
+    /**
      * 报告数值与工具结果不一致
      */
     NUMERIC_MISMATCH("报告数值与工具结果不一致", HttpStatus.INTERNAL_SERVER_ERROR),

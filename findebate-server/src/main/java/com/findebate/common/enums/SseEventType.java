@@ -39,6 +39,16 @@ public enum SseEventType {
     REPORT("report"),
 
     /**
+     * 对话正文增量
+     */
+    CHAT_DELTA("chat_delta"),
+
+    /**
+     * 对话本条结束
+     */
+    CHAT_DONE("chat_done"),
+
+    /**
      * 任务结束
      */
     DONE("done"),

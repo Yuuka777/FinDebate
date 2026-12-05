@@ -52,6 +52,16 @@ public class TaskChatModelFactory {
      */
     private static final double DEFAULT_SUPERVISOR_TEMPERATURE = 0.2;
 
+    /**
+     * 对话解读的输出上限。
+     */
+    private static final int CHAT_MAX_TOKENS = 700;
+
+    /**
+     * 对话解读的温度。
+     */
+    private static final double CHAT_TEMPERATURE = 0.3;
+
     @Resource
     private LlmProperties llmProperties;
     @Resource
@@ -105,6 +115,25 @@ public class TaskChatModelFactory {
                 .modelName(llmProperties.getModelName())
                 .temperature(temperature("supervisor", DEFAULT_SUPERVISOR_TEMPERATURE))
                 .maxTokens(SUPERVISOR_MAX_TOKENS)
+                .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
+                .logRequests(llmProperties.isLogRequests())
+                .logResponses(llmProperties.isLogResponses())
+                .customParameters(customParameters())
+                .build();
+    }
+
+    /**
+     * 创建对话解读流式模型，温度适中、输出较短。
+     *
+     * @return 流式模型
+     */
+    public StreamingChatModel chatStreamModel() {
+        return OpenAiStreamingChatModel.builder()
+                .baseUrl(llmProperties.getBaseUrl())
+                .apiKey(llmProperties.getApiKey())
+                .modelName(llmProperties.getModelName())
+                .temperature(CHAT_TEMPERATURE)
+                .maxTokens(CHAT_MAX_TOKENS)
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
