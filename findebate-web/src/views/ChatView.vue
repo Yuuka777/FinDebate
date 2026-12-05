@@ -1,6 +1,7 @@
 <template>
   <div class="chat">
-    <div ref="listRef" class="messages">
+    <div class="thread">
+      <div ref="listRef" class="messages">
       <div v-if="!messages.length" class="empty">
         <p class="empty-title">选择报告，开始提问</p>
         <p class="empty-desc">可以同时选择多份报告做对比，最多 5 份</p>
@@ -24,10 +25,10 @@
         </div>
       </div>
 
-      <p v-if="error" class="error">{{ error }}</p>
-    </div>
+        <p v-if="error" class="error">{{ error }}</p>
+      </div>
 
-    <div class="composer">
+      <div class="composer">
       <div v-if="selected.length" class="refs">
         <span v-for="item in selected" :key="item.taskId" class="ref-chip">
           {{ item.companyName || item.taskName }}
@@ -78,6 +79,7 @@
             </svg>
             <span v-else class="sending-dot"></span>
           </button>
+        </div>
         </div>
       </div>
     </div>
@@ -351,14 +353,24 @@ function format(value) {
   min-height: 0;
 }
 
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 820px;
+  min-height: 0;
+  margin: 0 auto;
+}
+
 .messages {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-5) var(--space-5);
+  padding: var(--space-5) 8px var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
   scrollbar-width: thin;
 }
 
@@ -405,41 +417,40 @@ function format(value) {
 
 .msg {
   display: flex;
-  max-width: 78%;
 }
 
 .msg.user {
   align-self: flex-end;
   justify-content: flex-end;
+  max-width: 82%;
 }
 
+/* 助手直接写在背景上，占满列宽，右边界与用户气泡一致 */
 .msg.assistant {
-  align-self: flex-start;
+  align-self: stretch;
 }
 
 .bubble {
   padding: 11px 15px;
   border-radius: 16px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  background: #e9e6e2;
 }
 
 .msg.user .bubble {
-  border-color: transparent;
   border-bottom-right-radius: 5px;
-  background: #e9e6e2;
-  box-shadow: none;
 }
 
 .msg.assistant .bubble {
-  border-bottom-left-radius: 5px;
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .content {
   margin: 0;
   font-size: var(--fs-base);
-  line-height: 1.75;
+  line-height: 1.8;
   color: var(--color-text);
   white-space: pre-wrap;
   word-break: break-word;
@@ -484,7 +495,7 @@ function format(value) {
 
 .composer {
   flex: none;
-  padding: 0 var(--space-5) var(--space-5);
+  padding: 0 8px var(--space-4);
 }
 
 .refs {
