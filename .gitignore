@@ -33,3 +33,6 @@ shot-*.png
 
 # 容器部署环境变量
 .env
+
+# 本地验证脚本
+findebate-web/*.mjs
