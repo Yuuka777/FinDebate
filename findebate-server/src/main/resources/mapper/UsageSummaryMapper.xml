@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.findebate.mapper.UsageSummaryMapper">
+
+    <select id="sumTotal" resultType="java.util.Map">
+        SELECT COUNT(*)                  AS calls,
+               COALESCE(SUM(input_tokens), 0)  AS inputTokens,
+               COALESCE(SUM(output_tokens), 0) AS outputTokens,
+               COALESCE(SUM(total_tokens), 0)  AS totalTokens,
+               COUNT(DISTINCT task_id)   AS taskCount
+        FROM llm_call_log
+    </select>
+
+    <select id="sumByStage" resultType="java.util.Map">
+        SELECT stage                     AS stage,
+               COUNT(*)                  AS calls,
+               COALESCE(SUM(input_tokens), 0)  AS inputTokens,
+               COALESCE(SUM(output_tokens), 0) AS outputTokens,
+               COALESCE(SUM(total_tokens), 0)  AS totalTokens
+        FROM llm_call_log
+        GROUP BY stage
+    </select>
+
+    <select id="sumByDay" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d') AS day,
+               COUNT(*)                             AS calls,
+               COALESCE(SUM(total_tokens), 0)       AS totalTokens
+        FROM llm_call_log
+        WHERE create_time &gt;= #{since}
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d')
+        ORDER BY day ASC
+    </select>
+
+    <select id="topTasks" resultType="java.util.Map">
+        SELECT l.task_id                  AS taskId,
+               t.task_name                AS taskName,
+               t.company_name             AS companyName,
+               COUNT(*)                   AS calls,
+               COALESCE(SUM(l.total_tokens), 0) AS totalTokens
+        FROM llm_call_log l
+                 LEFT JOIN analysis_task t ON t.id = l.task_id
+        GROUP BY l.task_id, t.task_name, t.company_name
+        ORDER BY totalTokens DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

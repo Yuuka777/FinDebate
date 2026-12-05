@@ -18,10 +18,20 @@
       </nav>
 
       <div class="side-foot">
-        <span class="mono">8</span> 家标的
-        <span class="divider"></span>
-        2022–2024
+        <button class="usage-entry" @click="usageOpen = true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M2.5 13.5h11" />
+            <path d="M4.5 11V7.5M8 11V4.5M11.5 11V6" />
+          </svg>
+          Token 用量
+        </button>
+        <div class="side-meta">
+          <span class="mono">102</span> 家标的 · 2022–2024
+        </div>
       </div>
+
+      <UsageSummaryDialog v-model="usageOpen" />
     </aside>
 
     <div class="workspace">
@@ -43,10 +53,13 @@
 
 <script setup>
 import { computed } from 'vue'
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import UsageSummaryDialog from './components/UsageSummaryDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
+const usageOpen = ref(false)
 
 const activeMenu = computed(() => {
   if (route.path.startsWith('/history')) {
@@ -147,6 +160,33 @@ const pageTitle = computed(() => {
   bottom: 12px;
   width: 2px;
   background: var(--color-accent);
+}
+
+.usage-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 24px;
+  border: none;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.usage-entry:hover {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.side-meta {
+  padding: 8px 24px 18px;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
 }
 
 .side-foot {

@@ -101,3 +101,13 @@ export function deleteTask(id) {
 export function renameTask(id, taskName) {
   return request.put(`/analysis/tasks/${id}/name`, { taskName })
 }
+
+/**
+ * 查询跨任务用量汇总。
+ *
+ * @param {number} days 统计天数
+ * @returns {Promise<Object>} 汇总结果
+ */
+export function getUsageSummary(days = 7) {
+  return request.get('/analysis/usage/summary', { params: { days } })
+}
