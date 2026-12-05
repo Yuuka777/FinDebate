@@ -162,42 +162,44 @@ const pageTitle = computed(() => {
   background: var(--color-accent);
 }
 
+.side-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--color-border);
+  box-sizing: border-box;
+}
+
 .usage-entry {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 10px 24px;
-  border: none;
-  border-top: 1px solid var(--color-border);
-  background: transparent;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
   color: var(--color-text-soft);
   font-size: var(--fs-sm);
   text-align: left;
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
 }
 
 .usage-entry:hover {
   color: var(--color-accent);
+  border-color: var(--color-accent);
   background: var(--color-accent-soft);
 }
 
 .side-meta {
-  padding: 8px 24px 18px;
-  font-size: var(--fs-xs);
+  padding: 4px 12px 2px;
+  font-size: 11px;
   color: var(--color-muted);
-}
-
-.side-foot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
-  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 
