@@ -12,6 +12,7 @@ import com.findebate.common.exception.BizException;
 import com.findebate.common.json.JsonCodec;
 import com.findebate.datasource.CompanyData;
 import com.findebate.datasource.CompanyRepository;
+import com.findebate.knowledge.KnowledgeService;
 import com.findebate.llm.TaskBudget;
 import com.findebate.llm.TokenBudgetGuard;
 import com.findebate.mapper.AnalysisTaskMapper;
@@ -34,6 +35,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -124,6 +126,8 @@ public class PipelineOrchestrator {
     private ReportValidator reportValidator;
     @Resource
     private DegradeAssembler degradeAssembler;
+    @Resource
+    private KnowledgeService knowledgeService;
     @Resource
     private BudgetProperties budgetProperties;
     @Resource
@@ -288,6 +292,7 @@ public class PipelineOrchestrator {
         ParsedReport parsed;
         StringBuilder deltaBuffer = new StringBuilder();
         try {
+            String knowledgeBlock = buildKnowledgeBlock(company, views);
             String raw = supervisorExecutor.synthesize(company, views, debate, priceRange, budget, text -> {
                 //按字符数合批推送，减少帧数
                 deltaBuffer.append(text);
@@ -295,7 +300,7 @@ public class PipelineOrchestrator {
                     session.send(SseEventType.DELTA, new DeltaEvent(taskId, deltaBuffer.toString()));
                     deltaBuffer.setLength(0);
                 }
-            });
+            }, knowledgeBlock);
             //推送剩余不足一批的内容
             if (deltaBuffer.length() > 0) {
                 session.send(SseEventType.DELTA, new DeltaEvent(taskId, deltaBuffer.toString()));
@@ -322,7 +327,43 @@ public class PipelineOrchestrator {
             parsed = new ParsedReport(parsed.markdown(), Conclusion.GRAY, parsed.mirrorTest(), parsed.keyTension());
         }
         //落库并推送
-        completeTask(taskId, session, parsed, priceRange, views, debate, budget, degraded, degradeReasons);
+        completeTask(taskId, session, company, parsed, priceRange, views, debate, budget, degraded,
+                degradeReasons);
+    }
+
+
+    /**
+     * 拼装历史参考与错误提醒，作为主管的附加输入。
+     *
+     * @param company 公司数据
+     * @param views   四个视角结果
+     * @return 附加文本，没有参考时返回 null
+     */
+    private String buildKnowledgeBlock(CompanyData company, List<PerspectiveVO> views) {
+        try {
+            String query = company.getName() + " " + company.getIndustry() + " "
+                    + views.stream().map(PerspectiveVO::claim).collect(java.util.stream.Collectors.joining(" "));
+            BigDecimal price = company.getQuote() == null ? null : company.getQuote().getPrice();
+            List<String> references = knowledgeService.recallReferences(company.getIndustry(),
+                    company.getCode(), null, price, query);
+            List<String> errors = knowledgeService.recallErrorHints(company.getIndustry());
+            if (references.isEmpty() && errors.isEmpty()) {
+                return null;
+            }
+            StringBuilder builder = new StringBuilder();
+            if (!references.isEmpty()) {
+                builder.append("历史参考（同行业过往结论，仅供对照，不得直接引用，也不得作为评分依据）：\n");
+                references.forEach(item -> builder.append("- ").append(item).append("\n"));
+            }
+            if (!errors.isEmpty()) {
+                builder.append("\n错误提醒（同行业曾出现的数值问题，不要重复）：\n");
+                errors.forEach(item -> builder.append("- ").append(item).append("\n"));
+            }
+            return builder.toString();
+        } catch (RuntimeException e) {
+            log.warn("知识召回失败，taskId 未知，reason={}", e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -338,9 +379,9 @@ public class PipelineOrchestrator {
      * @param degraded      是否降级
      * @param degradeReasons 降级原因
      */
-    private void completeTask(Long taskId, SseSession session, ParsedReport parsed, PriceRange priceRange,
-                              List<PerspectiveVO> views, DebateVO debate, TaskBudget budget,
-                              boolean degraded, List<String> degradeReasons) {
+    private void completeTask(Long taskId, SseSession session, CompanyData company, ParsedReport parsed,
+                              PriceRange priceRange, List<PerspectiveVO> views, DebateVO debate,
+                              TaskBudget budget, boolean degraded, List<String> degradeReasons) {
         //组装报告
         int tokenUsed = currentTokenUsed(taskId) + budget.used();
         ReportVO report = new ReportVO(parsed.conclusion(), parsed.conclusion().getDisplayName(),
@@ -360,6 +401,10 @@ public class PipelineOrchestrator {
         task.setErrorCode(null);
         task.setErrorMsg(null);
         analysisTaskMapper.updateById(task);
+        //写入知识库，失败不影响主流程
+        if (!degraded) {
+            knowledgeService.rememberReport(taskId, company, report, parsed.markdown());
+        }
         //推送报告与终态
         session.send(SseEventType.REPORT, report);
         session.send(SseEventType.STAGE, stageEvent(taskId, TaskStatus.COMPLETED));
@@ -398,6 +443,7 @@ public class PipelineOrchestrator {
             ValidationResult recheck = reportValidator.validate(candidate.markdown(), company, views, debate, priceRange);
             if (!recheck.passed()) {
                 reasons.add(REASON_NUMERIC_MISMATCH);
+                knowledgeService.rememberNumericError(taskId, company, recheck.violations());
             }
             return candidate;
         } catch (BizException e) {

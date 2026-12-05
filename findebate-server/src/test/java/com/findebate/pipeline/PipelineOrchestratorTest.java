@@ -11,6 +11,7 @@ import com.findebate.mapper.AnalysisTaskMapper;
 import com.findebate.model.entity.AnalysisTask;
 import com.findebate.model.vo.DebateVO;
 import com.findebate.model.vo.PerspectiveVO;
+import com.findebate.knowledge.KnowledgeService;
 import com.findebate.pipeline.SupervisorExecutor;
 import com.findebate.sse.SseSession;
 import dev.langchain4j.model.output.TokenUsage;
@@ -56,6 +57,8 @@ class PipelineOrchestratorTest {
     private DebateExecutor debateExecutor;
     @MockitoBean
     private SupervisorExecutor supervisorExecutor;
+    @MockitoBean
+    private KnowledgeService knowledgeService;
 
     /**
      * 验证四个视角并行完成、事件数量与终态。
@@ -82,7 +85,7 @@ class PipelineOrchestratorTest {
         });
 
         //主管返回固定文本
-        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
+        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
         //执行编排
         SseEmitter emitter = mock(SseEmitter.class);
         pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
@@ -124,7 +127,7 @@ class PipelineOrchestratorTest {
                         List.of("多方论据"), "估值财务", new BigDecimal("2.0"), List.of("空方论据"), 900));
 
         //主管返回固定文本
-        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
+        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
         //执行编排
         SseEmitter emitter = mock(SseEmitter.class);
         pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
@@ -160,7 +163,7 @@ class PipelineOrchestratorTest {
         //主管两次都返回编造数字
         String badReport = "毛利率 12345.67%，PE 98765.43 倍，目标价 4444.44 元，增速 7777.77%，负债率 3333.33%。\n\n```json\n"
                 + "{\"conclusion\":\"PASS\",\"mirrorTest\":\"若需求见顶\",\"keyTension\":\"价格与质量背离\"}\n```";
-        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any())).thenReturn(badReport);
+        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(badReport);
         when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(badReport);
 
         //执行编排
@@ -173,8 +176,7 @@ class PipelineOrchestratorTest {
         assertTrue(saved.getDegraded());
         assertEquals("NUMERIC_MISMATCH", saved.getDegradeReasons());
         assertEquals("GRAY", saved.getFinalConclusion().name());
-        verify(supervisorExecutor, times(1)).synthesize(any(), any(), any(), any(), any(), any());
-        verify(supervisorExecutor, times(1)).synthesize(any(), any(), any(), any(), any(), any(), any());
+        verify(supervisorExecutor, times(2)).synthesize(any(), any(), any(), any(), any(), any(), any());
     }
 
 
@@ -185,7 +187,7 @@ class PipelineOrchestratorTest {
     void shouldDegradeWhenSupervisorBudgetExceeded() throws Exception {
         AnalysisTask task = newTask("降级-预算");
         stubPerspectives("4.2");
-        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any()))
+        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any()))
                 .thenThrow(new BizException(ErrorCode.BUDGET_EXCEEDED, "综合阶段预算不足"));
 
         SseEmitter emitter = mock(SseEmitter.class);
@@ -207,7 +209,7 @@ class PipelineOrchestratorTest {
     void shouldDegradeWhenSupervisorFails() throws Exception {
         AnalysisTask task = newTask("降级-主管");
         stubPerspectives("4.0");
-        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any()))
+        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any()))
                 .thenThrow(new BizException(ErrorCode.LLM_CALL_FAILED, "模型调用失败"));
 
         SseEmitter emitter = mock(SseEmitter.class);
@@ -234,7 +236,7 @@ class PipelineOrchestratorTest {
             return new PerspectiveVO(type.name(), type.getDisplayName(), new BigDecimal("4.2"), "主张",
                     List.of("毛利率 91.93%"), "盲点", 1000, 500);
         });
-        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
+        when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
 
         SseEmitter emitter = mock(SseEmitter.class);
         pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));

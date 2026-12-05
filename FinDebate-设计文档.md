@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | :--- | :--- |
-| 文档版本 | D1.24（对应 PRD V1.1） |
+| 文档版本 | D1.25（对应 PRD V1.1） |
 | 编写日期 | 2026-11-30 |
 | 技术栈 | Spring Boot 3.5.16 / Java 21 / LangChain4j 1.24.x / MySQL 8.0 / Redis 8.x / Vue 3 + Element Plus |
 | 文档定位 | 开发唯一依据。PRD 未定义的部分以本文档为准；本文档与 PRD 冲突时，先改本文档并登记到第 2 章体检表，再写代码 |
@@ -147,6 +147,7 @@
 | R18 | 详情返回与任务重命名 | 顶栏加左箭头（仅从历史进入时显示）返回列表；任务名右侧加铅笔图标，弹窗改名，确认后即时生效并持久化 |
 | R19 | 剩余收尾项落地 | 流程轨道接真实阶段；单视角试跑明确标注不计入进度；历史支持按任务名模糊搜索；主管正文按 60 字符合批推送（实测 180 帧降到 12 帧） |
 | R20 | 行业规则知识注入 | 规则落 `industry_rule` 表（19 条、17 个行业），按 `industry` 精确匹配后追加到四个视角的系统提示词；不使用向量检索与配置文件，保证 100% 命中且便于扩宽；同时创建专用 Redis 容器（AOF + 512MB + allkeys-lru） |
+| R21 | 报告与错误样本的知识库 | Redis 存摘要条目与错误样本，应用层算余弦，召回叠加行业、时间、股价偏离与相似度四道过滤；注入主管输入且全程可降级 |
 
 ---
 
@@ -1261,25 +1262,61 @@ while (true) {
 
 ## 11. 缓存与向量
 
-### 11.1 Redis 使用（极简）
+### 11.1 Redis 使用
 
-| key | 类型 | TTL | 用途 |
-| :--- | :--- | :--- | :--- |
-| `fd:report:{taskId}` | String(JSON) | 7 天 | 报告读接口加速 |
-| `fd:company:{code}:latest` | String | 30 天 | 最近一次结论摘要（列表页展示） |
+| 用途 | 状态 |
+| :--- | :--- |
+| 知识库（报告摘要、错误样本） | 已实现，见 11.2 |
+| 报告读缓存 | 未实现。`GET /report` 直接查 MySQL，单条 JSON 读取耗时可忽略 |
 
-- 写缓存放在任务完成之后，失败只打日志（PRD 8.5 禁止跨库事务）。
-- Redis 不可用时降级为直查 MySQL（`try/catch` 包裹，不阻断主流程）。
+专用容器 `findebate-redis`：`appendonly yes`、`maxmemory 512mb`、`maxmemory-policy allkeys-lru`，数据卷 `findebate-redis-data`。知识不设 TTL，由 LRU 在内存上限内自然淘汰。
 
-### 11.2 向量检索（可选能力）
+### 11.2 知识库（已实现）
 
-- 开关：`findebate.vector.enabled=false`（默认关闭）。
-- 开启条件：配置了 embedding 模型的 `base-url` 与 `api-key`。
-- 开启后：任务完成时把"公司 + 结论 + 关键矛盾"（≤300 字）写入 `RedisEmbeddingStore`；Supervisor 综合前检索 top-1 历史结论作为参考。
-- 关闭时：`VectorMemoryService` 走 MySQL 查询同公司最近一条已完成报告摘要（零成本、确定性）。
-- **主流程不依赖向量能力**，避免因 embedding 模型不可用导致项目跑不起来。
+**为什么不用 Redis 向量索引**：当前镜像只带 `bf`、`timeseries` 模块，没有 RediSearch。知识规模在千条以内，改为应用层逐条算余弦，省掉模块依赖，延迟仍在毫秒级。
 
----
+**存储结构**
+
+| key | 类型 | 内容 |
+| :--- | :--- | :--- |
+| `fd:knowledge:report:{taskId}` | String(JSON) | 报告摘要条目：公司、行业、结论、摘要、股价、时间、向量 |
+| `fd:knowledge:industry:report:{行业}` | Set | 该行业下所有报告条目的 taskId |
+| `fd:knowledge:error:{taskId}` | String(JSON) | 数值校验失败片段，无向量 |
+| `fd:knowledge:industry:error:{行业}` | Set | 该行业下错误样本的 taskId |
+
+向量以 Base64 存储（1024 维 float，4096 字节），比 JSON 小数数组节省约四分之三空间。
+
+**写入**
+
+- 报告完成且未降级：正文去 Markdown 标记后截 300 字，与公司名、行业、结论拼接后 embedding，写入条目与行业索引；
+- 数值校验重写后仍不通过：把无来源数字说明写入错误样本（不调 embedding）。
+
+**召回**
+
+主管生成前，用"公司名 + 行业 + 四视角 claim"作为查询文本，embedding 后在该行业条目内逐条算余弦，过滤条件依次为：
+
+1. 排除本次任务自己；
+2. `max-age-days`（默认 365 天）内；
+3. 同公司才比较股价偏离（默认 30%），跨公司不比绝对股价；
+4. 相似度 ≥ `similarity-threshold`（默认 0.35）；
+5. 取 `max-recall`（默认 2）条。
+
+错误样本不调 embedding，按时间取该行业最近 2 条。
+
+**注入与降级**
+
+- 报告参考注入主管输入的末尾，标题明确"仅供对照，不得直接引用，也不得作为评分依据"；
+- 错误样本以"同行业曾出现的数值问题，不要重复"注入；
+- 所有方法吞异常，`enabled=false` 或 embedding 失败时直接跳过，主流程不受影响。
+
+**实测（酿酒行业）**
+
+| 任务 | 行为 |
+| :--- | :--- |
+| 贵州茅台（首个任务） | 召回 0 条，写入 1 条，条目 1024 维、4096 字节 |
+| 五粮液（同行业） | 召回 2 条（茅台 + 上一轮五粮液），写入后行业条目变 3 条 |
+
+历史摘要与查询文本的实际余弦相似度为 0.666，高于阈值 0.35。
 
 ## 12. 前端设计（Vue3 + Element Plus）
 
@@ -1475,6 +1512,11 @@ findebate:
   vector:
     enabled: false
     index-name: fd-report
+    # 单次召回条数、知识有效期、股价偏离与相似度阈值
+    max-recall: 2
+    max-age-days: 365
+    max-price-deviation: 0.3
+    similarity-threshold: 0.35
     embedding-base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
     embedding-model: qwen3.7-text-embedding-flash
     embedding-dimension: 1024
