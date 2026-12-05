@@ -1,66 +1,58 @@
 <template>
   <div class="chat">
-    <section class="panel chat-panel">
-      <header class="chat-head">
-        <span class="section-title">报告对话</span>
-        <span v-if="session" class="hint mono">
-          {{ format(session.tokenUsed) }} / {{ format(session.maxTokens) }} tokens ·
-          {{ session.messageCount }}/{{ session.maxMessages }} 条
-        </span>
-        <el-button link type="primary" :disabled="sending" @click="newSession">新对话</el-button>
-      </header>
-
-      <div ref="listRef" class="messages">
-        <div v-if="!messages.length" class="empty">
-          <p class="empty-title">选择报告，开始提问</p>
-          <p class="hint">可以同时选择多份报告做对比，最多 5 份</p>
-          <div class="suggests">
-            <button v-for="item in suggests" :key="item" class="suggest" @click="draft = item">
-              {{ item }}
-            </button>
-          </div>
+    <div ref="listRef" class="messages">
+      <div v-if="!messages.length" class="empty">
+        <p class="empty-title">选择报告，开始提问</p>
+        <p class="empty-desc">可以同时选择多份报告做对比，最多 5 份</p>
+        <div class="suggests">
+          <button v-for="item in suggests" :key="item" class="suggest" @click="draft = item">
+            {{ item }}
+          </button>
         </div>
-
-        <div v-for="(item, index) in messages" :key="index" class="msg" :class="item.role">
-          <div class="bubble">
-            <span class="role">{{ item.role === 'user' ? '你' : '助手' }}</span>
-            <p class="content">
-              {{ item.content }}<span v-if="item.streaming" class="cursor" aria-hidden="true"></span>
-            </p>
-            <div v-if="item.referTaskIds" class="msg-refs">
-              <span v-for="id in parseIds(item.referTaskIds)" :key="id" class="ref-tag">
-                {{ reportName(id) }}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <p v-if="error" class="error">{{ error }}</p>
       </div>
 
-      <div class="composer">
-        <div v-if="selected.length" class="refs">
-          <span v-for="item in selected" :key="item.taskId" class="ref-chip">
-            {{ item.companyName || item.taskName }}
-            <button :disabled="sending" aria-label="移除" @click="removeRef(item.taskId)">×</button>
-          </span>
+      <div v-for="(item, index) in messages" :key="index" class="msg" :class="item.role">
+        <div class="bubble">
+          <p class="content">
+            {{ item.content }}<span v-if="item.streaming" class="cursor" aria-hidden="true"></span>
+          </p>
+          <div v-if="item.referTaskIds" class="msg-refs">
+            <span v-for="id in parseIds(item.referTaskIds)" :key="id" class="ref-tag">
+              {{ reportName(id) }}
+            </span>
+          </div>
         </div>
+      </div>
 
-        <el-input v-model="draft" type="textarea" :rows="3" maxlength="500" show-word-limit
-                  class="input" :disabled="sending || exhausted"
-                  placeholder="输入问题，先从下方选择要引用的报告…"
-                  @keydown.enter.exact.prevent="submit" />
+      <p v-if="error" class="error">{{ error }}</p>
+    </div>
 
-        <div class="composer-foot">
+    <div class="composer">
+      <div v-if="selected.length" class="refs">
+        <span v-for="item in selected" :key="item.taskId" class="ref-chip">
+          {{ item.companyName || item.taskName }}
+          <button :disabled="sending" aria-label="移除" @click="removeRef(item.taskId)">×</button>
+        </span>
+      </div>
+
+      <div class="box">
+        <textarea ref="inputRef" v-model="draft" class="input" rows="1" maxlength="500"
+                  :disabled="sending || exhausted"
+                  placeholder="选择报告后，输入你的问题…"
+                  @input="autoGrow"
+                  @keydown.enter.exact.prevent="submit"></textarea>
+
+        <div class="box-foot">
           <div class="picker">
-            <button class="pick-btn" :disabled="sending || selected.length >= MAX_REPORTS" @click="togglePicker">
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor"
+            <button class="icon-btn" :class="{ on: selected.length }"
+                    :disabled="sending || selected.length >= MAX_REPORTS"
+                    :title="`选择报告（${selected.length}/${MAX_REPORTS}）`" @click="togglePicker">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor"
                    stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
                 <path d="M8 3v10M3 8h10" />
               </svg>
-              报告
-              <span class="count mono">{{ selected.length }}/{{ MAX_REPORTS }}</span>
             </button>
+            <span class="pick-hint">报告 {{ selected.length }}/{{ MAX_REPORTS }}</span>
 
             <div v-if="pickerOpen" class="picker-pop">
               <el-input v-model="keyword" size="small" clearable placeholder="搜索任务名、公司或代码"
@@ -78,15 +70,22 @@
           </div>
 
           <span v-if="exhausted" class="hint">额度已用完，请新建对话</span>
-          <el-button type="primary" :loading="sending" :disabled="!canSend" @click="submit">发送</el-button>
+          <button class="send" :disabled="!canSend" title="发送" @click="submit">
+            <svg v-if="!sending" viewBox="0 0 16 16" width="15" height="15" fill="none"
+                 stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" />
+            </svg>
+            <span v-else class="sending-dot"></span>
+          </button>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   createChatSession,
@@ -95,9 +94,11 @@ import {
   listChatReports,
   sendChatMessage
 } from '../api/chat'
+import { useChatState } from '../composables/chatSession'
 
 const MAX_REPORTS = 5
 const SESSION_KEY = 'findebate.chat.session'
+const MAX_INPUT_HEIGHT = 176
 
 const session = ref(null)
 const messages = ref([])
@@ -109,7 +110,9 @@ const pickerOpen = ref(false)
 const sending = ref(false)
 const error = ref('')
 const listRef = ref(null)
+const inputRef = ref(null)
 const route = useRoute()
+const chatState = useChatState()
 
 const suggests = [
   '这两份报告的结论差在哪？',
@@ -128,13 +131,28 @@ const exhausted = computed(() => {
 const canSend = computed(() => Boolean(draft.value.trim()) && selected.value.length > 0
   && !sending.value && !exhausted.value)
 
+watch(session, (value) => {
+  chatState.session = value
+}, { immediate: true })
+
+watch(sending, (value) => {
+  chatState.sending = value
+})
+
+watch(draft, () => {
+  nextTick(autoGrow)
+})
+
 onMounted(async () => {
+  chatState.newSession = newSession
   await loadReports()
   const saved = localStorage.getItem(SESSION_KEY)
   if (saved) {
     try {
       session.value = await getChatSession(saved)
       messages.value = await getChatMessages(saved)
+      await nextTick()
+      autoGrow()
       return
     } catch (e) {
       localStorage.removeItem(SESSION_KEY)
@@ -143,6 +161,8 @@ onMounted(async () => {
   await newSession()
   //从报告页跳转过来时预选报告，需放在会话初始化之后，避免被清空
   applyPreset()
+  await nextTick()
+  autoGrow()
 })
 
 function applyPreset() {
@@ -163,6 +183,8 @@ async function newSession() {
   selected.value = []
   draft.value = ''
   error.value = ''
+  await nextTick()
+  autoGrow()
 }
 
 async function loadReports() {
@@ -206,6 +228,19 @@ function reportName(taskId) {
     return found.companyName || found.taskName
   }
   return `报告#${taskId}`
+}
+
+/**
+ * 输入框随内容行数增高，达到上限后内部滚动。
+ */
+function autoGrow() {
+  const element = inputRef.value
+  if (!element) {
+    return
+  }
+  element.style.height = 'auto'
+  element.style.height = `${Math.min(element.scrollHeight, MAX_INPUT_HEIGHT)}px`
+  element.style.overflowY = element.scrollHeight > MAX_INPUT_HEIGHT ? 'auto' : 'hidden'
 }
 
 async function submit() {
@@ -311,38 +346,20 @@ function format(value) {
 <style scoped>
 .chat {
   display: flex;
-  height: 100%;
-}
-
-.chat-panel {
-  display: flex;
-  flex: 1;
   flex-direction: column;
+  height: 100%;
   min-height: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-.chat-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.chat-head .hint {
-  margin-left: auto;
-  font-size: 11px;
 }
 
 .messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 18px;
+  scrollbar-width: thin;
 }
 
 .empty {
@@ -353,7 +370,13 @@ function format(value) {
 .empty-title {
   margin: 0 0 6px;
   font-size: 15px;
-  color: var(--color-text);
+  color: var(--color-text-soft);
+}
+
+.empty-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
 }
 
 .suggests {
@@ -368,10 +391,11 @@ function format(value) {
   padding: 6px 12px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: rgba(255, 255, 255, 0.6);
   font-size: 12px;
   color: var(--color-text-soft);
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .suggest:hover {
@@ -381,11 +405,12 @@ function format(value) {
 
 .msg {
   display: flex;
-  max-width: 82%;
+  max-width: 78%;
 }
 
 .msg.user {
   align-self: flex-end;
+  justify-content: flex-end;
 }
 
 .msg.assistant {
@@ -393,27 +418,27 @@ function format(value) {
 }
 
 .bubble {
-  padding: 12px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
+  padding: 11px 15px;
+  border-radius: 16px;
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
 }
 
 .msg.user .bubble {
-  border-color: var(--color-accent-soft);
-  background: var(--color-accent-soft);
+  border-color: transparent;
+  border-bottom-right-radius: 5px;
+  background: #e9e6e2;
+  box-shadow: none;
 }
 
-.role {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 11px;
-  color: var(--color-muted);
+.msg.assistant .bubble {
+  border-bottom-left-radius: 5px;
 }
 
 .content {
   margin: 0;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   line-height: 1.75;
   color: var(--color-text);
   white-space: pre-wrap;
@@ -423,7 +448,7 @@ function format(value) {
 .cursor {
   display: inline-block;
   width: 6px;
-  height: 14px;
+  height: 15px;
   margin-left: 2px;
   vertical-align: -2px;
   background: var(--color-accent);
@@ -446,7 +471,7 @@ function format(value) {
 .ref-tag {
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--color-surface-2);
+  background: rgba(28, 25, 23, 0.05);
   font-size: 11px;
   color: var(--color-muted);
 }
@@ -458,8 +483,8 @@ function format(value) {
 }
 
 .composer {
-  padding: var(--space-3) var(--space-5) var(--space-4);
-  border-top: 1px solid var(--color-border);
+  flex: none;
+  padding: 0 var(--space-5) var(--space-5);
 }
 
 .refs {
@@ -467,15 +492,17 @@ function format(value) {
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 8px;
+  padding: 0 4px;
 }
 
 .ref-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
+  background: var(--color-surface);
   font-size: 12px;
   color: var(--color-text-soft);
 }
@@ -493,41 +520,82 @@ function format(value) {
   color: var(--color-accent);
 }
 
-.composer-foot {
+.box {
+  padding: 12px 14px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 6px 20px rgba(28, 25, 23, 0.05);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  max-height: 176px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 24px;
+  color: var(--color-text);
+  resize: none;
+  overflow: hidden;
+  scrollbar-width: thin;
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.box-foot {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 10px;
   margin-top: 10px;
 }
 
 .picker {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.pick-btn {
+.icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  font-size: 12px;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: transparent;
   color: var(--color-text-soft);
   cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
-.pick-btn:hover:not(:disabled) {
-  border-color: var(--color-accent);
+.icon-btn:hover:not(:disabled) {
   color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
-.pick-btn:disabled {
-  opacity: 0.5;
+.icon-btn.on {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-.count {
+.pick-hint {
+  font-size: 12px;
   color: var(--color-muted);
 }
 
@@ -538,9 +606,9 @@ function format(value) {
   width: 340px;
   padding: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--color-surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 28px rgba(28, 25, 23, 0.12);
   z-index: 20;
 }
 
@@ -594,13 +662,54 @@ function format(value) {
   color: var(--color-muted);
 }
 
-.composer-foot .el-button {
+.hint {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.send:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+}
+
+.send:disabled {
+  background: var(--color-surface-3);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.sending-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
 }
 
 @media (max-width: 720px) {
   .msg {
-    max-width: 100%;
+    max-width: 92%;
   }
 }
 </style>

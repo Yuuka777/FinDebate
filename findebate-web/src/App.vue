@@ -16,7 +16,7 @@
           历史任务
         </router-link>
         <router-link to="/chat" class="nav-item" :class="{ active: activeMenu === '/chat' }">
-          对话
+          报告解读
         </router-link>
       </nav>
 
@@ -46,8 +46,19 @@
           </svg>
         </button>
         <h1 class="page-title">{{ pageTitle }}</h1>
+
+        <div v-if="isChat" class="topbar-actions">
+          <span v-if="chatState.session" class="usage-text mono">
+            {{ format(chatState.session.tokenUsed) }} / {{ format(chatState.session.maxTokens) }} tokens
+            · {{ chatState.session.messageCount }}/{{ chatState.session.maxMessages }} 条
+          </span>
+          <button class="new-chat" :disabled="!chatState.newSession || chatState.sending"
+                  @click="chatState.newSession && chatState.newSession()">
+            新对话
+          </button>
+        </div>
       </header>
-      <main class="content">
+      <main class="content" :class="{ 'content-chat': isChat }">
         <router-view />
       </main>
     </div>
@@ -58,10 +69,18 @@
 import { computed } from 'vue'
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useChatState } from './composables/chatSession'
 import UsageSummaryDialog from './components/UsageSummaryDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
+const chatState = useChatState()
+
+const isChat = computed(() => route.path.startsWith('/chat'))
+
+function format(value) {
+  return Number(value || 0).toLocaleString('zh-CN')
+}
 const usageOpen = ref(false)
 
 const activeMenu = computed(() => {
@@ -86,7 +105,7 @@ const pageTitle = computed(() => {
     return '历史任务'
   }
   if (route.path.startsWith('/chat')) {
-    return '对话'
+    return '报告解读'
   }
   return route.params.id ? `任务详情 #${route.params.id}` : '分析工作台'
 })
@@ -238,6 +257,33 @@ const pageTitle = computed(() => {
   backdrop-filter: blur(8px);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.usage-text {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.new-chat {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-accent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.new-chat:disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
 .back-btn {
   display: inline-flex;
   align-items: center;
@@ -267,5 +313,11 @@ const pageTitle = computed(() => {
   flex: 1;
   padding: var(--space-5) var(--space-6) var(--space-7);
   overflow-y: auto;
+}
+
+/* 对话页自己管理滚动与内边距 */
+.content-chat {
+  padding: 0;
+  overflow: hidden;
 }
 </style>
