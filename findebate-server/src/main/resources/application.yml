@@ -58,6 +58,61 @@ management:
 findebate:
   # 财报数据源目录，相对后端启动目录
   data-dir: ./data/companies
+  # 行业财务口径常识，按数据源的 industry 精确匹配后注入视角提示词
+  industry-rules:
+    - industry: 银行
+      texts:
+        - 不适用毛利率，grossMarginPct 为 null，禁止讨论毛利率高低
+        - 利润受拨备计提影响，应关注净息差、不良率与资本充足率
+    - industry: 证券
+      texts:
+        - 业绩与市场成交量高度相关，牛熊切换会显著放大利润波动
+        - 自营投资收益占比高时，PE 在牛市高点容易失真
+    - industry: 保险
+      texts:
+        - 利润受准备金折现率假设影响，新业务价值比净利润更能反映经营质量
+    - industry: 房地产
+      texts:
+        - 关注合同负债与存货周转，毛利率受项目结算节奏影响
+    - industry: 半导体
+      texts:
+        - 强周期行业，盈利低点 PE 失效，应结合 PB 与资本开支周期判断
+    - industry: 电池
+      texts:
+        - 关注产能利用率与价格竞争，资本开支强度高会侵蚀自由现金流
+    - industry: 酿酒行业
+      texts:
+        - 关注合同负债与渠道库存，毛利率高可能被渠道囤货放大
+    - industry: 家电行业
+      texts:
+        - 关注地产后周期与出口占比，毛利率受铜、钢等原材料价格影响
+    - industry: 电力行业
+      texts:
+        - 受电价政策与燃料成本影响，资本开支大但现金流相对稳定
+    - industry: 化学制药
+      texts:
+        - 受集采与医保谈判影响，关注研发费用资本化比例
+    - industry: 汽车整车
+      texts:
+        - 关注销量、单车利润与价格竞争，降价会直接压缩毛利率
+    - industry: 通信设备
+      texts:
+        - 受运营商资本开支周期影响，订单与收入确认波动较大
+    - industry: 软件开发
+      texts:
+        - 关注收入确认方式与研发资本化比例，合同负债反映续费情况
+    - industry: 电子元件
+      texts:
+        - 关注下游景气度与库存周期，毛利率随产能利用率波动
+    - industry: 消费电子
+      texts:
+        - 关注大客户集中度与新品周期，代工业务毛利率天然偏低
+    - industry: 有色金属
+      texts:
+        - 强周期行业，利润随金属价格波动，PE 在盈利高点容易失真
+    - industry: 食品饮料
+      texts:
+        - 关注渠道库存与提价能力，成本端受农产品价格影响
   # 单任务最长执行时间（秒）
   task-timeout-seconds: 180
   # 同时执行的任务数上限

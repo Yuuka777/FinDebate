@@ -78,7 +78,7 @@ public class PerspectiveExecutor {
      */
     public PerspectiveVO execute(Long taskId, CompanyData company, PerspectiveType perspective, TaskBudget budget) {
         //调用前预算预检
-        String systemPrompt = promptLoader.perspectivePrompt(perspective, company.getName(), company.getCode());
+        String systemPrompt = promptLoader.perspectivePrompt(perspective, company.getName(), company.getCode(), company.getIndustry());
         int inputTokens = budgetGuard.estimateWithTools(systemPrompt + BRIEF);
         if (!budgetGuard.allowPerspective(budget, inputTokens, EXPECTED_OUTPUT_TOKENS)) {
             throw new BizException(ErrorCode.BUDGET_EXCEEDED, "视角预算不足，跳过：" + perspective.getDisplayName());
@@ -89,7 +89,7 @@ public class PerspectiveExecutor {
         //装配模型与 Agent
         ChatModel model = chatModelFactory.researchModel(budget, perspective);
         PerspectiveAgent agent = agentFactory.create(perspective, model, tools,
-                company.getName(), company.getCode());
+                company.getName(), company.getCode(), company.getIndustry());
         //调用模型并计时
         long start = System.currentTimeMillis();
         String raw;

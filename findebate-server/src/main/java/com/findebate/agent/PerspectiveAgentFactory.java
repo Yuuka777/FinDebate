@@ -24,12 +24,13 @@ public class PerspectiveAgentFactory {
      * @param tools       财务工具
      * @param companyName 公司名称
      * @param companyCode 股票代码
+     * @param industry    行业名
      * @return 视角 Agent
      */
     public PerspectiveAgent create(PerspectiveType type, ChatModel model, FinancialTools tools,
-                                   String companyName, String companyCode) {
-        //按视角生成系统提示词
-        String systemMessage = promptLoader.perspectivePrompt(type, companyName, companyCode);
+                                   String companyName, String companyCode, String industry) {
+        //按视角生成系统提示词，含行业约束
+        String systemMessage = promptLoader.perspectivePrompt(type, companyName, companyCode, industry);
         //装配模型、提示词与工具，生成接口实现
         return AiServices.builder(PerspectiveAgent.class)
                 .chatModel(model)

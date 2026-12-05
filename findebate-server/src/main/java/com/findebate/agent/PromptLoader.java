@@ -2,6 +2,8 @@ package com.findebate.agent;
 
 import com.findebate.common.enums.DebateSide;
 import com.findebate.common.enums.PerspectiveType;
+import com.findebate.properties.IndustryRuleProperties;
+import jakarta.annotation.Resource;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
@@ -67,6 +69,12 @@ public class PromptLoader {
     private static final String PLACEHOLDER_FOCUS = "{{focus}}";
 
     /**
+     * 行业规则配置。
+     */
+    @Resource
+    private IndustryRuleProperties industryRuleProperties;
+
+    /**
      * 视角与提示词模板的对应关系。
      */
     private final Map<PerspectiveType, String> perspectiveTemplates = new EnumMap<>(PerspectiveType.class);
@@ -106,13 +114,37 @@ public class PromptLoader {
      * @param type        分析视角
      * @param companyName 公司名称
      * @param companyCode 股票代码
+     * @param industry    行业名
      * @return 系统提示词
      */
-    public String perspectivePrompt(PerspectiveType type, String companyName, String companyCode) {
+    public String perspectivePrompt(PerspectiveType type, String companyName, String companyCode,
+                                    String industry) {
         //替换目标公司占位符
-        return perspectiveTemplates.get(type)
+        String prompt = perspectiveTemplates.get(type)
                 .replace(PLACEHOLDER_COMPANY_NAME, companyName)
                 .replace(PLACEHOLDER_COMPANY_CODE, companyCode);
+        //追加本行业的财务口径规则
+        return appendIndustryRules(prompt, industry);
+    }
+
+    /**
+     * 追加行业规则，没有配置时原样返回。
+     *
+     * @param prompt   系统提示词
+     * @param industry 行业名
+     * @return 追加后的提示词
+     */
+    private String appendIndustryRules(String prompt, String industry) {
+        var rules = industryRuleProperties.rulesOf(industry);
+        if (rules.isEmpty()) {
+            return prompt;
+        }
+        StringBuilder builder = new StringBuilder(prompt);
+        builder.append("\n\n行业约束（本行业通用常识，必须遵守，与上述判断依据冲突时以本约束为准）：\n");
+        for (String rule : rules) {
+            builder.append("- ").append(rule).append("\n");
+        }
+        return builder.toString();
     }
 
     /**
