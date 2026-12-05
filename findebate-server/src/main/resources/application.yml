@@ -111,7 +111,7 @@ findebate:
   vector:
     # 历史报告向量检索，关闭时改用同公司最近一次报告摘要
     enabled: true
-    index-name: fd-report
+    index-name: fd:kb:report
     embedding-base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
     embedding-model: qwen3.7-text-embedding-flash
     embedding-dimension: 1024

@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | :--- | :--- |
-| 文档版本 | D1.25（对应 PRD V1.1） |
+| 文档版本 | D1.26（对应 PRD V1.1） |
 | 编写日期 | 2026-11-30 |
 | 技术栈 | Spring Boot 3.5.16 / Java 21 / LangChain4j 1.24.x / MySQL 8.0 / Redis 8.x / Vue 3 + Element Plus |
 | 文档定位 | 开发唯一依据。PRD 未定义的部分以本文档为准；本文档与 PRD 冲突时，先改本文档并登记到第 2 章体检表，再写代码 |
@@ -147,7 +147,8 @@
 | R18 | 详情返回与任务重命名 | 顶栏加左箭头（仅从历史进入时显示）返回列表；任务名右侧加铅笔图标，弹窗改名，确认后即时生效并持久化 |
 | R19 | 剩余收尾项落地 | 流程轨道接真实阶段；单视角试跑明确标注不计入进度；历史支持按任务名模糊搜索；主管正文按 60 字符合批推送（实测 180 帧降到 12 帧） |
 | R20 | 行业规则知识注入 | 规则落 `industry_rule` 表（19 条、17 个行业），按 `industry` 精确匹配后追加到四个视角的系统提示词；不使用向量检索与配置文件，保证 100% 命中且便于扩宽；同时创建专用 Redis 容器（AOF + 512MB + allkeys-lru） |
-| R21 | 报告与错误样本的知识库 | Redis 存摘要条目与错误样本，应用层算余弦，召回叠加行业、时间、股价偏离与相似度四道过滤；注入主管输入且全程可降级 |
+| R21 | 报告与错误样本的知识库 | Redis 存摘要条目与错误样本，召回叠加行业、时间、股价偏离与相似度四道过滤；注入主管输入且全程可降级 |
+| R22 | 知识库改用 Redis 原生向量索引 | 废弃应用层余弦，改为 `FT.CREATE` HNSW + `FT.SEARCH` KNN；调试中确认三件事：过滤条件需同一括号、连接固定 RESP2、必须用 Lettuce 原生 dispatch |
 
 ---
 
@@ -1271,52 +1272,61 @@ while (true) {
 
 专用容器 `findebate-redis`：`appendonly yes`、`maxmemory 512mb`、`maxmemory-policy allkeys-lru`，数据卷 `findebate-redis-data`。知识不设 TTL，由 LRU 在内存上限内自然淘汰。
 
-### 11.2 知识库（已实现）
+### 11.2 知识库（已实现，Redis 原生向量索引）
 
-**为什么不用 Redis 向量索引**：当前镜像只带 `bf`、`timeseries` 模块，没有 RediSearch。知识规模在千条以内，改为应用层逐条算余弦，省掉模块依赖，延迟仍在毫秒级。
+Redis 8.10 自带 `search` 模块（`redis_version:8.10.3`、`search_version:8.10.1`），支持 HNSW 向量索引，无需额外镜像或模块。
 
-**存储结构**
+**索引定义**
 
-| key | 类型 | 内容 |
-| :--- | :--- | :--- |
-| `fd:knowledge:report:{taskId}` | String(JSON) | 报告摘要条目：公司、行业、结论、摘要、股价、时间、向量 |
-| `fd:knowledge:industry:report:{行业}` | Set | 该行业下所有报告条目的 taskId |
-| `fd:knowledge:error:{taskId}` | String(JSON) | 数值校验失败片段，无向量 |
-| `fd:knowledge:industry:error:{行业}` | Set | 该行业下错误样本的 taskId |
+```bash
+FT.CREATE fd:kb:report ON HASH PREFIX 1 fd:kb:report: SCHEMA
+  industry TAG  companyCode TAG  conclusion TAG
+  price NUMERIC  created NUMERIC  summary TEXT
+  vector VECTOR HNSW 6 TYPE FLOAT32 DIM 1024 DISTANCE_METRIC COSINE
 
-向量以 Base64 存储（1024 维 float，4096 字节），比 JSON 小数数组节省约四分之三空间。
+FT.CREATE fd:kb:report:error ON HASH PREFIX 1 fd:kb:error: SCHEMA
+  industry TAG  companyCode TAG  created NUMERIC SORTABLE  summary TEXT
+```
+
+索引在首次读写时惰性创建，已存在则忽略；`error` 索引不带向量，按行业与时间检索。
 
 **写入**
 
-- 报告完成且未降级：正文去 Markdown 标记后截 300 字，与公司名、行业、结论拼接后 embedding，写入条目与行业索引；
-- 数值校验重写后仍不通过：把无来源数字说明写入错误样本（不调 embedding）。
+`HSET fd:kb:report:{taskId} ... vector <4096 字节>`，向量用 `float32` 小端序二进制写入（比 JSON 小数节省约四分之三空间）。错误样本写 `fd:kb:error:{taskId}`。
 
-**召回**
+**检索**
 
-主管生成前，用"公司名 + 行业 + 四视角 claim"作为查询文本，embedding 后在该行业条目内逐条算余弦，过滤条件依次为：
+```bash
+FT.SEARCH fd:kb:report "(@industry:{酿酒行业} @created:[1764000000 +inf])=>[KNN 6 @vector \$BLOB AS score]"
+  PARAMS 2 BLOB <二进制向量> SORTBY score DIALECT 2
+  LIMIT 0 6 RETURN 5 companyName conclusion summary created score
+```
 
-1. 排除本次任务自己；
-2. `max-age-days`（默认 365 天）内；
-3. 同公司才比较股价偏离（默认 30%），跨公司不比绝对股价；
-4. 相似度 ≥ `similarity-threshold`（默认 0.35）；
-5. 取 `max-recall`（默认 2）条。
+三个必须注意的点，都是调试时踩出来的：
 
-错误样本不调 embedding，按时间取该行业最近 2 条。
+1. **过滤条件必须放在同一对括号内**，用空格分隔。写成 `(@industry:{x})(@created:[...])=>[KNN ...]` 会在 `=>` 处报 `SEARCH_SYNTAX`。
+2. **连接必须固定 RESP2**。Redis 8 默认 RESP3，`FT.SEARCH` 会返回 Map 结构，按数组解析会得到错误的嵌套结果；在 Lettuce 的 `ClientOptions` 里指定 `ProtocolVersion.RESP2`。
+3. **必须用 Lettuce 原生 dispatch**。Spring Data 的 `connection.execute` 用 `ByteArrayOutput`，遇到 `HSET` 返回整数、`FT.SEARCH` 返回数组都会抛 `UnsupportedOperationException`；改为 `RedisCommands.dispatch(command, NestedMultiOutput, CommandArgs)`。
 
-**注入与降级**
+**过滤与阈值**
 
-- 报告参考注入主管输入的末尾，标题明确"仅供对照，不得直接引用，也不得作为评分依据"；
-- 错误样本以"同行业曾出现的数值问题，不要重复"注入；
-- 所有方法吞异常，`enabled=false` 或 embedding 失败时直接跳过，主流程不受影响。
+- 行业与时间在索引查询里过滤；
+- 相似度阈值转成距离：`maxDistance = 1 - similarity-threshold`（COSINE 距离越小越相似），解析返回的 `score` 后丢弃超阈值项；
+- 股价偏离仍在应用层做，且只对同一公司生效；
+- 最终条数取 `max-recall`（默认 2）。
 
-**实测（酿酒行业）**
+**降级**
+
+索引创建失败、命令异常、embedding 不可用，全部吞异常并返回空参考，主管照常生成报告；`enabled=false` 时完全不碰 Redis。
+
+**实测（D1.26）**
 
 | 任务 | 行为 |
 | :--- | :--- |
-| 贵州茅台（首个任务） | 召回 0 条，写入 1 条，条目 1024 维、4096 字节 |
-| 五粮液（同行业） | 召回 2 条（茅台 + 上一轮五粮液），写入后行业条目变 3 条 |
+| 贵州茅台 #649 | 召回 0，写入后 `num_docs=1` |
+| 五粮液 #650 | **召回 1 条**（茅台），写入后 `num_docs=2` |
 
-历史摘要与查询文本的实际余弦相似度为 0.666，高于阈值 0.35。
+索引文档经 `FT.SEARCH '*' RETURN 3 companyName conclusion industry` 抽查，中文与字段均正确。
 
 ## 12. 前端设计（Vue3 + Element Plus）
 

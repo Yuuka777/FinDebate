@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -77,11 +76,10 @@ public class KnowledgeService {
             if (vector == null) {
                 return;
             }
-            knowledgeStore.save(new KnowledgeEntry(TYPE_REPORT, taskId, company.getCode(), company.getName(),
-                    company.getIndustry(), report.conclusionName(), summary, safePrice(company),
-                    Instant.now().getEpochSecond(), VectorMath.toBase64(vector)));
-            log.info("报告知识已写入，taskId={}，industry={}，count={}",
-                    taskId, company.getIndustry(), knowledgeStore.count(TYPE_REPORT, company.getIndustry()));
+            knowledgeStore.saveReport(new KnowledgeEntry(TYPE_REPORT, taskId, company.getCode(),
+                    company.getName(), company.getIndustry(), report.conclusionName(), summary,
+                    safePrice(company), Instant.now().getEpochSecond(), null), vector);
+            log.info("报告知识已写入，taskId={}，industry={}", taskId, company.getIndustry());
         } catch (RuntimeException e) {
             log.warn("报告知识写入失败，taskId={}，reason={}", taskId, e.getMessage());
         }
@@ -107,17 +105,14 @@ public class KnowledgeService {
             if (query == null) {
                 return List.of();
             }
-            long now = Instant.now().getEpochSecond();
-            List<String> recalled = knowledgeStore.findByIndustry(TYPE_REPORT, industry).stream()
-                    .filter(entry -> excludeTaskId == null || !excludeTaskId.equals(entry.taskId()))
-                    .filter(entry -> fresh(entry, now))
+            int limit = Math.max(vectorProperties.getMaxRecall(), 1);
+            long since = sinceEpoch();
+            List<String> recalled = knowledgeStore.searchReports(industry, query, since, limit * 3,
+                            maxDistance()).stream()
                     .filter(entry -> !companyCode.equals(entry.companyCode())
                             || priceClose(entry.price(), currentPrice))
-                    .map(entry -> new Scored(entry, VectorMath.cosine(query, VectorMath.fromBase64(entry.vector()))))
-                    .filter(scored -> scored.score() >= vectorProperties.getSimilarityThreshold())
-                    .sorted(Comparator.comparingDouble(Scored::score).reversed())
-                    .limit(Math.max(vectorProperties.getMaxRecall(), 1))
-                    .map(scored -> format(scored.entry()))
+                    .limit(limit)
+                    .map(this::format)
                     .toList();
             log.info("历史报告召回，industry={}，company={}，count={}", industry, companyCode, recalled.size());
             return recalled;
@@ -140,8 +135,8 @@ public class KnowledgeService {
         }
         try {
             String summary = StringUtils.abbreviate(String.join("；", violations), SUMMARY_LENGTH);
-            knowledgeStore.save(new KnowledgeEntry(TYPE_ERROR, taskId, company.getCode(), company.getName(),
-                    company.getIndustry(), null, summary, safePrice(company),
+            knowledgeStore.saveError(new KnowledgeEntry(TYPE_ERROR, taskId, company.getCode(),
+                    company.getName(), company.getIndustry(), null, summary, safePrice(company),
                     Instant.now().getEpochSecond(), null));
             log.info("数值错误样本已写入，taskId={}，industry={}", taskId, company.getIndustry());
         } catch (RuntimeException e) {
@@ -157,9 +152,7 @@ public class KnowledgeService {
      */
     public List<String> recallErrorHints(String industry) {
         try {
-            return knowledgeStore.findByIndustry(TYPE_ERROR, industry).stream()
-                    .sorted(Comparator.comparingLong(KnowledgeEntry::createdAt).reversed())
-                    .limit(MAX_ERROR_HINTS)
+            return knowledgeStore.recentErrors(industry, MAX_ERROR_HINTS).stream()
                     .map(entry -> formatDate(entry.createdAt()) + " 曾出现：" + entry.summary())
                     .toList();
         } catch (RuntimeException e) {
@@ -169,18 +162,25 @@ public class KnowledgeService {
     }
 
     /**
-     * 判断知识是否在有效期内。
+     * 计算允许的最大余弦距离。
      *
-     * @param entry 知识条目
-     * @param now   当前时间戳
-     * @return 有效时为 true
+     * @return 距离阈值
      */
-    private boolean fresh(KnowledgeEntry entry, long now) {
+    private double maxDistance() {
+        return 1 - vectorProperties.getSimilarityThreshold();
+    }
+
+    /**
+     * 计算知识有效期的起点，0 表示不限。
+     *
+     * @return 起始时间戳
+     */
+    private long sinceEpoch() {
         int days = vectorProperties.getMaxAgeDays();
         if (days <= 0) {
-            return true;
+            return 0;
         }
-        return entry.createdAt() >= now - (long) days * 24 * 3600;
+        return Instant.now().getEpochSecond() - (long) days * 24 * 3600;
     }
 
     /**
@@ -241,14 +241,5 @@ public class KnowledgeService {
      */
     private BigDecimal safePrice(CompanyData company) {
         return company.getQuote() == null ? null : company.getQuote().getPrice();
-    }
-
-    /**
-     * 带相似度的知识条目。
-     *
-     * @param entry 条目
-     * @param score 相似度
-     */
-    private record Scored(KnowledgeEntry entry, double score) {
     }
 }

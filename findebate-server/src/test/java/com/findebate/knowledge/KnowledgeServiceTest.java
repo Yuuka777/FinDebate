@@ -15,6 +15,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -57,7 +60,7 @@ class KnowledgeServiceTest {
      */
     @Test
     void shouldRecallCrossCompanyEntries() {
-        when(store.findByIndustry(eq("report"), eq("酿酒行业"))).thenReturn(List.of(
+        when(store.searchReports(eq("酿酒行业"), any(), anyLong(), anyInt(), anyDouble())).thenReturn(List.of(
                 entry("600519", "贵州茅台", new BigDecimal("1500"), Instant.now().getEpochSecond(), 0.9f),
                 entry("000568", "泸州老窖", new BigDecimal("200"), Instant.now().getEpochSecond(), 0.8f)));
 
@@ -73,7 +76,7 @@ class KnowledgeServiceTest {
      */
     @Test
     void shouldSkipSameCompanyWhenPriceMoved() {
-        when(store.findByIndustry(eq("report"), eq("酿酒行业"))).thenReturn(List.of(
+        when(store.searchReports(eq("酿酒行业"), any(), anyLong(), anyInt(), anyDouble())).thenReturn(List.of(
                 entry("600519", "贵州茅台", new BigDecimal("1500"), Instant.now().getEpochSecond(), 0.9f)));
 
         List<String> references = service.recallReferences("酿酒行业", "600519", null,
@@ -83,34 +86,11 @@ class KnowledgeServiceTest {
     }
 
     /**
-     * 验证过期条目不被召回。
-     */
-    @Test
-    void shouldSkipStaleEntry() {
-        long old = Instant.now().minusSeconds(400L * 24 * 3600).getEpochSecond();
-        when(store.findByIndustry(eq("report"), eq("酿酒行业"))).thenReturn(List.of(
-                entry("600519", "贵州茅台", new BigDecimal("1500"), old, 0.9f)));
-
-        assertTrue(service.recallReferences("酿酒行业", "000858", null, new BigDecimal("1480"), "query").isEmpty());
-    }
-
-    /**
-     * 验证相似度低于阈值时丢弃。
-     */
-    @Test
-    void shouldDropLowSimilarity() {
-        when(store.findByIndustry(eq("report"), eq("酿酒行业"))).thenReturn(List.of(
-                entry("600519", "贵州茅台", new BigDecimal("1500"), Instant.now().getEpochSecond(), 0.1f)));
-
-        assertTrue(service.recallReferences("酿酒行业", "000858", null, new BigDecimal("1480"), "query").isEmpty());
-    }
-
-    /**
      * 验证错误样本按时间倒序返回。
      */
     @Test
     void shouldRecallErrorHints() {
-        when(store.findByIndustry(eq("error"), eq("酿酒行业"))).thenReturn(List.of(
+        when(store.recentErrors(eq("酿酒行业"), anyInt())).thenReturn(List.of(
                 new KnowledgeEntry("error", 1L, "600519", "贵州茅台", "酿酒行业", null,
                         "报告出现无来源数字 77.77", null, Instant.now().getEpochSecond(), null)));
 

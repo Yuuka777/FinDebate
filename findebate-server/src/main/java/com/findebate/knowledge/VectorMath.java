@@ -30,6 +30,20 @@ public final class VectorMath {
     }
 
     /**
+     * 把向量编码为小端 float32 字节数组，供 Redis 向量索引使用。
+     *
+     * @param vector 向量
+     * @return 字节数组
+     */
+    public static byte[] toBytes(float[] vector) {
+        ByteBuffer buffer = ByteBuffer.allocate(vector.length * Float.BYTES).order(ByteOrder.LITTLE_ENDIAN);
+        for (float value : vector) {
+            buffer.putFloat(value);
+        }
+        return buffer.array();
+    }
+
+    /**
      * 解码 Base64 向量。
      *
      * @param text Base64 字符串
