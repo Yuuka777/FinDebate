@@ -34,6 +34,16 @@ public class ChatMessageLog {
      */
     private static final String DIRTY_KEY = "chat:dirty";
 
+    /**
+     * 会话最近一次引用的报告 id。
+     */
+    private static final String REFS_PREFIX = "chat:refs:";
+
+    /**
+     * 引用缓存有效期。
+     */
+    private static final java.time.Duration REFS_TTL = java.time.Duration.ofDays(7);
+
     @Resource
     private StringRedisTemplate stringRedisTemplate;
     @Resource
@@ -111,6 +121,52 @@ public class ChatMessageLog {
     public void clear(Long sessionId) {
         stringRedisTemplate.delete(LOG_PREFIX + sessionId);
         stringRedisTemplate.delete(SEQ_PREFIX + sessionId);
+        stringRedisTemplate.delete(REFS_PREFIX + sessionId);
+    }
+
+    /**
+     * 记录会话最近一次引用的报告。
+     *
+     * @param sessionId 会话主键
+     * @param referIds  逗号分隔的报告 id
+     */
+    public void saveLastRefers(Long sessionId, String referIds) {
+        if (referIds == null || referIds.isBlank()) {
+            return;
+        }
+        stringRedisTemplate.opsForValue().set(REFS_PREFIX + sessionId, referIds, REFS_TTL);
+    }
+
+    /**
+     * 读取会话最近一次引用的报告。
+     *
+     * @param sessionId 会话主键
+     * @return 报告 id 列表，没有时返回空
+     */
+    public List<Long> lastRefers(Long sessionId) {
+        String value = stringRedisTemplate.opsForValue().get(REFS_PREFIX + sessionId);
+        return parseRefers(value);
+    }
+
+    /**
+     * 解析逗号分隔的报告 id。
+     *
+     * @param value 文本
+     * @return 报告 id 列表
+     */
+    public List<Long> parseRefers(String value) {
+        if (value == null || value.isBlank()) {
+            return List.of();
+        }
+        List<Long> ids = new ArrayList<>();
+        for (String part : value.split(",")) {
+            try {
+                ids.add(Long.parseLong(part.trim()));
+            } catch (NumberFormatException ignored) {
+                //忽略非法片段
+            }
+        }
+        return ids;
     }
 
     /**

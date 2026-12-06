@@ -1,5 +1,6 @@
 package com.findebate.chat;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.findebate.common.enums.TaskStatus;
 import com.findebate.common.exception.BizException;
 import com.findebate.mapper.AnalysisTaskMapper;
@@ -12,16 +13,20 @@ import com.findebate.service.ChatService;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 
 /**
- * 对话业务校验测试，不触发真实模型调用。
+ * 对话业务校验测试，模型与标题生成用替身。
  */
 @SpringBootTest
 @Transactional
@@ -33,6 +38,11 @@ class ChatServiceTest {
     private AnalysisTaskMapper analysisTaskMapper;
     @Resource
     private ChatSessionMapper chatSessionMapper;
+
+    @MockitoBean
+    private ChatExecutor chatExecutor;
+    @MockitoBean
+    private ChatTitleService chatTitleService;
 
     /**
      * 验证报告候选只包含已完成且有报告的任务。
@@ -83,7 +93,7 @@ class ChatServiceTest {
     }
 
     /**
-     * 验证未选报告被拒绝。
+     * 验证从未引用过报告时，不选报告被拒绝。
      */
     @Test
     void shouldRejectWithoutReports() {
@@ -93,6 +103,37 @@ class ChatServiceTest {
         request.setContent("这报告什么意思");
 
         assertThrows(BizException.class, () -> chatService.send(session.getId(), request));
+    }
+
+    /**
+     * 验证首轮带过报告后，追问可以不选报告。
+     *
+     * @throws Exception 等待异步回答完成
+     */
+    @Test
+    void shouldReuseReportsAfterFirstRound() throws Exception {
+        AnalysisTask report = analysisTaskMapper.selectList(new LambdaQueryWrapper<AnalysisTask>()
+                        .eq(AnalysisTask::getStatus, TaskStatus.COMPLETED)
+                        .isNotNull(AnalysisTask::getReportJson)
+                        .last("LIMIT 1"))
+                .stream().findFirst().orElse(null);
+        if (report == null) {
+            return;
+        }
+        when(chatExecutor.chat(any(), any(), any(), any(), any())).thenReturn("模拟回答");
+
+        ChatSession session = session(0);
+        ChatRequest first = new ChatRequest();
+        first.setSessionId(session.getId());
+        first.setContent("首轮提问");
+        first.setTaskIds(List.of(report.getId()));
+        chatService.send(session.getId(), first);
+        Thread.sleep(1500);
+
+        ChatRequest second = new ChatRequest();
+        second.setSessionId(session.getId());
+        second.setContent("继续追问，不选报告");
+        assertNotNull(chatService.send(session.getId(), second));
     }
 
     /**

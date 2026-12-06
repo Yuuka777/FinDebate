@@ -197,26 +197,38 @@ public class ChatServiceImpl implements ChatService {
      */
     @Override
     public SseEmitter send(Long sessionId, ChatRequest request) {
-        //校验问题与引用
+        //校验问题
         String content = StringUtils.trimToEmpty(request.getContent());
-        List<Long> taskIds = request.getTaskIds() == null ? List.of() : request.getTaskIds();
+        List<Long> requestIds = request.getTaskIds() == null ? List.of() : request.getTaskIds();
         if (content.isBlank()) {
             throw new BizException(ErrorCode.PARAM_INVALID, "问题不能为空");
         }
-        if (taskIds.isEmpty()) {
-            throw new BizException(ErrorCode.PARAM_INVALID, "请至少选择一份报告");
-        }
-        if (taskIds.size() > MAX_REPORTS) {
+        if (requestIds.size() > MAX_REPORTS) {
             throw new BizException(ErrorCode.PARAM_INVALID, "最多选择 " + MAX_REPORTS + " 份报告");
         }
         //会话不存在时自动新建
         ChatSession session = sessionId == null ? null : chatSessionMapper.selectById(sessionId);
         if (session == null) {
             session = new ChatSession();
-            session.setTitle(StringUtils.abbreviate(content, 20));
+            session.setTitle(DEFAULT_TITLE);
             session.setTokenUsed(0);
             session.setMessageCount(0);
             chatSessionMapper.insert(session);
+            chatMessageLog.resetSeq(session.getId(), 0);
+        }
+        //本次没选报告时沿用会话里最近一次的引用
+        List<Long> taskIds = requestIds;
+        if (taskIds.isEmpty()) {
+            taskIds = chatMessageLog.lastRefers(session.getId());
+            if (taskIds.isEmpty()) {
+                taskIds = chatMessageLog.parseRefers(
+                        chatMessageMapper.selectLastReferIds(session.getId()));
+            }
+            if (taskIds.isEmpty()) {
+                throw new BizException(ErrorCode.PARAM_INVALID, "请至少选择一份报告");
+            }
+        } else {
+            chatMessageLog.saveLastRefers(session.getId(), StringUtils.join(taskIds, ","));
         }
         //额度与并发校验
         if (session.getTokenUsed() >= MAX_TOKENS || session.getMessageCount() + 2 > MAX_MESSAGES) {

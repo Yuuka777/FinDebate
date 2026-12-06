@@ -44,4 +44,12 @@ public interface ChatMessageMapper extends BaseMapper<ChatMessage> {
      * @return messageCount 与 tokenUsed
      */
     Map<String, Object> summaryBySession(@Param("sessionId") Long sessionId);
+
+    /**
+     * 查询会话中最近一次带引用的用户消息的引用 id。
+     *
+     * @param sessionId 会话主键
+     * @return 逗号分隔的报告 id，没有时返回 null
+     */
+    String selectLastReferIds(@Param("sessionId") Long sessionId);
 }

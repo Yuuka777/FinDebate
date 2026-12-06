@@ -130,7 +130,13 @@ const exhausted = computed(() => {
     || session.value.messageCount + 2 > session.value.maxMessages
 })
 
-const canSend = computed(() => Boolean(draft.value.trim()) && selected.value.length > 0
+//本会话曾带报告提问过，后续追问可以不再选择
+const reportProvided = computed(() => messages.value.some(
+  (item) => item.role === 'user' && item.referTaskIds
+))
+
+const canSend = computed(() => Boolean(draft.value.trim())
+  && (selected.value.length > 0 || reportProvided.value)
   && !sending.value && !exhausted.value)
 
 watch(session, (value) => {

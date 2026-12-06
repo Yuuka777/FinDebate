@@ -31,4 +31,15 @@
         WHERE session_id = #{sessionId}
     </select>
 
+
+    <select id="selectLastReferIds" resultType="string">
+        SELECT refer_task_ids
+        FROM chat_message
+        WHERE session_id = #{sessionId}
+          AND role = 'user'
+          AND refer_task_ids &lt;&gt; ''
+        ORDER BY seq DESC
+        LIMIT 1
+    </select>
+
 </mapper>
