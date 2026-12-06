@@ -216,7 +216,7 @@ public class ChatServiceImpl implements ChatService {
             chatSessionMapper.insert(session);
             chatMessageLog.resetSeq(session.getId(), 0);
         }
-        //本次没选报告时沿用会话里最近一次的引用
+        //本次没选报告时使用会话内累积的引用
         List<Long> taskIds = requestIds;
         if (taskIds.isEmpty()) {
             taskIds = chatMessageLog.lastRefers(session.getId());
@@ -228,7 +228,7 @@ public class ChatServiceImpl implements ChatService {
                 throw new BizException(ErrorCode.PARAM_INVALID, "请至少选择一份报告");
             }
         } else {
-            chatMessageLog.saveLastRefers(session.getId(), StringUtils.join(taskIds, ","));
+            chatMessageLog.addRefers(session.getId(), StringUtils.join(taskIds, ","));
         }
         //额度与并发校验
         if (session.getTokenUsed() >= MAX_TOKENS || session.getMessageCount() + 2 > MAX_MESSAGES) {

@@ -1,7 +1,7 @@
 <template>
   <div class="chat">
-    <div class="thread">
-      <div ref="listRef" class="messages">
+    <div ref="listRef" class="messages-scroll">
+      <div class="thread-messages">
       <div v-if="!messages.length" class="empty">
         <p class="empty-title">选择报告，开始提问</p>
         <p class="empty-desc">可以同时选择多份报告做对比，最多 5 份</p>
@@ -25,10 +25,12 @@
         </div>
       </div>
 
-        <p v-if="error" class="error">{{ error }}</p>
+          <p v-if="error" class="error">{{ error }}</p>
+        </div>
       </div>
 
-      <div class="composer">
+      <div class="composer-wrap">
+        <div class="composer">
       <div v-if="selected.length" class="refs">
         <span v-for="item in selected" :key="item.taskId" class="ref-chip">
           {{ item.companyName || item.taskName }}
@@ -81,8 +83,8 @@
           </button>
         </div>
         </div>
+        </div>
       </div>
-    </div>
   </div>
 </template>
 
@@ -382,25 +384,44 @@ function format(value) {
   min-height: 0;
 }
 
-.thread {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  width: 100%;
-  max-width: 820px;
-  min-height: 0;
-  margin: 0 auto;
-}
-
-.messages {
+.messages-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 25, 23, 0.25) transparent;
+}
+
+/* 细滑块贴右侧，轨道与页面同色 */
+.messages-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.22);
+}
+
+.messages-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 25, 23, 0.38);
+}
+
+.thread-messages {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
   padding: var(--space-5) 8px var(--space-5);
+}
+
+.messages {
   display: flex;
   flex-direction: column;
   gap: 30px;
-  scrollbar-width: thin;
 }
 
 .empty {
@@ -462,7 +483,7 @@ function format(value) {
 .bubble {
   padding: 11px 15px;
   border-radius: 16px;
-  background: #e9e6e2;
+  background: var(--color-accent-soft);
 }
 
 .msg.user .bubble {
@@ -522,8 +543,14 @@ function format(value) {
   color: var(--color-accent-strong);
 }
 
-.composer {
+.composer-wrap {
   flex: none;
+}
+
+.composer {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
   padding: 0 8px var(--space-4);
 }
 
