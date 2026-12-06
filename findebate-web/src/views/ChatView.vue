@@ -412,16 +412,13 @@ function format(value) {
 }
 
 .thread-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
   width: 100%;
   max-width: 820px;
   margin: 0 auto;
   padding: var(--space-5) 8px var(--space-5);
-}
-
-.messages {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
 }
 
 .empty {
@@ -470,14 +467,16 @@ function format(value) {
 }
 
 .msg.user {
-  align-self: flex-end;
   justify-content: flex-end;
+}
+
+.msg.user .bubble {
   max-width: 82%;
 }
 
 /* 助手直接写在背景上，占满列宽，右边界与用户气泡一致 */
 .msg.assistant {
-  align-self: stretch;
+  width: 100%;
 }
 
 .bubble {
