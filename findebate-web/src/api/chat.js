@@ -71,3 +71,14 @@ export function listChatSessions() {
 export function deleteChatSession(id) {
   return request.delete(`/chat/sessions/${id}`)
 }
+
+/**
+ * 修改会话标题。
+ *
+ * @param {number|string} id 会话主键
+ * @param {string} title 新标题
+ * @returns {Promise<Object>} 更新后的会话
+ */
+export function renameChatTitle(id, title) {
+  return request.put(`/chat/sessions/${id}/title`, { title })
+}

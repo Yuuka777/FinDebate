@@ -2,6 +2,7 @@ package com.findebate.controller;
 
 import com.findebate.common.result.ApiResult;
 import com.findebate.model.dto.ChatRequest;
+import com.findebate.model.dto.RenameChatTitleRequest;
 import com.findebate.model.vo.ChatMessageVO;
 import com.findebate.model.vo.ChatReportVO;
 import com.findebate.model.vo.ChatSessionVO;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -83,6 +85,19 @@ public class ChatController {
     public ApiResult<Void> deleteSession(@PathVariable Long id) {
         chatService.deleteSession(id);
         return ApiResult.success(null);
+    }
+
+    /**
+     * 修改会话标题。
+     *
+     * @param id      会话主键
+     * @param request 标题请求
+     * @return 会话信息
+     */
+    @PutMapping("/sessions/{id}/title")
+    public ApiResult<ChatSessionVO> renameSession(@PathVariable Long id,
+                                                  @Valid @RequestBody RenameChatTitleRequest request) {
+        return ApiResult.success(chatService.renameSession(id, request.getTitle()));
     }
 
     /**

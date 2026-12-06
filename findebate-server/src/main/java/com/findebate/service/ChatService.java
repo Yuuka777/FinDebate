@@ -66,4 +66,13 @@ public interface ChatService {
      * @param sessionId 会话主键
      */
     void deleteSession(Long sessionId);
+
+    /**
+     * 修改会话标题。
+     *
+     * @param sessionId 会话主键
+     * @param title     新标题
+     * @return 会话信息
+     */
+    ChatSessionVO renameSession(Long sessionId, String title);
 }

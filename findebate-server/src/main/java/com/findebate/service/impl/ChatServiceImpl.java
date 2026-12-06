@@ -5,6 +5,7 @@ import com.findebate.chat.ChatContextBuilder;
 import com.findebate.chat.ChatMemoryFactory;
 import com.findebate.chat.ChatMessageLog;
 import com.findebate.chat.ChatPersistenceService;
+import com.findebate.chat.ChatTitleService;
 import com.findebate.chat.RedisChatMemoryStore;
 import com.findebate.chat.ChatExecutor;
 import com.findebate.common.enums.ErrorCode;
@@ -104,6 +105,8 @@ public class ChatServiceImpl implements ChatService {
     private ChatPersistenceService chatPersistenceService;
     @Resource
     private RedisChatMemoryStore redisChatMemoryStore;
+    @Resource
+    private ChatTitleService chatTitleService;
     @Resource
     private JsonCodec jsonCodec;
     @Resource(name = "pipelineExecutor")
@@ -235,11 +238,6 @@ public class ChatServiceImpl implements ChatService {
             answering.remove(session.getId());
             throw new BizException(ErrorCode.PARAM_INVALID, "所选报告均不可用");
         }
-        //首条提问作为会话标题，便于在列表中区分
-        if (DEFAULT_TITLE.equals(session.getTitle())) {
-            session.setTitle(StringUtils.abbreviate(content, 20));
-            chatSessionMapper.updateById(session);
-        }
         //记忆缺失时从数据库重建
         if (!redisChatMemoryStore.exists(session.getId())) {
             chatPersistenceService.rebuildMemory(session.getId());
@@ -255,7 +253,10 @@ public class ChatServiceImpl implements ChatService {
         SseEmitter emitter = new SseEmitter(180_000L);
         SseSession sseSession = new SseSession(emitter, jsonCodec);
         Long currentSessionId = session.getId();
-        pipelineExecutor.execute(() -> answer(currentSessionId, sseSession, tasks, memory, history, content));
+        boolean firstRound = history.isEmpty() && (session.getMessageCount() == null
+                || session.getMessageCount() == 0);
+        pipelineExecutor.execute(() -> answer(currentSessionId, sseSession, tasks, memory, history, content,
+                firstRound));
         return emitter;
     }
 
@@ -269,9 +270,14 @@ public class ChatServiceImpl implements ChatService {
      * @param content   用户问题
      */
     private void answer(Long sessionId, SseSession sse, List<AnalysisTask> tasks, ChatMemory memory,
-                        List<dev.langchain4j.data.message.ChatMessage> history, String content) {
+                        List<dev.langchain4j.data.message.ChatMessage> history, String content,
+                        boolean firstRound) {
         Long ledgerTaskId = tasks.getFirst().getId();
         try {
+            //首轮先起标题，再生成回答
+            if (firstRound) {
+                chatTitleService.generate(sessionId, content);
+            }
             String material = chatContextBuilder.build(tasks);
             String reply = chatExecutor.chat(history, material, content, ledgerTaskId,
                     text -> sse.send(SseEventType.CHAT_DELTA, new ChatDeltaEvent(text)));
@@ -336,7 +342,7 @@ public class ChatServiceImpl implements ChatService {
     public List<ChatSessionVO> listSessions() {
         com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<ChatSession> query =
                 new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<>();
-        query.orderByDesc(ChatSession::getUpdateTime).last("LIMIT 30");
+        query.ne(ChatSession::getTitle, DEFAULT_TITLE).orderByDesc(ChatSession::getUpdateTime).last("LIMIT 30");
         return chatSessionMapper.selectList(query).stream().map(this::toSessionVO).toList();
     }
 
@@ -357,5 +363,27 @@ public class ChatServiceImpl implements ChatService {
         chatMessageLog.clear(sessionId);
         redisChatMemoryStore.deleteMessages(sessionId);
         log.info("会话已删除，sessionId={}", sessionId);
+    }
+
+    /**
+     * 修改会话标题。
+     *
+     * @param sessionId 会话主键
+     * @param title     新标题
+     * @return 会话信息
+     */
+    @Override
+    public ChatSessionVO renameSession(Long sessionId, String title) {
+        ChatSession session = chatSessionMapper.selectById(sessionId);
+        if (session == null) {
+            throw new BizException(ErrorCode.TASK_NOT_FOUND, "会话不存在：" + sessionId);
+        }
+        String cleaned = StringUtils.trimToEmpty(title);
+        if (cleaned.isBlank()) {
+            throw new BizException(ErrorCode.PARAM_INVALID, "标题不能为空");
+        }
+        session.setTitle(StringUtils.abbreviate(cleaned, 20));
+        chatSessionMapper.updateById(session);
+        return toSessionVO(chatSessionMapper.selectById(sessionId));
     }
 }

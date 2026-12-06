@@ -203,6 +203,9 @@ async function newSession() {
   error.value = ''
   await nextTick()
   autoGrow()
+  if (chatState.refreshSessions) {
+    chatState.refreshSessions()
+  }
 }
 
 async function loadReports() {
@@ -341,6 +344,10 @@ function handleFrame(frame, assistant) {
     if (session.value) {
       session.value.tokenUsed = payload.sessionTokens
       session.value.messageCount = payload.sessionMessages
+    }
+    //标题在首轮生成，刷新侧栏列表
+    if (chatState.refreshSessions) {
+      chatState.refreshSessions()
     }
   } else if (event === 'error') {
     assistant.streaming = false

@@ -123,6 +123,25 @@ public class TaskChatModelFactory {
     }
 
     /**
+     * 创建标题生成模型，短输出、低温度。
+     *
+     * @return 模型
+     */
+    public dev.langchain4j.model.chat.ChatModel titleModel() {
+        return OpenAiChatModel.builder()
+                .baseUrl(llmProperties.getBaseUrl())
+                .apiKey(llmProperties.getApiKey())
+                .modelName(llmProperties.getModelName())
+                .temperature(0.2)
+                .maxTokens(64)
+                .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
+                .logRequests(llmProperties.isLogRequests())
+                .logResponses(llmProperties.isLogResponses())
+                .customParameters(customParameters())
+                .build();
+    }
+
+    /**
      * 创建对话解读流式模型，温度适中、输出较短。
      *
      * @return 流式模型

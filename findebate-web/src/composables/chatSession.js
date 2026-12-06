@@ -7,7 +7,9 @@ const chatState = reactive({
   session: null,
   sending: false,
   newSession: null,
-  switchTo: null
+  switchTo: null,
+  sessions: [],
+  refreshSessions: null
 })
 
 /**
