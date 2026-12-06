@@ -4,12 +4,31 @@
 
     <select id="selectRecent" resultType="com.findebate.model.entity.ChatMessage">
         SELECT *
-        FROM (SELECT id, session_id, role, content, refer_task_ids, token_used, create_time
+        FROM (SELECT id, session_id, role, seq, content, refer_task_ids, token_used, create_time
               FROM chat_message
               WHERE session_id = #{sessionId}
               ORDER BY id DESC
               LIMIT #{limit}) recent
         ORDER BY id ASC
+    </select>
+
+
+    <select id="selectMaxSeq" resultType="int">
+        SELECT COALESCE(MAX(seq), 0) FROM chat_message WHERE session_id = #{sessionId}
+    </select>
+
+    <insert id="insertIgnore" parameterType="com.findebate.model.entity.ChatMessage">
+        INSERT INTO chat_message (session_id, seq, role, content, refer_task_ids, token_used)
+        VALUES (#{sessionId}, #{seq}, #{role}, #{content}, #{referTaskIds}, #{tokenUsed})
+        ON DUPLICATE KEY UPDATE id = id
+    </insert>
+
+
+    <select id="summaryBySession" resultType="java.util.Map">
+        SELECT COUNT(*)                          AS messageCount,
+               COALESCE(SUM(token_used), 0)      AS tokenUsed
+        FROM chat_message
+        WHERE session_id = #{sessionId}
     </select>
 
 </mapper>

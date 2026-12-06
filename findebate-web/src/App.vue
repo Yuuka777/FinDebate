@@ -48,6 +48,7 @@
         <h1 class="page-title">{{ pageTitle }}</h1>
 
         <div v-if="isChat" class="topbar-actions">
+          <button class="ghost-btn" @click="sessionOpen = true">会话</button>
           <span v-if="chatState.session" class="usage-text mono">
             {{ format(chatState.session.tokenUsed) }} / {{ format(chatState.session.maxTokens) }} tokens
             · {{ chatState.session.messageCount }}/{{ chatState.session.maxMessages }} 条
@@ -61,6 +62,10 @@
       <main class="content" :class="{ 'content-chat': isChat }">
         <router-view />
       </main>
+
+      <ChatSessionDrawer v-if="isChat" v-model="sessionOpen"
+                         :current-session-id="chatState.session && chatState.session.id"
+                         @select="handleSelectSession" />
     </div>
   </div>
 </template>
@@ -71,6 +76,7 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useChatState } from './composables/chatSession'
 import UsageSummaryDialog from './components/UsageSummaryDialog.vue'
+import ChatSessionDrawer from './components/ChatSessionDrawer.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -82,6 +88,13 @@ function format(value) {
   return Number(value || 0).toLocaleString('zh-CN')
 }
 const usageOpen = ref(false)
+const sessionOpen = ref(false)
+
+function handleSelectSession(id) {
+  if (chatState.switchTo) {
+    chatState.switchTo(id)
+  }
+}
 
 const activeMenu = computed(() => {
   if (route.path.startsWith('/history')) {
@@ -267,6 +280,21 @@ const pageTitle = computed(() => {
 .usage-text {
   font-size: 12px;
   color: var(--color-muted);
+}
+
+.ghost-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .new-chat {

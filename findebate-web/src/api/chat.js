@@ -52,3 +52,22 @@ export function sendChatMessage(payload) {
     body: JSON.stringify(payload)
   })
 }
+
+/**
+ * 查询最近的会话列表。
+ *
+ * @returns {Promise<Array>} 会话列表
+ */
+export function listChatSessions() {
+  return request.get('/chat/sessions')
+}
+
+/**
+ * 删除会话及其消息。
+ *
+ * @param {number|string} id 会话主键
+ * @returns {Promise<void>}
+ */
+export function deleteChatSession(id) {
+  return request.delete(`/chat/sessions/${id}`)
+}

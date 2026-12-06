@@ -43,6 +43,16 @@ public class ChatController {
     }
 
     /**
+     * 查询最近会话。
+     *
+     * @return 会话列表
+     */
+    @GetMapping("/sessions")
+    public ApiResult<List<ChatSessionVO>> sessions() {
+        return ApiResult.success(chatService.listSessions());
+    }
+
+    /**
      * 新建会话。
      *
      * @return 会话信息
@@ -61,6 +71,18 @@ public class ChatController {
     @GetMapping("/sessions/{id}")
     public ApiResult<ChatSessionVO> session(@PathVariable Long id) {
         return ApiResult.success(chatService.getSession(id));
+    }
+
+    /**
+     * 删除会话。
+     *
+     * @param id 会话主键
+     * @return 空响应
+     */
+    @org.springframework.web.bind.annotation.DeleteMapping("/sessions/{id}")
+    public ApiResult<Void> deleteSession(@PathVariable Long id) {
+        chatService.deleteSession(id);
+        return ApiResult.success(null);
     }
 
     /**

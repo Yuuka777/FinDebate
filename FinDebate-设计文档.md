@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | :--- | :--- |
-| 文档版本 | D1.28（对应 PRD V1.1） |
+| 文档版本 | D1.29（对应 PRD V1.1） |
 | 编写日期 | 2026-11-30 |
 | 技术栈 | Spring Boot 3.5.16 / Java 21 / LangChain4j 1.24.x / MySQL 8.0 / Redis 8.x / Vue 3 + Element Plus |
 | 文档定位 | 开发唯一依据。PRD 未定义的部分以本文档为准；本文档与 PRD 冲突时，先改本文档并登记到第 2 章体检表，再写代码 |
@@ -151,6 +151,7 @@
 | R22 | 知识库改用 Redis 原生向量索引 | 废弃应用层余弦，改为 `FT.CREATE` HNSW + `FT.SEARCH` KNN；调试中确认三件事：过滤条件需同一括号、连接固定 RESP2、必须用 Lettuce 原生 dispatch |
 | R23 | 对话助手（跨报告问答） | 独立 `/chat` 页面，左下按钮选 1–5 份报告，全量送入不压缩；三层提示词 + 五类防御话术 + 否定边界；会话 15000 Token / 10 条消息双限，阶段 `CHAT` 独立记账 |
 | R24 | 报告解读页改版 | 菜单与标题改为「报告解读」；会话用量与「新对话」移到顶栏；去掉白色容器，气泡直接浮在背景上且不显示角色名；输入框单行起、按行增高、达上限后内部滚动 |
+| R25 | 多会话隔离与记忆改造 | 记忆改用 `MessageWindowChatMemory` + Redis（TTL 7 天），待落库队列按会话内序号批量写入 MySQL（10s 定时 + 幂等），Redis 缺失时从库重建；新增会话列表与删除；首条提问自动成为会话标题 |
 
 ---
 
@@ -1796,15 +1797,42 @@ CREATE TABLE chat_message
     id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
     session_id     BIGINT UNSIGNED NOT NULL COMMENT '所属会话',
     role           VARCHAR(16)     NOT NULL COMMENT 'user / assistant',
+    seq            INT             NOT NULL DEFAULT 0 COMMENT '会话内序号，由 Redis 入队时分配',
     content        TEXT            NOT NULL COMMENT '消息正文',
     refer_task_ids VARCHAR(255)    NOT NULL DEFAULT '' COMMENT '引用的报告任务 id，逗号分隔',
     token_used     INT             NOT NULL DEFAULT 0 COMMENT '本条的模型用量，用户消息为 0',
     create_time    DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     PRIMARY KEY (id),
+    UNIQUE KEY uk_session_seq (session_id, seq),
     KEY idx_session (session_id, id)
 ) COMMENT = '对话消息';
 
 ```
+
+### 20.3.1 记忆架构（Redis 为主，MySQL 兜底）
+
+```
+用户提问
+  → ChatMemory.add(UserMessage)          // 窗口 30 条
+  → Redis  set chat:memory:{sid}         // JSON，TTL 7 天，每次写入续期
+  → Redis  RPUSH chat:log:{sid}          // 待落库队列，带会话内 seq
+  → 定时任务（默认 10s）批量 INSERT       // (session_id, seq) 唯一键做幂等
+  → LTRIM 已落库部分，队列非空则保留脏标记
+```
+
+| 组件 | 作用 |
+| :--- | :--- |
+| `MessageWindowChatMemory` | 模型上下文，按会话 id 隔离，窗口 30 条（会话上限 10 条，避免滑窗挤掉未落库消息） |
+| `RedisChatMemoryStore` | 实现 LangChain4j `ChatMemoryStore`，读写 `chat:memory:{sessionId}` |
+| `ChatMessageLog` | 待落库队列 `chat:log:{sessionId}`，入队时分配 `seq` 并标记 `chat:dirty` |
+| `ChatScheduler` | 每 10s 扫描 `chat:dirty`，逐会话批量落库 |
+| `ChatPersistenceService` | 批量插入（`ON DUPLICATE KEY UPDATE` 幂等）、回写会话统计、Redis 缺失时从 MySQL 重建记忆 |
+
+**回源**：发送前若 `chat:memory:{sid}` 不存在（过期、被淘汰、重启），从 MySQL 读最近 30 条重建记忆，并把 `seq` 对齐到库中最大值。
+
+**为什么窗口要大于会话上限**：记忆窗口会裁掉最早的消息。若窗口小于未落库的消息数，裁剪掉的部分就再也写不进 MySQL。当前会话上限 10 条、窗口 30 条，留了三倍余量。
+
+**已知竞态与修复**：落库线程取完快照后、清脏标记前，可能有新消息入队。修复方式是"入队即标脏"，且落库结束时只在队列为空时才清脏标记。
 
 ### 20.4 接口
 
@@ -1814,6 +1842,8 @@ CREATE TABLE chat_message
 | POST | `/api/v1/chat/messages` | body `{ "sessionId": 1, "content": "...", "taskIds": [12, 15] }`，返回 `text/event-stream` |
 | GET | `/api/v1/chat/messages?sessionId=1` | 历史消息，含 `referTaskIds`，用于刷新回显 |
 | POST | `/api/v1/chat/sessions` | 新建会话，返回会话 id |
+| GET | `/api/v1/chat/sessions` | 最近 30 个会话，按更新时间倒序，含标题、条数、用量 |
+| DELETE | `/api/v1/chat/sessions/{id}` | 删除会话、消息与 Redis 记忆 |
 
 SSE 事件：`chat_delta`（正文增量）、`chat_done`（本条用量与消息 id）、`error`（复用统一错误结构）。
 
@@ -1895,6 +1925,7 @@ SSE 事件：`chat_delta`（正文增量）、`chat_done`（本条用量与消�
 | 引用 chips | 输入框上方横排，`×` 删除，超过 5 个按钮置灰 |
 | 流式 | 复用 `fetch` + `TextDecoder` 的分帧解析，事件名换成 `chat_delta` |
 | 入口 | 报告页「去对话」：`/chat?report={taskId}`，进入后自动加入引用 |
+| 会话抽屉 | 顶栏「会话」按钮打开右侧抽屉，列出最近会话；点击切换、右侧 × 删除；删除当前会话后停在空态 |
 
 ### 20.8 降级与异常
 

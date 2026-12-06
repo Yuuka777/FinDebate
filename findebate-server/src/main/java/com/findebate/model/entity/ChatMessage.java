@@ -31,6 +31,11 @@ public class ChatMessage {
     private String role;
 
     /**
+     * 会话内序号，与消息时间共同决定顺序
+     */
+    private Integer seq;
+
+    /**
      * 消息正文
      */
     private String content;

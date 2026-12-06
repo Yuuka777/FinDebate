@@ -147,6 +147,7 @@ watch(draft, () => {
 
 onMounted(async () => {
   chatState.newSession = newSession
+  chatState.switchTo = switchSession
   await loadReports()
   const saved = localStorage.getItem(SESSION_KEY)
   if (saved) {
@@ -176,6 +177,21 @@ function applyPreset() {
   if (found) {
     selected.value = [found]
   }
+}
+
+async function switchSession(id) {
+  if (!id) {
+    return
+  }
+  session.value = await getChatSession(id)
+  localStorage.setItem(SESSION_KEY, String(id))
+  messages.value = await getChatMessages(id)
+  selected.value = []
+  draft.value = ''
+  error.value = ''
+  await nextTick()
+  autoGrow()
+  scrollToBottom()
 }
 
 async function newSession() {

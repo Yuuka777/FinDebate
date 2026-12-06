@@ -52,4 +52,18 @@ public interface ChatService {
      * @return SSE 连接
      */
     SseEmitter send(Long sessionId, ChatRequest request);
+
+    /**
+     * 查询最近的会话列表。
+     *
+     * @return 会话列表
+     */
+    List<ChatSessionVO> listSessions();
+
+    /**
+     * 删除会话及其消息。
+     *
+     * @param sessionId 会话主键
+     */
+    void deleteSession(Long sessionId);
 }

@@ -6,7 +6,8 @@ import { reactive } from 'vue'
 const chatState = reactive({
   session: null,
   sending: false,
-  newSession: null
+  newSession: null,
+  switchTo: null
 })
 
 /**

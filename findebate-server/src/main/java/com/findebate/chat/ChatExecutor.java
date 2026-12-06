@@ -57,7 +57,7 @@ public class ChatExecutor {
      * @param onDelta      正文增量回调
      * @return 完整回答
      */
-    public String chat(List<com.findebate.model.entity.ChatMessage> history, String material, String question,
+    public String chat(List<ChatMessage> history, String material, String question,
                        Long ledgerTaskId, Consumer<String> onDelta) {
         StreamingChatModel model = chatModelFactory.chatStreamModel();
         ChatRequest request = ChatRequest.builder()
@@ -110,17 +110,11 @@ public class ChatExecutor {
      * @param question 当前问题
      * @return 消息列表
      */
-    private List<ChatMessage> buildMessages(List<com.findebate.model.entity.ChatMessage> history,
-                                            String material, String question) {
+    private List<ChatMessage> buildMessages(List<ChatMessage> history, String material, String question) {
         List<ChatMessage> messages = new ArrayList<>();
         messages.add(SystemMessage.from(promptLoader.chatPrompt()));
-        for (com.findebate.model.entity.ChatMessage item : history) {
-            if ("assistant".equals(item.getRole())) {
-                messages.add(AiMessage.from(item.getContent()));
-            } else {
-                messages.add(UserMessage.from(item.getContent()));
-            }
-        }
+        //记忆里只有用户与助手消息，直接按原顺序放入
+        messages.addAll(history);
         messages.add(UserMessage.from("以下是本次所选报告的材料：\n\n" + material
                 + "\n\n用户问题：" + question));
         return messages;

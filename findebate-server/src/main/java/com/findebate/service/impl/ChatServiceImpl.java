@@ -2,6 +2,10 @@ package com.findebate.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.findebate.chat.ChatContextBuilder;
+import com.findebate.chat.ChatMemoryFactory;
+import com.findebate.chat.ChatMessageLog;
+import com.findebate.chat.ChatPersistenceService;
+import com.findebate.chat.RedisChatMemoryStore;
 import com.findebate.chat.ChatExecutor;
 import com.findebate.common.enums.ErrorCode;
 import com.findebate.common.enums.SseEventType;
@@ -23,6 +27,9 @@ import com.findebate.model.vo.ChatReportVO;
 import com.findebate.model.vo.ChatSessionVO;
 import com.findebate.service.ChatService;
 import com.findebate.sse.SseSession;
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.memory.ChatMemory;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -50,6 +57,11 @@ public class ChatServiceImpl implements ChatService {
     private static final int MAX_REPORTS = 5;
 
     /**
+     * 会话默认标题。
+     */
+    private static final String DEFAULT_TITLE = "新对话";
+
+    /**
      * 会话 Token 上限。
      */
     private static final int MAX_TOKENS = 15000;
@@ -58,11 +70,6 @@ public class ChatServiceImpl implements ChatService {
      * 会话消息上限，含用户与助手。
      */
     private static final int MAX_MESSAGES = 10;
-
-    /**
-     * 送入模型的历史消息条数。
-     */
-    private static final int HISTORY_LIMIT = 6;
 
     /**
      * 报告候选最多返回条数。
@@ -89,6 +96,14 @@ public class ChatServiceImpl implements ChatService {
     private ChatContextBuilder chatContextBuilder;
     @Resource
     private ChatExecutor chatExecutor;
+    @Resource
+    private ChatMemoryFactory chatMemoryFactory;
+    @Resource
+    private ChatMessageLog chatMessageLog;
+    @Resource
+    private ChatPersistenceService chatPersistenceService;
+    @Resource
+    private RedisChatMemoryStore redisChatMemoryStore;
     @Resource
     private JsonCodec jsonCodec;
     @Resource(name = "pipelineExecutor")
@@ -130,10 +145,12 @@ public class ChatServiceImpl implements ChatService {
     @Override
     public ChatSessionVO createSession() {
         ChatSession session = new ChatSession();
-        session.setTitle("新对话");
+        session.setTitle(DEFAULT_TITLE);
         session.setTokenUsed(0);
         session.setMessageCount(0);
         chatSessionMapper.insert(session);
+        //新会话从 1 开始编号
+        chatMessageLog.resetSeq(session.getId(), 0);
         return toSessionVO(chatSessionMapper.selectById(session.getId()));
     }
 
@@ -160,6 +177,8 @@ public class ChatServiceImpl implements ChatService {
      */
     @Override
     public List<ChatMessageVO> listMessages(Long sessionId) {
+        //先落库，避免刚发完的消息读不到
+        chatPersistenceService.persist(sessionId);
         return chatMessageMapper.selectRecent(sessionId, MAX_MESSAGES).stream()
                 .map(item -> new ChatMessageVO(item.getId(), item.getRole(), item.getContent(),
                         item.getReferTaskIds(), item.getTokenUsed() == null ? 0 : item.getTokenUsed()))
@@ -216,27 +235,27 @@ public class ChatServiceImpl implements ChatService {
             answering.remove(session.getId());
             throw new BizException(ErrorCode.PARAM_INVALID, "所选报告均不可用");
         }
-        //保存用户消息
-        ChatMessage userMessage = new ChatMessage();
-        userMessage.setSessionId(session.getId());
-        userMessage.setRole("user");
-        userMessage.setContent(content);
-        userMessage.setReferTaskIds(StringUtils.join(tasks.stream().map(AnalysisTask::getId).toList(), ","));
-        userMessage.setTokenUsed(0);
-        chatMessageMapper.insert(userMessage);
+        //首条提问作为会话标题，便于在列表中区分
+        if (DEFAULT_TITLE.equals(session.getTitle())) {
+            session.setTitle(StringUtils.abbreviate(content, 20));
+            chatSessionMapper.updateById(session);
+        }
+        //记忆缺失时从数据库重建
+        if (!redisChatMemoryStore.exists(session.getId())) {
+            chatPersistenceService.rebuildMemory(session.getId());
+        }
+        ChatMemory memory = chatMemoryFactory.get(session.getId());
+        List<dev.langchain4j.data.message.ChatMessage> history = new ArrayList<>(memory.messages());
+        //当前问题写入记忆与待落库队列
+        memory.add(UserMessage.from(content));
+        String referIds = StringUtils.join(tasks.stream().map(AnalysisTask::getId).toList(), ",");
+        chatMessageLog.append(session.getId(), "user", content, referIds, 0);
 
         //异步执行并推流
         SseEmitter emitter = new SseEmitter(180_000L);
         SseSession sseSession = new SseSession(emitter, jsonCodec);
         Long currentSessionId = session.getId();
-        List<ChatMessage> history = chatMessageMapper.selectRecent(currentSessionId, HISTORY_LIMIT + 1);
-        //去掉刚插入的用户消息，避免重复
-        if (!history.isEmpty()) {
-            history = new ArrayList<>(history);
-            history.remove(history.size() - 1);
-        }
-        List<ChatMessage> finalHistory = history;
-        pipelineExecutor.execute(() -> answer(currentSessionId, sseSession, tasks, finalHistory, content));
+        pipelineExecutor.execute(() -> answer(currentSessionId, sseSession, tasks, memory, history, content));
         return emitter;
     }
 
@@ -249,29 +268,28 @@ public class ChatServiceImpl implements ChatService {
      * @param history   历史消息
      * @param content   用户问题
      */
-    private void answer(Long sessionId, SseSession sse, List<AnalysisTask> tasks, List<ChatMessage> history,
-                        String content) {
+    private void answer(Long sessionId, SseSession sse, List<AnalysisTask> tasks, ChatMemory memory,
+                        List<dev.langchain4j.data.message.ChatMessage> history, String content) {
         Long ledgerTaskId = tasks.getFirst().getId();
         try {
             String material = chatContextBuilder.build(tasks);
             String reply = chatExecutor.chat(history, material, content, ledgerTaskId,
                     text -> sse.send(SseEventType.CHAT_DELTA, new ChatDeltaEvent(text)));
 
-            //保存助手消息并更新会话用量
-            ChatMessage assistant = new ChatMessage();
-            assistant.setSessionId(sessionId);
-            assistant.setRole("assistant");
-            assistant.setContent(reply);
-            assistant.setReferTaskIds("");
-            assistant.setTokenUsed(0);
-            chatMessageMapper.insert(assistant);
-            chatSessionMapper.addUsage(sessionId, estimateTokens(material, content, reply), 2);
+            //回答写入记忆与待落库队列，随后异步落库
+            int roundTokens = estimateTokens(material, content, reply);
+            memory.add(AiMessage.from(reply));
+            chatMessageLog.append(sessionId, "assistant", reply, "", roundTokens);
+            pipelineExecutor.execute(() -> chatPersistenceService.persist(sessionId));
 
-            ChatSession updated = chatSessionMapper.selectById(sessionId);
-            sse.send(SseEventType.CHAT_DONE, new ChatDoneEvent(assistant.getId(), 0,
-                    updated.getTokenUsed(), updated.getMessageCount()));
+            ChatSession latest = chatSessionMapper.selectById(sessionId);
+            int tokens = (latest == null || latest.getTokenUsed() == null ? 0 : latest.getTokenUsed())
+                    + roundTokens;
+            int messages = (latest == null || latest.getMessageCount() == null ? 0
+                    : latest.getMessageCount()) + 2;
+            sse.send(SseEventType.CHAT_DONE, new ChatDoneEvent(0L, roundTokens, tokens, messages));
             sse.complete();
-            log.info("对话完成，sessionId={}，tokens={}", sessionId, updated.getTokenUsed());
+            log.info("对话完成，sessionId={}，tokens={}", sessionId, tokens);
         } catch (RuntimeException e) {
             log.warn("对话失败，sessionId={}，reason={}", sessionId, e.getMessage());
             sse.send(SseEventType.ERROR, new ChatErrorEvent(
@@ -307,5 +325,37 @@ public class ChatServiceImpl implements ChatService {
                 session.getTokenUsed() == null ? 0 : session.getTokenUsed(),
                 session.getMessageCount() == null ? 0 : session.getMessageCount(),
                 MAX_TOKENS, MAX_MESSAGES);
+    }
+
+    /**
+     * 查询最近会话列表。
+     *
+     * @return 会话列表，按更新时间倒序
+     */
+    @Override
+    public List<ChatSessionVO> listSessions() {
+        com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<ChatSession> query =
+                new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<>();
+        query.orderByDesc(ChatSession::getUpdateTime).last("LIMIT 30");
+        return chatSessionMapper.selectList(query).stream().map(this::toSessionVO).toList();
+    }
+
+    /**
+     * 删除会话及其消息。
+     *
+     * @param sessionId 会话主键
+     */
+    @Override
+    public void deleteSession(Long sessionId) {
+        ChatSession session = chatSessionMapper.selectById(sessionId);
+        if (session == null) {
+            throw new BizException(ErrorCode.TASK_NOT_FOUND, "会话不存在：" + sessionId);
+        }
+        chatMessageMapper.delete(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<ChatMessage>()
+                .eq(ChatMessage::getSessionId, sessionId));
+        chatSessionMapper.deleteById(sessionId);
+        chatMessageLog.clear(sessionId);
+        redisChatMemoryStore.deleteMessages(sessionId);
+        log.info("会话已删除，sessionId={}", sessionId);
     }
 }

@@ -114,6 +114,10 @@ findebate:
     # 报告数值与工具结果的相对误差容限
     numeric-tolerance: 0.02
     max-check-items: 50
+  # 对话记忆：Redis 为主，定时批量落库
+  chat:
+    flush-interval-ms: 10000
+    memory-ttl-days: 7
   vector:
     # 历史报告向量检索，关闭时改用同公司最近一次报告摘要
     enabled: true
