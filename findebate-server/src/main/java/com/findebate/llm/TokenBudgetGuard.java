@@ -102,7 +102,7 @@ public class TokenBudgetGuard {
         ensureTotalAvailable(budget, input, expected);
         //单视角额度按配置比例留余量
         int usable = (int) Math.floor(
-                budgetProperties.getResearchPerPerspective() * budgetProperties.getPerspectiveReserveRatio());
+                budget.limit(budgetProperties.getResearchPerPerspective()) * budgetProperties.getPerspectiveReserveRatio());
         boolean allowed = input + expected <= usable;
         if (!allowed) {
             log.warn("单视角预算不足，input={}，expected={}，usable={}", input, expected, usable);

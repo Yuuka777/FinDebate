@@ -25,6 +25,7 @@
         </div>
       </div>
 
+      <p v-if="compressed" class="compress-note">较早的对话已压缩为摘要，历史消息仍可在上方回看</p>
           <p v-if="error" class="error">{{ error }}</p>
         </div>
       </div>
@@ -34,21 +35,21 @@
       <div v-if="selected.length" class="refs">
         <span v-for="item in selected" :key="item.taskId" class="ref-chip">
           {{ item.companyName || item.taskName }}
-          <button :disabled="sending" aria-label="移除" @click="removeRef(item.taskId)">×</button>
+          <button aria-label="移除" @click="removeRef(item.taskId)">×</button>
         </span>
       </div>
 
       <div class="box">
         <textarea ref="inputRef" v-model="draft" class="input" rows="1" maxlength="500"
-                  :disabled="sending || exhausted"
+                  :disabled="exhausted"
                   placeholder="选择报告后，输入你的问题…"
                   @input="autoGrow"
-                  @keydown.enter.exact.prevent="submit"></textarea>
+                  @keydown.enter.exact="onEnter"></textarea>
 
         <div class="box-foot">
           <div class="picker">
             <button class="icon-btn" :class="{ on: selected.length }"
-                    :disabled="sending || selected.length >= MAX_REPORTS"
+                    :disabled="selected.length >= MAX_REPORTS"
                     :title="`选择报告（${selected.length}/${MAX_REPORTS}）`" @click="togglePicker">
               <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor"
                    stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -71,6 +72,31 @@
               </ul>
             </div>
           </div>
+
+          <el-popover placement="top-start" :width="300" trigger="click">
+            <template #reference>
+              <button class="gen-btn" :class="{ on: gen.state.thinking }" type="button">
+                {{ genLabel }}
+              </button>
+            </template>
+            <div class="gen-panel">
+              <div class="gen-row">
+                <span class="gen-label">思考模式</span>
+                <el-switch :model-value="gen.state.thinking" @update:model-value="gen.setThinking" />
+              </div>
+              <div class="gen-row">
+                <span class="gen-label">输出上限</span>
+                <el-radio-group :model-value="gen.state.level" size="small"
+                                @update:model-value="gen.setLevel">
+                  <el-radio-button v-for="item in OUTPUT_LEVELS" :key="item.value" :label="item.value">
+                    {{ item.label }}
+                  </el-radio-button>
+                </el-radio-group>
+              </div>
+              <p class="gen-tip">解读回答：{{ levelHint(gen.state, 'chat') }}</p>
+              <p class="gen-tip">设置从下一条回答起生效；开启思考后首字会更慢，思考内容不展示。</p>
+            </div>
+          </el-popover>
 
           <span v-if="exhausted" class="hint">额度已用完，请新建对话</span>
           <button class="send" :disabled="!canSend" title="发送" @click="submit">
@@ -99,6 +125,7 @@ import {
   sendChatMessage
 } from '../api/chat'
 import { useChatState } from '../composables/chatSession'
+import { OUTPUT_LEVELS, levelHint, useGeneration } from '../composables/useGeneration'
 
 const MAX_REPORTS = 5
 const SESSION_KEY = 'findebate.chat.session'
@@ -112,11 +139,13 @@ const draft = ref('')
 const keyword = ref('')
 const pickerOpen = ref(false)
 const sending = ref(false)
+const compressed = ref(false)
 const error = ref('')
 const listRef = ref(null)
 const inputRef = ref(null)
 const route = useRoute()
 const chatState = useChatState()
+const gen = useGeneration('chat')
 
 const suggests = [
   '这两份报告的结论差在哪？',
@@ -137,12 +166,18 @@ const reportProvided = computed(() => messages.value.some(
   (item) => item.role === 'user' && item.referTaskIds
 ))
 
+const genLabel = computed(() => {
+  const label = levelHint(gen.state, 'chat').split(' · ')[0]
+  return gen.state.thinking ? `${label} · 思考` : label
+})
+
 const canSend = computed(() => Boolean(draft.value.trim())
   && (selected.value.length > 0 || reportProvided.value)
   && !sending.value && !exhausted.value)
 
 watch(session, (value) => {
   chatState.session = value
+  compressed.value = Boolean(value && value.compressed)
 }, { immediate: true })
 
 watch(sending, (value) => {
@@ -272,6 +307,19 @@ function autoGrow() {
   element.style.overflowY = element.scrollHeight > MAX_INPUT_HEIGHT ? 'auto' : 'hidden'
 }
 
+/**
+ * 回车发送；回答中或不可发送时保留换行。
+ *
+ * @param {KeyboardEvent} event 键盘事件
+ */
+function onEnter(event) {
+  if (!canSend.value) {
+    return
+  }
+  event.preventDefault()
+  submit()
+}
+
 async function submit() {
   if (!canSend.value) {
     return
@@ -290,7 +338,13 @@ async function submit() {
   scrollToBottom()
 
   try {
-    const response = await sendChatMessage({ sessionId: session.value.id, content, taskIds })
+    const response = await sendChatMessage({
+      sessionId: session.value.id,
+      content,
+      taskIds,
+      thinking: gen.state.thinking,
+      level: gen.state.level
+    })
     if (!response.ok) {
       throw new Error(`请求失败：${response.status}`)
     }
@@ -349,6 +403,9 @@ function handleFrame(frame, assistant) {
     scrollToBottom()
   } else if (event === 'chat_done') {
     assistant.streaming = false
+    if (payload.compressed) {
+      compressed.value = true
+    }
     if (session.value) {
       session.value.tokenUsed = payload.sessionTokens
       session.value.messageCount = payload.sessionMessages
@@ -417,8 +474,11 @@ function format(value) {
   gap: 30px;
   width: 100%;
   max-width: 820px;
+  /* 撑满滚动区，空态才能垂直居中 */
+  min-height: 100%;
   margin: 0 auto;
   padding: var(--space-5) 8px var(--space-5);
+  box-sizing: border-box;
 }
 
 .empty {
@@ -540,6 +600,55 @@ function format(value) {
   margin: 0;
   font-size: var(--fs-xs);
   color: var(--color-accent-strong);
+}
+
+.gen-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.gen-btn:hover,
+.gen-btn.on {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.gen-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gen-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gen-label {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.gen-tip {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.compress-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
+  text-align: center;
 }
 
 .composer-wrap {

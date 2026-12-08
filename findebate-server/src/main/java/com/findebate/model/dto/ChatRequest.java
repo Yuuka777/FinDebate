@@ -28,4 +28,14 @@ public class ChatRequest {
      * 引用的报告任务主键，1 到 5 个
      */
     private List<Long> taskIds;
+
+    /**
+     * 是否开启思考模式，缺省为关闭
+     */
+    private Boolean thinking;
+
+    /**
+     * 输出档位，取 LOW / MID / HIGH，缺省为标准档
+     */
+    private String level;
 }

@@ -36,6 +36,16 @@ public class ChatSession {
     private Integer messageCount;
 
     /**
+     * 历史摘要
+     */
+    private String summary;
+
+    /**
+     * 摘要覆盖到的消息序号
+     */
+    private Integer summarySeq;
+
+    /**
      * 创建时间
      */
     private LocalDateTime createTime;

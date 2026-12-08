@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.findebate.mapper.ChatMaterialMapper">
+
+    <select id="selectBySession" resultType="com.findebate.model.entity.ChatMaterial">
+        SELECT id, session_id, task_id, seq_no, label, content, create_time
+        FROM chat_material
+        WHERE session_id = #{sessionId}
+        ORDER BY seq_no ASC
+    </select>
+
+    <select id="selectMaxSeqNo" resultType="int">
+        SELECT COALESCE(MAX(seq_no), 0)
+        FROM chat_material
+        WHERE session_id = #{sessionId}
+    </select>
+
+    <insert id="insertIgnore" parameterType="com.findebate.model.entity.ChatMaterial">
+        INSERT INTO chat_material (session_id, task_id, seq_no, label, content)
+        VALUES (#{sessionId}, #{taskId}, #{seqNo}, #{label}, #{content})
+        ON DUPLICATE KEY UPDATE id = id
+    </insert>
+
+</mapper>

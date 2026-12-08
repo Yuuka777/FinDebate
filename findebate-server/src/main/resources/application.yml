@@ -79,11 +79,11 @@ findebate:
     timeout-seconds: 60
     max-retries: 2
     temperature:
-      business: 0.7
+      business: 0.3
       valuation: 0.1
-      risk: 0.9
-      long-term: 0.6
-      debate: 0.8
+      risk: 0.3
+      long-term: 0.3
+      debate: 0.4
       supervisor: 0.2
     # 透传给接口的额外参数，该模型默认开启思考模式，会吃满输出额度
     custom-parameters:

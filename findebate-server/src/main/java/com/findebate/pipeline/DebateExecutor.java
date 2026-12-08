@@ -118,7 +118,7 @@ public class DebateExecutor {
                                    String focus, TaskBudget budget) {
         long start = System.currentTimeMillis();
         //装配模型与 Agent
-        ChatModel model = chatModelFactory.debateModel(budget, side);
+        ChatModel model = chatModelFactory.debateModel(budget, side, budget.options());
         DebateAgent agent = agentFactory.create(side, model, companyName, focus);
         //调用模型并解析
         String raw = agent.argue(ownView(view));

@@ -9,6 +9,8 @@ import com.findebate.model.vo.DebateVO;
 import com.findebate.model.vo.PageVO;
 import com.findebate.model.vo.ReportVO;
 import com.findebate.model.vo.UsageVO;
+import com.findebate.model.dto.GenerationOptions;
+import com.findebate.model.dto.RunOptionsRequest;
 import com.findebate.model.vo.PerspectiveVO;
 import com.findebate.model.vo.TaskVO;
 import com.findebate.service.AnalysisRunService;
@@ -93,15 +95,17 @@ public class AnalysisTaskController {
      *
      * @param id          任务主键
      * @param perspective 分析视角
+     * @param body        生成参数，可为空
      * @return 视角分析结果
      */
     @PostMapping("/{id}/perspectives/{perspective}")
     public ApiResult<PerspectiveVO> analyzePerspective(@PathVariable Long id,
-                                                       @PathVariable PerspectiveType perspective) {
+                                                       @PathVariable PerspectiveType perspective,
+                                                       @RequestBody(required = false) RunOptionsRequest body) {
         //记录单视角分析日志
         log.info("触发单视角分析，taskId={}，perspective={}", id, perspective);
         //调用业务层分析并返回
-        return ApiResult.success(perspectiveAnalysisService.analyze(id, perspective));
+        return ApiResult.success(perspectiveAnalysisService.analyze(id, perspective, optionsOf(body)));
     }
 
     /**
@@ -138,15 +142,16 @@ public class AnalysisTaskController {
     /**
      * 启动分析任务并以 SSE 推送进度。
      *
-     * @param id 任务主键
+     * @param id   任务主键
+     * @param body 生成参数，可为空
      * @return SSE 连接
      */
     @PostMapping("/{id}/run")
-    public SseEmitter run(@PathVariable Long id) {
+    public SseEmitter run(@PathVariable Long id, @RequestBody(required = false) RunOptionsRequest body) {
         //记录任务触发日志
-        log.info("启动分析任务，taskId={}", id);
+        log.info("启动分析任务，taskId={}，thinking={}", id, body != null && Boolean.TRUE.equals(body.getThinking()));
         //调用业务层启动并返回流
-        return analysisRunService.run(id);
+        return analysisRunService.run(id, optionsOf(body));
     }
 
     /**
@@ -203,5 +208,15 @@ public class AnalysisTaskController {
         log.info("查询视角结果，taskId={}", id);
         //调用业务层查询并返回
         return ApiResult.success(perspectiveAnalysisService.listPerspectives(id));
+    }
+
+    /**
+     * 把可缺省的请求体转换为生成参数。
+     *
+     * @param body 请求体
+     * @return 生成参数
+     */
+    private GenerationOptions optionsOf(RunOptionsRequest body) {
+        return body == null ? GenerationOptions.defaults() : body.toOptions();
     }
 }

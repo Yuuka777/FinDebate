@@ -40,11 +40,6 @@ public class ChatMessageLog {
     private static final String REFS_PREFIX = "chat:refs:";
 
     /**
-     * 会话内最多累积的报告数。
-     */
-    private static final int MAX_CACHED_REPORTS = 5;
-
-    /**
      * 引用缓存有效期。
      */
     private static final java.time.Duration REFS_TTL = java.time.Duration.ofDays(7);
@@ -130,26 +125,25 @@ public class ChatMessageLog {
     }
 
     /**
-     * 把本次引用的报告并入会话集合，新报告排在最后，重复的移到末尾。
+     * 把本次引用的报告并入会话集合，已存在的保持原位，新报告追加在末尾。
      *
      * @param sessionId 会话主键
      * @param referIds  逗号分隔的报告 id
+     * @return 合并后的报告 id 列表，按首次引用顺序
      */
-    public void addRefers(Long sessionId, String referIds) {
+    public List<Long> addRefers(Long sessionId, String referIds) {
         List<Long> merged = new ArrayList<>(lastRefers(sessionId));
         for (Long id : parseRefers(referIds)) {
-            merged.remove(id);
-            merged.add(id);
-        }
-        //只保留最近若干份，避免材料无限膨胀
-        if (merged.size() > MAX_CACHED_REPORTS) {
-            merged = new ArrayList<>(merged.subList(merged.size() - MAX_CACHED_REPORTS, merged.size()));
+            if (!merged.contains(id)) {
+                merged.add(id);
+            }
         }
         if (merged.isEmpty()) {
-            return;
+            return merged;
         }
         List<String> parts = merged.stream().map(String::valueOf).toList();
         stringRedisTemplate.opsForValue().set(REFS_PREFIX + sessionId, String.join(",", parts), REFS_TTL);
+        return merged;
     }
 
     /**

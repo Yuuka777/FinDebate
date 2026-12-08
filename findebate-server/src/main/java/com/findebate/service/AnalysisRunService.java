@@ -1,5 +1,6 @@
 package com.findebate.service;
 
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.model.vo.DebateVO;
 import com.findebate.model.vo.ReportVO;
 import com.findebate.model.vo.UsageVO;
@@ -13,10 +14,11 @@ public interface AnalysisRunService {
     /**
      * 启动任务并以 SSE 推送进度。
      *
-     * @param taskId 任务主键
+     * @param taskId  任务主键
+     * @param options 生成参数
      * @return SSE 连接
      */
-    SseEmitter run(Long taskId);
+    SseEmitter run(Long taskId, GenerationOptions options);
 
     /**
      * 查询任务已保存的辩论记录。

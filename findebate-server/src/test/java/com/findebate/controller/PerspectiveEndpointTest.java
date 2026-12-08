@@ -13,6 +13,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -39,7 +41,7 @@ class PerspectiveEndpointTest {
      */
     @Test
     void shouldReturnPerspectiveResult() throws Exception {
-        when(perspectiveAnalysisService.analyze(1L, PerspectiveType.VALUATION))
+        when(perspectiveAnalysisService.analyze(eq(1L), eq(PerspectiveType.VALUATION), any()))
                 .thenReturn(new PerspectiveVO("VALUATION", "估值财务", new BigDecimal("2.0"), "价格已透支增长",
                         List.of("市盈率 18.57 倍（source: 600519.valuation）"), "忽略分红", 1200, 8000));
 

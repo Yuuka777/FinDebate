@@ -9,6 +9,7 @@ import com.findebate.datasource.CompanyData;
 import com.findebate.datasource.CompanyRepository;
 import com.findebate.llm.TaskBudget;
 import com.findebate.mapper.AnalysisTaskMapper;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.mapper.PerspectiveResultMapper;
 import com.findebate.model.entity.AnalysisTask;
 import com.findebate.model.entity.PerspectiveResult;
@@ -53,10 +54,11 @@ public class PerspectiveAnalysisServiceImpl implements PerspectiveAnalysisServic
      *
      * @param taskId      任务主键
      * @param perspective 分析视角
+     * @param options     生成参数
      * @return 视角分析结果
      */
     @Override
-    public PerspectiveVO analyze(Long taskId, PerspectiveType perspective) {
+    public PerspectiveVO analyze(Long taskId, PerspectiveType perspective, GenerationOptions options) {
         //查任务并校验状态
         AnalysisTask task = analysisTaskMapper.selectById(taskId);
         if (task == null) {
@@ -71,7 +73,8 @@ public class PerspectiveAnalysisServiceImpl implements PerspectiveAnalysisServic
             throw new BizException(ErrorCode.DATA_SOURCE_MISSING, "财报数据缺失：" + task.getCompanyCode());
         }
         //执行视角并累加任务用量
-        TaskBudget budget = new TaskBudget(taskId, budgetProperties);
+        options.validate();
+        TaskBudget budget = new TaskBudget(taskId, budgetProperties, options);
         PerspectiveVO result = perspectiveExecutor.execute(taskId, company, perspective, budget);
         task.setTokenUsed((task.getTokenUsed() == null ? 0 : task.getTokenUsed()) + budget.used());
         analysisTaskMapper.updateById(task);

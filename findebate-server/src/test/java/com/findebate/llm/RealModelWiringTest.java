@@ -1,6 +1,7 @@
 package com.findebate.llm;
 
 import com.findebate.common.enums.PerspectiveType;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.properties.BudgetProperties;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
@@ -26,7 +27,8 @@ class RealModelWiringTest {
      */
     @Test
     void shouldBuildOpenAiChatModel() {
-        ChatModel model = modelFactory.researchModel(new TaskBudget(budgetProperties), PerspectiveType.VALUATION);
+        ChatModel model = modelFactory.researchModel(new TaskBudget(budgetProperties), PerspectiveType.VALUATION,
+                GenerationOptions.defaults());
         assertInstanceOf(OpenAiChatModel.class, model);
     }
 }

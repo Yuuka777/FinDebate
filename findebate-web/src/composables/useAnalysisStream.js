@@ -13,10 +13,15 @@ export function useAnalysisStream() {
     stop()
     controller = new AbortController()
     streaming.value = true
+    const options = handlers.options || {}
     try {
       const response = await fetch(`/api/v1/analysis/tasks/${taskId}/run`, {
         method: 'POST',
-        headers: { Accept: 'text/event-stream' },
+        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+        body: JSON.stringify({
+          thinking: Boolean(options.thinking),
+          level: options.level || 'MID'
+        }),
         signal: controller.signal
       })
       if (!response.ok || !response.body) {

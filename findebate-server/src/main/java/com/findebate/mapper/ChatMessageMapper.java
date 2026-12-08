@@ -22,6 +22,26 @@ public interface ChatMessageMapper extends BaseMapper<ChatMessage> {
     List<ChatMessage> selectRecent(@Param("sessionId") Long sessionId, @Param("limit") int limit);
 
     /**
+     * 查询指定序号之后的消息，按序号升序返回。
+     *
+     * @param sessionId 会话主键
+     * @param afterSeq  起始序号，结果只包含更大的序号
+     * @param limit     条数上限
+     * @return 消息列表
+     */
+    List<ChatMessage> selectRecentAfterSeq(@Param("sessionId") Long sessionId,
+                                           @Param("afterSeq") int afterSeq,
+                                           @Param("limit") int limit);
+
+    /**
+     * 查询会话的全部消息，按序号升序返回。
+     *
+     * @param sessionId 会话主键
+     * @return 消息列表
+     */
+    List<ChatMessage> selectBySession(@Param("sessionId") Long sessionId);
+
+    /**
      * 查询会话内最大序号。
      *
      * @param sessionId 会话主键

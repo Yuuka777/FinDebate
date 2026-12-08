@@ -3,6 +3,7 @@ package com.findebate.agent;
 import com.findebate.common.enums.ErrorCode;
 import com.findebate.common.exception.BizException;
 import com.findebate.common.json.JsonCodec;
+import com.findebate.common.json.JsonExtractor;
 import jakarta.annotation.Resource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
@@ -71,11 +72,11 @@ public class DebateParser {
         if (StringUtils.isBlank(raw)) {
             throw new BizException(ErrorCode.JSON_PARSE_FAILED, "辩论输出为空");
         }
-        int start = raw.indexOf('{');
-        int end = raw.lastIndexOf('}');
-        if (start < 0 || end <= start) {
+        //按括号配对截取，字符串内的括号不参与计数
+        String json = JsonExtractor.extractObject(raw);
+        if (json == null) {
             throw new BizException(ErrorCode.JSON_PARSE_FAILED, "辩论输出中没有 JSON 对象");
         }
-        return raw.substring(start, end + 1);
+        return json;
     }
 }

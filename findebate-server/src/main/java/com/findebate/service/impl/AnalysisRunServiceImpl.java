@@ -7,6 +7,7 @@ import com.findebate.common.exception.BizException;
 import com.findebate.common.json.JsonCodec;
 import com.findebate.common.enums.Stage;
 import com.findebate.mapper.AnalysisTaskMapper;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.mapper.LlmCallLogMapper;
 import com.findebate.model.entity.LlmCallLog;
 import com.findebate.properties.BudgetProperties;
@@ -88,11 +89,12 @@ public class AnalysisRunServiceImpl implements AnalysisRunService {
     /**
      * 启动任务并以 SSE 推送进度。
      *
-     * @param taskId 任务主键
+     * @param taskId  任务主键
+     * @param options 生成参数
      * @return SSE 连接
      */
     @Override
-    public SseEmitter run(Long taskId) {
+    public SseEmitter run(Long taskId, GenerationOptions options) {
         //校验任务存在与状态可执行
         AnalysisTask task = analysisTaskMapper.selectById(taskId);
         if (task == null) {
@@ -101,6 +103,8 @@ public class AnalysisRunServiceImpl implements AnalysisRunService {
         if (!RUNNABLE_STATUSES.contains(task.getStatus())) {
             throw new BizException(ErrorCode.TASK_ALREADY_COMPLETED, "任务已执行过或正在执行");
         }
+        //校验生成参数
+        options.validate();
         //申请并发名额
         if (!taskSlots.tryAcquire()) {
             throw new BizException(ErrorCode.TASK_REJECTED, "当前执行中的任务过多，稍后再试");
@@ -127,7 +131,7 @@ public class AnalysisRunServiceImpl implements AnalysisRunService {
         //异步执行流水线
         pipelineExecutor.execute(() -> {
             try {
-                pipelineOrchestrator.run(taskId, session);
+                pipelineOrchestrator.run(taskId, session, options);
             } catch (RuntimeException e) {
                 log.error("任务执行异常，taskId={}", taskId, e);
                 session.send(SseEventType.ERROR, new ErrorEvent(taskId, ErrorCode.INTERNAL_ERROR.name(),

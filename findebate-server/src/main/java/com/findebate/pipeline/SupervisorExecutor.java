@@ -42,11 +42,6 @@ public class SupervisorExecutor {
      */
     private static final long WAIT_TIMEOUT_SECONDS = 180L;
 
-    /**
-     * 主管预期输出 Token。
-     */
-    private static final int SUPERVISOR_OUTPUT_TOKENS = 1500;
-
     @Resource
     private TaskChatModelFactory chatModelFactory;
     @Resource
@@ -94,11 +89,12 @@ public class SupervisorExecutor {
         //调用前预算预检
         int inputTokens = budgetGuard.estimateInput(promptLoader.supervisorPrompt() + input);
         if (!budgetGuard.allowStage(budget, Stage.SYNTHESIZE,
-                budgetProperties.getSynthesizeTotalTokens(), inputTokens, SUPERVISOR_OUTPUT_TOKENS)) {
+                budget.limit(budgetProperties.getSynthesizeTotalTokens()), inputTokens,
+                budget.options().supervisorTokens())) {
             throw new BizException(ErrorCode.BUDGET_EXCEEDED, "综合阶段预算不足");
         }
         //创建流式模型与等待句柄
-        StreamingChatModel model = chatModelFactory.supervisorStreamModel();
+        StreamingChatModel model = chatModelFactory.supervisorStreamModel(budget.options());
         CompletableFuture<String> completion = new CompletableFuture<>();
         StringBuilder collected = new StringBuilder();
         long startedAt = System.currentTimeMillis();

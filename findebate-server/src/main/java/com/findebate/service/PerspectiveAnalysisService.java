@@ -1,6 +1,7 @@
 package com.findebate.service;
 
 import com.findebate.common.enums.PerspectiveType;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.model.vo.PerspectiveVO;
 
 import java.util.List;
@@ -15,9 +16,10 @@ public interface PerspectiveAnalysisService {
      *
      * @param taskId      任务主键
      * @param perspective 分析视角
+     * @param options     生成参数
      * @return 视角分析结果
      */
-    PerspectiveVO analyze(Long taskId, PerspectiveType perspective);
+    PerspectiveVO analyze(Long taskId, PerspectiveType perspective, GenerationOptions options);
 
     /**
      * 查询任务已保存的视角结果。

@@ -8,6 +8,7 @@ import com.findebate.common.enums.TaskStatus;
 import com.findebate.common.json.JsonCodec;
 import com.findebate.llm.TaskBudget;
 import com.findebate.mapper.AnalysisTaskMapper;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.model.entity.AnalysisTask;
 import com.findebate.model.vo.DebateVO;
 import com.findebate.model.vo.PerspectiveVO;
@@ -88,7 +89,7 @@ class PipelineOrchestratorTest {
         when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
         //执行编排
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         //研究 4 条 + 阶段 3 条 + 报告 1 条 + 结束 1 条
         verify(emitter, times(9)).send(any(SseEmitter.SseEventBuilder.class));
@@ -130,7 +131,7 @@ class PipelineOrchestratorTest {
         when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
         //执行编排
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         //研究 4 条 + 阶段 4 条 + 辩论开始 1 条 + 报告 1 条 + 结束 1 条
         verify(emitter, times(12)).send(any(SseEmitter.SseEventBuilder.class));
@@ -168,7 +169,7 @@ class PipelineOrchestratorTest {
 
         //执行编排
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         //校验失败后降级
         AnalysisTask saved = analysisTaskMapper.selectById(task.getId());
@@ -191,7 +192,7 @@ class PipelineOrchestratorTest {
                 .thenThrow(new BizException(ErrorCode.BUDGET_EXCEEDED, "综合阶段预算不足"));
 
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         AnalysisTask saved = analysisTaskMapper.selectById(task.getId());
         assertEquals(TaskStatus.COMPLETED, saved.getStatus());
@@ -213,7 +214,7 @@ class PipelineOrchestratorTest {
                 .thenThrow(new BizException(ErrorCode.LLM_CALL_FAILED, "模型调用失败"));
 
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         AnalysisTask saved = analysisTaskMapper.selectById(task.getId());
         assertEquals("SUPERVISOR_FAILED", saved.getDegradeReasons());
@@ -239,7 +240,7 @@ class PipelineOrchestratorTest {
         when(supervisorExecutor.synthesize(any(), any(), any(), any(), any(), any(), any())).thenReturn(SUPERVISOR_RAW);
 
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         AnalysisTask saved = analysisTaskMapper.selectById(task.getId());
         assertTrue(saved.getDegraded());
@@ -294,7 +295,7 @@ class PipelineOrchestratorTest {
         analysisTaskMapper.insert(task);
 
         SseEmitter emitter = mock(SseEmitter.class);
-        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec));
+        pipelineOrchestrator.run(task.getId(), new SseSession(emitter, jsonCodec), GenerationOptions.defaults());
 
         //只推送一条 error 并结束
         verify(emitter, times(1)).send(any(SseEmitter.SseEventBuilder.class));

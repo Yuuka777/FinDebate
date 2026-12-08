@@ -43,11 +43,6 @@ public class PerspectiveExecutor {
      */
     private static final String BRIEF = "请按系统要求完成分析，只输出 JSON。";
 
-    /**
-     * 视角预期输出 Token。
-     */
-    private static final int EXPECTED_OUTPUT_TOKENS = 400;
-
     @Resource
     private CompanyRepository companyRepository;
     @Resource
@@ -80,14 +75,15 @@ public class PerspectiveExecutor {
         //调用前预算预检
         String systemPrompt = promptLoader.perspectivePrompt(perspective, company.getName(), company.getCode(), company.getIndustry());
         int inputTokens = budgetGuard.estimateWithTools(systemPrompt + BRIEF);
-        if (!budgetGuard.allowPerspective(budget, inputTokens, EXPECTED_OUTPUT_TOKENS)) {
+        if (!budgetGuard.allowPerspective(budget, inputTokens,
+                budget.options().researchTokens())) {
             throw new BizException(ErrorCode.BUDGET_EXCEEDED, "视角预算不足，跳过：" + perspective.getDisplayName());
         }
         //准备工具会话与工具集
         PerspectiveToolSession session = new PerspectiveToolSession(perspective);
         FinancialTools tools = new FinancialTools(companyRepository, toolSupport, session);
         //装配模型与 Agent
-        ChatModel model = chatModelFactory.researchModel(budget, perspective);
+        ChatModel model = chatModelFactory.researchModel(budget, perspective, budget.options());
         PerspectiveAgent agent = agentFactory.create(perspective, model, tools,
                 company.getName(), company.getCode(), company.getIndustry());
         //调用模型并计时

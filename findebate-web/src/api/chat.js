@@ -42,7 +42,7 @@ export function getChatMessages(sessionId) {
 /**
  * 发送一轮提问，返回原始响应以便逐帧解析。
  *
- * @param {{sessionId:number, content:string, taskIds:number[]}} payload 请求体
+ * @param {{sessionId:number, content:string, taskIds:number[], thinking?:boolean, level?:string}} payload 请求体
  * @returns {Promise<Response>} fetch 响应
  */
 export function sendChatMessage(payload) {

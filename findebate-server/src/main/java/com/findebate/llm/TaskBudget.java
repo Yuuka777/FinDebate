@@ -1,6 +1,7 @@
 package com.findebate.llm;
 
 import com.findebate.common.enums.Stage;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.properties.BudgetProperties;
 import dev.langchain4j.model.output.TokenUsage;
 
@@ -25,6 +26,11 @@ public class TaskBudget {
     private final BudgetProperties properties;
 
     /**
+     * 本次运行的生成参数。
+     */
+    private final GenerationOptions options;
+
+    /**
      * 全任务累计用量。
      */
     private final AtomicInteger totalUsed = new AtomicInteger();
@@ -40,14 +46,26 @@ public class TaskBudget {
     private final AtomicBoolean exhausted = new AtomicBoolean(false);
 
     /**
-     * 构造任务预算。
+     * 构造任务预算，使用默认生成参数。
      *
      * @param taskId     任务主键
      * @param properties 预算配置
      */
     public TaskBudget(Long taskId, BudgetProperties properties) {
+        this(taskId, properties, GenerationOptions.defaults());
+    }
+
+    /**
+     * 构造任务预算。
+     *
+     * @param taskId     任务主键
+     * @param properties 预算配置
+     * @param options    生成参数
+     */
+    public TaskBudget(Long taskId, BudgetProperties properties, GenerationOptions options) {
         this.taskId = taskId;
         this.properties = properties;
+        this.options = options == null ? GenerationOptions.defaults() : options;
     }
 
     /**
@@ -57,6 +75,25 @@ public class TaskBudget {
      */
     public TaskBudget(BudgetProperties properties) {
         this(null, properties);
+    }
+
+    /**
+     * 获取生成参数。
+     *
+     * @return 生成参数
+     */
+    public GenerationOptions options() {
+        return options;
+    }
+
+    /**
+     * 按生成参数放大配置里的额定值。
+     *
+     * @param base 配置值
+     * @return 实际可用值
+     */
+    public int limit(int base) {
+        return (int) Math.round(base * options.budgetScale());
     }
 
     /**
@@ -114,7 +151,7 @@ public class TaskBudget {
      * @return 剩余 Token，不会小于 0
      */
     public int remaining() {
-        return Math.max(properties.getTotalTokens() - totalUsed.get(), 0);
+        return Math.max(limit(properties.getTotalTokens()) - totalUsed.get(), 0);
     }
 
     /**
@@ -139,6 +176,6 @@ public class TaskBudget {
      * @return 触发熔断的 Token 数
      */
     public int fuseThreshold() {
-        return (int) Math.floor(properties.getTotalTokens() * properties.getFuseRatio());
+        return (int) Math.floor(limit(properties.getTotalTokens()) * properties.getFuseRatio());
     }
 }

@@ -127,8 +127,10 @@ CREATE TABLE IF NOT EXISTS chat_session
 (
     id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
     title         VARCHAR(128)    NOT NULL DEFAULT '新对话' COMMENT '会话标题，取首条提问前 20 字',
-    token_used    INT             NOT NULL DEFAULT 0 COMMENT '会话累计 Token',
+    token_used    INT             NOT NULL DEFAULT 0 COMMENT '会话累计 Token，按增量口径累加',
     message_count INT             NOT NULL DEFAULT 0 COMMENT '消息条数，含用户与助手',
+    summary       TEXT            NULL COMMENT '历史摘要，压缩后写入，最多 800 字',
+    summary_seq   INT             NOT NULL DEFAULT 0 COMMENT '摘要覆盖到的消息序号',
     create_time   DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
     update_time   DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
     PRIMARY KEY (id)
@@ -141,13 +143,31 @@ CREATE TABLE IF NOT EXISTS chat_message
     id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
     session_id     BIGINT UNSIGNED NOT NULL COMMENT '所属会话',
     role           VARCHAR(16)     NOT NULL COMMENT 'user / assistant',
-    content        TEXT            NOT NULL COMMENT '消息正文',
+    seq            INT             NOT NULL DEFAULT 0 COMMENT '会话内序号，由 Redis 入队时分配',
+    content        TEXT            NOT NULL COMMENT '消息正文，用户消息带引用标记行',
     refer_task_ids VARCHAR(255)    NOT NULL DEFAULT '' COMMENT '引用的报告任务 id，逗号分隔',
     token_used     INT             NOT NULL DEFAULT 0 COMMENT '本条的模型用量，用户消息为 0',
     create_time    DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
     PRIMARY KEY (id),
+    UNIQUE KEY uk_session_seq (session_id, seq),
     KEY idx_session (session_id, id)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci COMMENT = '对话消息';
+
+CREATE TABLE IF NOT EXISTS chat_material
+(
+    id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+    session_id  BIGINT UNSIGNED NOT NULL COMMENT '所属会话',
+    task_id     BIGINT UNSIGNED NOT NULL COMMENT '报告任务主键',
+    seq_no      INT             NOT NULL COMMENT '会话内编号，对应报告N',
+    label       VARCHAR(64)     NOT NULL COMMENT '标签，形如 报告1·五粮液',
+    content     MEDIUMTEXT      NOT NULL COMMENT '单份报告材料全文，生成后不再变化',
+    create_time DATETIME(3)     NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_session_task (session_id, task_id),
+    KEY idx_session_seq (session_id, seq_no)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_0900_ai_ci COMMENT = '会话材料快照';
 

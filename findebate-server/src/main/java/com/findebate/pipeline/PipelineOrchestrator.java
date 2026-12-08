@@ -16,6 +16,7 @@ import com.findebate.knowledge.KnowledgeService;
 import com.findebate.llm.TaskBudget;
 import com.findebate.llm.TokenBudgetGuard;
 import com.findebate.mapper.AnalysisTaskMapper;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.model.entity.AnalysisTask;
 import com.findebate.model.sse.DebateArgsEvent;
 import com.findebate.model.sse.DebateStartEvent;
@@ -75,11 +76,6 @@ public class PipelineOrchestrator {
      * 时间格式。
      */
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
-    /**
-     * 辩论双方预期输出 Token。
-     */
-    private static final int DEBATE_EXPECTED_TOKENS = 600;
 
     /**
      * 单次 delta 推送的最小字符数，避免逐 token 刷屏。
@@ -142,8 +138,9 @@ public class PipelineOrchestrator {
      *
      * @param taskId  任务主键
      * @param session SSE 会话
+     * @param options 生成参数
      */
-    public void run(Long taskId, SseSession session) {
+    public void run(Long taskId, SseSession session, GenerationOptions options) {
         long start = System.currentTimeMillis();
         //查任务
         AnalysisTask task = analysisTaskMapper.selectById(taskId);
@@ -171,7 +168,7 @@ public class PipelineOrchestrator {
             return;
         }
         //四个视角共享同一预算
-        TaskBudget budget = new TaskBudget(taskId, budgetProperties);
+        TaskBudget budget = new TaskBudget(taskId, budgetProperties, options);
         Map<PerspectiveType, PerspectiveVO> collected = runResearch(taskId, session, company, budget);
         if (collected.isEmpty()) {
             boolean budgetShort = budget.isExhausted();
@@ -243,8 +240,9 @@ public class PipelineOrchestrator {
         int inputTokens = budgetGuard.estimateInput(focus.focus()
                 + String.join(" ", focus.highView().arguments())
                 + String.join(" ", focus.lowView().arguments()));
-        if (!budgetGuard.allowStage(budget, Stage.DEBATE, budgetProperties.getDebateTotalTokens(),
-                inputTokens, DEBATE_EXPECTED_TOKENS)) {
+        if (!budgetGuard.allowStage(budget, Stage.DEBATE,
+                budget.limit(budgetProperties.getDebateTotalTokens()),
+                inputTokens, budget.options().debateTokens())) {
             log.warn("辩论预算不足，跳过辩论，taskId={}", taskId);
             return null;
         }

@@ -76,7 +76,10 @@ public class ChatPersistenceService {
      */
     public void rebuildMemory(Long sessionId) {
         try {
-            List<ChatMessage> recent = chatMessageMapper.selectRecent(sessionId, 30);
+            //已压缩的部分由摘要承载，只回源摘要之后的消息
+            ChatSession session = chatSessionMapper.selectById(sessionId);
+            int cutoff = session == null || session.getSummarySeq() == null ? 0 : session.getSummarySeq();
+            List<ChatMessage> recent = chatMessageMapper.selectRecentAfterSeq(sessionId, cutoff, 30);
             if (recent.isEmpty()) {
                 return;
             }

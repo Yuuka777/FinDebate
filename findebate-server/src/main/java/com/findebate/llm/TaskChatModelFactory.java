@@ -3,6 +3,7 @@ package com.findebate.llm;
 import com.findebate.common.enums.DebateSide;
 import com.findebate.common.enums.PerspectiveType;
 import com.findebate.common.enums.Stage;
+import com.findebate.model.dto.GenerationOptions;
 import com.findebate.properties.LlmProperties;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatModel;
@@ -12,6 +13,7 @@ import jakarta.annotation.Resource;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -21,21 +23,6 @@ import java.util.Map;
  */
 @Component
 public class TaskChatModelFactory {
-
-    /**
-     * 视角回答的最大输出 Token。
-     */
-    private static final int RESEARCH_MAX_TOKENS = 600;
-
-    /**
-     * 辩论回答的最大输出 Token。
-     */
-    private static final int DEBATE_MAX_TOKENS = 400;
-
-    /**
-     * 综合研判的最大输出 Token。
-     */
-    private static final int SUPERVISOR_MAX_TOKENS = 1600;
 
     /**
      * 视角温度缺省值。
@@ -53,9 +40,14 @@ public class TaskChatModelFactory {
     private static final double DEFAULT_SUPERVISOR_TEMPERATURE = 0.2;
 
     /**
-     * 对话解读的输出上限。
+     * 历史摘要的输出上限。
      */
-    private static final int CHAT_MAX_TOKENS = 700;
+    private static final int CHAT_COMPRESS_MAX_TOKENS = 900;
+
+    /**
+     * 思考开关的透传键。
+     */
+    private static final String ENABLE_THINKING_KEY = "enable_thinking";
 
     /**
      * 对话解读的温度。
@@ -72,53 +64,60 @@ public class TaskChatModelFactory {
      *
      * @param budget      任务预算
      * @param perspective 分析视角
+     * @param options     生成参数
      * @return 模型实例
      */
-    public ChatModel researchModel(TaskBudget budget, PerspectiveType perspective) {
+    public ChatModel researchModel(TaskBudget budget, PerspectiveType perspective, GenerationOptions options) {
         String key = configKey(perspective);
         return build(budget, Stage.RESEARCH, perspective.name(),
-                temperature(key, DEFAULT_RESEARCH_TEMPERATURE), RESEARCH_MAX_TOKENS);
+                temperature(key, DEFAULT_RESEARCH_TEMPERATURE), options.researchTokens(),
+                options.thinking());
     }
 
     /**
      * 创建辩论模型。
      *
-     * @param budget 任务预算
-     * @param side   辩论立场
+     * @param budget  任务预算
+     * @param side    辩论立场
+     * @param options 生成参数
      * @return 模型实例
      */
-    public ChatModel debateModel(TaskBudget budget, DebateSide side) {
+    public ChatModel debateModel(TaskBudget budget, DebateSide side, GenerationOptions options) {
         return build(budget, Stage.DEBATE, side.name(),
-                temperature("debate", DEFAULT_DEBATE_TEMPERATURE), DEBATE_MAX_TOKENS);
+                temperature("debate", DEFAULT_DEBATE_TEMPERATURE), options.debateTokens(),
+                options.thinking());
     }
 
     /**
      * 创建综合研判模型。
      *
-     * @param budget 任务预算
+     * @param budget  任务预算
+     * @param options 生成参数
      * @return 模型实例
      */
-    public ChatModel supervisorModel(TaskBudget budget) {
+    public ChatModel supervisorModel(TaskBudget budget, GenerationOptions options) {
         return build(budget, Stage.SYNTHESIZE, "SUPERVISOR",
-                temperature("supervisor", DEFAULT_SUPERVISOR_TEMPERATURE), SUPERVISOR_MAX_TOKENS);
+                temperature("supervisor", DEFAULT_SUPERVISOR_TEMPERATURE), options.supervisorTokens(),
+                options.thinking());
     }
 
     /**
      * 创建主管流式模型，用量在流结束时由调用方记账。
      *
+     * @param options 生成参数
      * @return 流式模型
      */
-    public StreamingChatModel supervisorStreamModel() {
+    public StreamingChatModel supervisorStreamModel(GenerationOptions options) {
         return OpenAiStreamingChatModel.builder()
                 .baseUrl(llmProperties.getBaseUrl())
                 .apiKey(llmProperties.getApiKey())
                 .modelName(llmProperties.getModelName())
                 .temperature(temperature("supervisor", DEFAULT_SUPERVISOR_TEMPERATURE))
-                .maxTokens(SUPERVISOR_MAX_TOKENS)
+                .maxTokens(options.supervisorTokens())
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters())
+                .customParameters(customParameters(options.thinking()))
                 .build();
     }
 
@@ -137,26 +136,47 @@ public class TaskChatModelFactory {
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters())
+                .customParameters(customParameters(false))
                 .build();
     }
 
     /**
      * 创建对话解读流式模型，温度适中、输出较短。
      *
+     * @param options 生成参数
      * @return 流式模型
      */
-    public StreamingChatModel chatStreamModel() {
+    public StreamingChatModel chatStreamModel(GenerationOptions options) {
         return OpenAiStreamingChatModel.builder()
                 .baseUrl(llmProperties.getBaseUrl())
                 .apiKey(llmProperties.getApiKey())
                 .modelName(llmProperties.getModelName())
                 .temperature(CHAT_TEMPERATURE)
-                .maxTokens(CHAT_MAX_TOKENS)
+                .maxTokens(options.chatTokens())
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters())
+                .customParameters(customParameters(options.thinking()))
+                .build();
+    }
+
+    /**
+     * 创建历史摘要模型，一次性返回，不走流式。
+     *
+     * @return 模型
+     */
+    public ChatModel chatCompressModel() {
+        return OpenAiChatModel.builder()
+                .baseUrl(llmProperties.getBaseUrl())
+                .apiKey(llmProperties.getApiKey())
+                .modelName(llmProperties.getModelName())
+                .temperature(0.2)
+                .maxTokens(CHAT_COMPRESS_MAX_TOKENS)
+                .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
+                .maxRetries(llmProperties.getMaxRetries())
+                .logRequests(llmProperties.isLogRequests())
+                .logResponses(llmProperties.isLogResponses())
+                .customParameters(customParameters(false))
                 .build();
     }
 
@@ -168,9 +188,11 @@ public class TaskChatModelFactory {
      * @param agent       Agent 标识
      * @param temperature 温度
      * @param maxTokens   最大输出 Token
+     * @param thinking    是否开启思考模式
      * @return 模型实例
      */
-    private ChatModel build(TaskBudget budget, Stage stage, String agent, double temperature, int maxTokens) {
+    private ChatModel build(TaskBudget budget, Stage stage, String agent, double temperature, int maxTokens,
+                            boolean thinking) {
         //每次调用都绑定一个新的预算监听器
         TokenUsageListener listener = new TokenUsageListener(budget, stage, agent, llmCallRecorder);
         //按配置创建 OpenAI 兼容模型
@@ -184,19 +206,22 @@ public class TaskChatModelFactory {
                 .maxRetries(llmProperties.getMaxRetries())
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters())
+                .customParameters(customParameters(thinking))
                 .listeners(List.of(listener))
                 .build();
     }
 
     /**
-     * 读取透传参数，未配置时返回空表。
+     * 读取透传参数，并按本次调用覆盖思考开关。
      *
+     * @param thinking 是否开启思考模式
      * @return 额外请求参数
      */
-    private Map<String, Object> customParameters() {
-        Map<String, Object> parameters = llmProperties.getCustomParameters();
-        return parameters == null ? Map.of() : parameters;
+    private Map<String, Object> customParameters(boolean thinking) {
+        Map<String, Object> source = llmProperties.getCustomParameters();
+        Map<String, Object> parameters = source == null ? new HashMap<>() : new HashMap<>(source);
+        parameters.put(ENABLE_THINKING_KEY, thinking);
+        return parameters;
     }
 
     /**

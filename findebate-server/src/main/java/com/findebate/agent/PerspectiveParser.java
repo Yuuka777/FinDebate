@@ -3,7 +3,9 @@ package com.findebate.agent;
 import com.findebate.common.enums.ErrorCode;
 import com.findebate.common.exception.BizException;
 import com.findebate.common.json.JsonCodec;
+import com.findebate.common.json.JsonExtractor;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +16,7 @@ import java.util.List;
 /**
  * 视角输出解析，抽出 JSON 并校验评分与论据长度。
  */
+@Slf4j
 @Component
 public class PerspectiveParser {
 
@@ -70,6 +73,8 @@ public class PerspectiveParser {
         try {
             payload = jsonCodec.parse(json, PerspectivePayload.class);
         } catch (RuntimeException e) {
+            //记录截取到的片段，便于定位模型输出格式问题
+            log.warn("视角 JSON 解析失败，片段={}", StringUtils.abbreviate(json, 400));
             throw new BizException(ErrorCode.JSON_PARSE_FAILED, "视角输出不是合法 JSON");
         }
         //校验必填字段
@@ -105,12 +110,12 @@ public class PerspectiveParser {
         if (StringUtils.isBlank(raw)) {
             throw new BizException(ErrorCode.JSON_PARSE_FAILED, "视角输出为空");
         }
-        int start = raw.indexOf('{');
-        int end = raw.lastIndexOf('}');
-        if (start < 0 || end <= start) {
+        //按括号配对截取，字符串内的括号不参与计数
+        String json = JsonExtractor.extractObject(raw);
+        if (json == null) {
             throw new BizException(ErrorCode.JSON_PARSE_FAILED, "视角输出中没有 JSON 对象");
         }
-        return raw.substring(start, end + 1);
+        return json;
     }
 
     /**

@@ -81,7 +81,7 @@ class ChatServiceTest {
      */
     @Test
     void shouldRejectWhenSessionExhausted() {
-        ChatSession session = session(15000);
+        ChatSession session = session(30000);
         ChatRequest request = new ChatRequest();
         request.setSessionId(session.getId());
         request.setContent("再问一次");
@@ -120,7 +120,7 @@ class ChatServiceTest {
         if (report == null) {
             return;
         }
-        when(chatExecutor.chat(any(), any(), any(), any(), any())).thenReturn("模拟回答");
+        when(chatExecutor.chat(any(), any(), any(), any(), any(), any(), any())).thenReturn("模拟回答");
 
         ChatSession session = session(0);
         ChatRequest first = new ChatRequest();

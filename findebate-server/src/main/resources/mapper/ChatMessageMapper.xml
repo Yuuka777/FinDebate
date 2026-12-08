@@ -12,6 +12,24 @@
         ORDER BY id ASC
     </select>
 
+    <select id="selectRecentAfterSeq" resultType="com.findebate.model.entity.ChatMessage">
+        SELECT *
+        FROM (SELECT id, session_id, role, seq, content, refer_task_ids, token_used, create_time
+              FROM chat_message
+              WHERE session_id = #{sessionId}
+                AND seq &gt; #{afterSeq}
+              ORDER BY seq DESC
+              LIMIT #{limit}) recent
+        ORDER BY seq ASC
+    </select>
+
+    <select id="selectBySession" resultType="com.findebate.model.entity.ChatMessage">
+        SELECT id, session_id, role, seq, content, refer_task_ids, token_used, create_time
+        FROM chat_message
+        WHERE session_id = #{sessionId}
+        ORDER BY seq ASC
+    </select>
+
 
     <select id="selectMaxSeq" resultType="int">
         SELECT COALESCE(MAX(seq), 0) FROM chat_message WHERE session_id = #{sessionId}

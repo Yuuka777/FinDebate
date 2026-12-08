@@ -94,6 +94,28 @@
           <el-button v-if="streaming" @click="stopRun">停止</el-button>
           <el-button :disabled="streaming" :loading="refreshing" @click="loadTask(task.id)">刷新状态</el-button>
           <el-button @click="usageOpen = true">用量</el-button>
+          <el-popover placement="bottom-end" :width="300" trigger="click">
+            <template #reference>
+              <el-button :disabled="streaming">生成设置</el-button>
+            </template>
+            <div class="gen-panel">
+              <div class="gen-row">
+                <span class="gen-label">思考模式</span>
+                <el-switch :model-value="gen.state.thinking" @update:model-value="gen.setThinking" />
+              </div>
+              <div class="gen-row">
+                <span class="gen-label">输出上限</span>
+                <el-radio-group :model-value="gen.state.level" size="small"
+                                @update:model-value="gen.setLevel">
+                  <el-radio-button v-for="item in OUTPUT_LEVELS" :key="item.value" :label="item.value">
+                    {{ item.label }}
+                  </el-radio-button>
+                </el-radio-group>
+              </div>
+              <p class="gen-tip">视角 / 辩论 / 主管：{{ levelHint(gen.state, 'analysis') }}</p>
+              <p class="gen-tip">开启思考会明显增加耗时与 Token 消耗，输出上限自动翻倍；精简档不支持思考。</p>
+            </div>
+          </el-popover>
           <el-button :disabled="!report" @click="goChat">去对话</el-button>
         </div>
       </section>
@@ -212,6 +234,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { listCompanies } from '../api/company'
 import { createTask, getDebate, getReport, getTask, listPerspectives, renameTask as renameTaskApi, runPerspective } from '../api/analysis'
 import { useAnalysisStream } from '../composables/useAnalysisStream'
+import { OUTPUT_LEVELS, levelHint, useGeneration } from '../composables/useGeneration'
 import TaskStatusTag from '../components/TaskStatusTag.vue'
 import PipelineTrack from '../components/PipelineTrack.vue'
 import PendingPanel from '../components/PendingPanel.vue'
@@ -228,6 +251,7 @@ const perspectiveOptions = [
 const route = useRoute()
 const router = useRouter()
 const { streaming, start: startStream, stop: stopStream } = useAnalysisStream()
+const gen = useGeneration('analysis')
 
 const companies = ref([])
 const companiesLoading = ref(false)
@@ -355,7 +379,7 @@ async function startRun() {
   debate.value = null
   report.value = null
   reportText.value = ''
-  await startStream(task.value.id, { onEvent: handleEvent })
+  await startStream(task.value.id, { onEvent: handleEvent, options: gen.state })
 }
 
 async function renameTask() {
@@ -829,5 +853,29 @@ watch(
   .perspective-grid {
     grid-template-columns: 1fr;
   }
+}
+.gen-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gen-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gen-label {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.gen-tip {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-muted);
 }
 </style>
