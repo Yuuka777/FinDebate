@@ -4,9 +4,9 @@ import { reactive, watch } from 'vue'
  * 输出档位，与后端 OutputLevel 一一对应。
  */
 export const OUTPUT_LEVELS = [
-  { value: 'LOW', label: '精简', analysis: [600, 400, 1600], chat: 700 },
-  { value: 'MID', label: '标准', analysis: [900, 600, 2400], chat: 1000 },
-  { value: 'HIGH', label: '充足', analysis: [1200, 800, 3200], chat: 1400 }
+  { value: 'LOW', label: '精简', analysis: [800, 500, 1800], chat: 700 },
+  { value: 'MID', label: '标准', analysis: [1200, 800, 2800], chat: 1000 },
+  { value: 'HIGH', label: '充足', analysis: [2000, 1200, 3600], chat: 1400 }
 ]
 
 /**

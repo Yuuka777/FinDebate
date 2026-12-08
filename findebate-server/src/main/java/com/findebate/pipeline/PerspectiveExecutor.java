@@ -43,6 +43,12 @@ public class PerspectiveExecutor {
      */
     private static final String BRIEF = "请按系统要求完成分析，只输出 JSON。";
 
+    /**
+     * 解析失败后追加的纠正提示。
+     */
+    private static final String RETRY_HINT = "\n上一次输出无法解析，请只输出一个合法的 JSON 对象，"
+            + "字段为 score、claim、arguments、blindSpot。";
+
     @Resource
     private CompanyRepository companyRepository;
     @Resource
@@ -95,8 +101,8 @@ public class PerspectiveExecutor {
             throw new BizException(ErrorCode.LLM_CALL_FAILED, "模型调用失败：" + e.getMessage());
         }
         long elapsedMs = System.currentTimeMillis() - start;
-        //解析输出
-        PerspectivePayload payload = perspectiveParser.parse(raw);
+        //解析输出，模型偶发格式异常时补一次调用
+        PerspectivePayload payload = parseWithRetry(agent, raw, perspective);
         //落库
         save(taskId, perspective, payload, raw, budget.used());
         //记录结果
@@ -105,6 +111,25 @@ public class PerspectiveExecutor {
         //组装出参
         return new PerspectiveVO(perspective.name(), perspective.getDisplayName(), payload.score(),
                 payload.claim(), payload.arguments(), payload.blindSpot(), budget.used(), elapsedMs);
+    }
+
+    /**
+     * 解析模型输出，格式异常时追加一次纠正调用。
+     *
+     * @param agent       视角 Agent
+     * @param raw         首次输出
+     * @param perspective 分析视角
+     * @return 解析后的结果
+     */
+    private PerspectivePayload parseWithRetry(PerspectiveAgent agent, String raw, PerspectiveType perspective) {
+        try {
+            return perspectiveParser.parse(raw);
+        } catch (BizException first) {
+            log.warn("视角输出解析失败，重试一次，perspective={}，reason={}", perspective, first.getMessage());
+        }
+        //补一次调用，提示模型只输出合法结构
+        String retryRaw = agent.analyze(BRIEF + RETRY_HINT);
+        return perspectiveParser.parse(retryRaw);
     }
 
     /**

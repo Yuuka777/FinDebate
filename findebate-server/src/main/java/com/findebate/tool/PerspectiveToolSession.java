@@ -14,9 +14,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class PerspectiveToolSession {
 
     /**
-     * 单视角允许的工具调用次数，覆盖全部工具各调一次。
+     * 单视角允许的工具调用次数，留出多轮取数与复核的余量。
      */
-    private static final int MAX_CALLS = 8;
+    private static final int MAX_CALLS = 20;
 
     /**
      * 所属视角。

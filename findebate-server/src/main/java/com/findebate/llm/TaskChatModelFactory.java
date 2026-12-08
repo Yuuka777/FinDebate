@@ -50,6 +50,33 @@ public class TaskChatModelFactory {
     private static final String ENABLE_THINKING_KEY = "enable_thinking";
 
     /**
+     * 返回格式的透传键。
+     */
+    private static final String RESPONSE_FORMAT_KEY = "response_format";
+
+    /**
+     * 视角输出的结构约束。
+     */
+    private static final Map<String, Object> PERSPECTIVE_FORMAT = schemaFormat("perspective", Map.of(
+            "type", "object",
+            "properties", Map.of(
+                    "score", Map.of("type", "number"),
+                    "claim", Map.of("type", "string"),
+                    "arguments", Map.of("type", "array", "items", Map.of("type", "string")),
+                    "blindSpot", Map.of("type", "string")),
+            "required", List.of("score", "claim", "arguments", "blindSpot"),
+            "additionalProperties", false));
+
+    /**
+     * 辩论输出的结构约束。
+     */
+    private static final Map<String, Object> DEBATE_FORMAT = schemaFormat("debate", Map.of(
+            "type", "object",
+            "properties", Map.of("args", Map.of("type", "array", "items", Map.of("type", "string"))),
+            "required", List.of("args"),
+            "additionalProperties", false));
+
+    /**
      * 对话解读的温度。
      */
     private static final double CHAT_TEMPERATURE = 0.3;
@@ -117,7 +144,7 @@ public class TaskChatModelFactory {
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters(options.thinking()))
+                .customParameters(customParameters(options.thinking(), null))
                 .build();
     }
 
@@ -136,7 +163,7 @@ public class TaskChatModelFactory {
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters(false))
+                .customParameters(customParameters(false, null))
                 .build();
     }
 
@@ -156,7 +183,7 @@ public class TaskChatModelFactory {
                 .timeout(Duration.ofSeconds(llmProperties.getTimeoutSeconds()))
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters(options.thinking()))
+                .customParameters(customParameters(options.thinking(), null))
                 .build();
     }
 
@@ -176,7 +203,7 @@ public class TaskChatModelFactory {
                 .maxRetries(llmProperties.getMaxRetries())
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters(false))
+                .customParameters(customParameters(false, null))
                 .build();
     }
 
@@ -193,6 +220,12 @@ public class TaskChatModelFactory {
      */
     private ChatModel build(TaskBudget budget, Stage stage, String agent, double temperature, int maxTokens,
                             boolean thinking) {
+        //视角与辩论按各自的结构定义约束返回格式
+        Map<String, Object> format = switch (stage) {
+            case RESEARCH -> PERSPECTIVE_FORMAT;
+            case DEBATE -> DEBATE_FORMAT;
+            default -> null;
+        };
         //每次调用都绑定一个新的预算监听器
         TokenUsageListener listener = new TokenUsageListener(budget, stage, agent, llmCallRecorder);
         //按配置创建 OpenAI 兼容模型
@@ -206,22 +239,38 @@ public class TaskChatModelFactory {
                 .maxRetries(llmProperties.getMaxRetries())
                 .logRequests(llmProperties.isLogRequests())
                 .logResponses(llmProperties.isLogResponses())
-                .customParameters(customParameters(thinking))
+                .customParameters(customParameters(thinking, format))
                 .listeners(List.of(listener))
                 .build();
     }
 
     /**
-     * 读取透传参数，并按本次调用覆盖思考开关。
+     * 读取透传参数，并按本次调用覆盖思考开关与返回格式。
      *
      * @param thinking 是否开启思考模式
+     * @param format   返回格式约束，为空时不附加
      * @return 额外请求参数
      */
-    private Map<String, Object> customParameters(boolean thinking) {
+    private Map<String, Object> customParameters(boolean thinking, Map<String, Object> format) {
         Map<String, Object> source = llmProperties.getCustomParameters();
         Map<String, Object> parameters = source == null ? new HashMap<>() : new HashMap<>(source);
         parameters.put(ENABLE_THINKING_KEY, thinking);
+        if (format != null) {
+            parameters.put(RESPONSE_FORMAT_KEY, format);
+        }
         return parameters;
+    }
+
+    /**
+     * 构造结构化输出的返回格式。
+     *
+     * @param name   结构名称
+     * @param schema 字段定义
+     * @return 返回格式
+     */
+    private static Map<String, Object> schemaFormat(String name, Map<String, Object> schema) {
+        return Map.of("type", "json_schema", "json_schema",
+                Map.of("name", name, "strict", true, "schema", schema));
     }
 
     /**

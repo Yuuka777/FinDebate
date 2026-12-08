@@ -5,6 +5,7 @@ import com.findebate.datasource.AnnualFinancial;
 import com.findebate.datasource.CompanyData;
 import com.findebate.datasource.CompanyQuote;
 import com.findebate.datasource.CompanyRepository;
+import com.findebate.pipeline.PriceRangeCalculator;
 import dev.langchain4j.agent.tool.P;
 import dev.langchain4j.agent.tool.Tool;
 import org.apache.commons.lang3.StringUtils;
@@ -33,16 +34,6 @@ public class FinancialTools {
      * 同业对比最多返回家数。
      */
     private static final int MAX_PEERS = 3;
-
-    /**
-     * 目标价允许的最高市盈率。
-     */
-    private static final BigDecimal MAX_PE = new BigDecimal("100");
-
-    /**
-     * 目标价允许的最低市盈率。
-     */
-    private static final BigDecimal MIN_PE = BigDecimal.ONE;
 
     /**
      * 百分比基数。
@@ -342,11 +333,8 @@ public class FinancialTools {
      * @param peHigh 激进档市盈率
      * @return 工具结果 JSON
      */
-    @Tool("按三档市盈率换算目标价，市盈率取值 1 到 100")
-    public String getPriceRangeByPe(@P("股票代码，纯六位数字，例如 600519") String code,
-                                    @P("保守档市盈率") double peLow,
-                                    @P("稳健档市盈率") double peMid,
-                                    @P("激进档市盈率") double peHigh) {
+    @Tool("按服务端固定三档市盈率换算目标价")
+    public String getPriceRangeByPe(@P("股票代码，纯六位数字，例如 600519") String code) {
         //申请调用额度
         if (!session.tryAcquire()) {
             return toolSupport.renderLimitReached();
@@ -356,13 +344,10 @@ public class FinancialTools {
         if (company == null) {
             return failure("目标价", "未收录代码：" + code);
         }
-        //校验市盈率区间
-        BigDecimal low = BigDecimal.valueOf(peLow);
-        BigDecimal mid = BigDecimal.valueOf(peMid);
-        BigDecimal high = BigDecimal.valueOf(peHigh);
-        if (!validPe(low) || !validPe(mid) || !validPe(high) || low.compareTo(mid) > 0 || mid.compareTo(high) > 0) {
-            return failure("目标价", "市盈率需在 1 到 100 之间且按低到高排列");
-        }
+        //使用服务端固定的市盈率档位，与主管报告保持同一口径
+        BigDecimal low = PriceRangeCalculator.conservativePe();
+        BigDecimal mid = PriceRangeCalculator.balancedPe();
+        BigDecimal high = PriceRangeCalculator.aggressivePe();
         //取最近一年每股收益
         BigDecimal eps = company.getAnnual().getLast().getEps();
         if (!BigDecimalMath.isPositive(eps)) {
@@ -374,7 +359,7 @@ public class FinancialTools {
                 value("稳健价", priceByPe(eps, mid), UNIT_YUAN),
                 value("激进价", priceByPe(eps, high), UNIT_YUAN));
         //附注计算依据
-        String note = "EPS " + BigDecimalMath.scale2(eps) + " × PE " + low + "/" + mid + "/" + high;
+        String note = "EPS " + BigDecimalMath.scale2(eps) + " × PE " + low + "/" + mid + "/" + high + "（服务端固定）";
         return finish("目标价", source(code, "price"), values, note);
     }
 
@@ -684,16 +669,6 @@ public class FinancialTools {
             case METRIC_PE, METRIC_PB -> UNIT_TIMES;
             default -> UNIT_PERCENT;
         };
-    }
-
-    /**
-     * 判断市盈率是否在允许区间内。
-     *
-     * @param pe 市盈率
-     * @return 在区间内时为 true
-     */
-    private boolean validPe(BigDecimal pe) {
-        return pe.compareTo(MIN_PE) >= 0 && pe.compareTo(MAX_PE) <= 0;
     }
 
     /**

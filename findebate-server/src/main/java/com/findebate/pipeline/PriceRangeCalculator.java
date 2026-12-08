@@ -46,6 +46,33 @@ public class PriceRangeCalculator {
     private static final String BASIS_TEMPLATE = "%dA EPS %s × PE 21.2/24.8/30.0";
 
     /**
+     * 获取保守档市盈率。
+     *
+     * @return 市盈率
+     */
+    public static BigDecimal conservativePe() {
+        return CONSERVATIVE_PE;
+    }
+
+    /**
+     * 获取稳健档市盈率。
+     *
+     * @return 市盈率
+     */
+    public static BigDecimal balancedPe() {
+        return BALANCED_PE;
+    }
+
+    /**
+     * 获取激进档市盈率。
+     *
+     * @return 市盈率
+     */
+    public static BigDecimal aggressivePe() {
+        return AGGRESSIVE_PE;
+    }
+
+    /**
      * 按最近年度 EPS 与固定市盈率档位计算价格区间。
      *
      * @param company 公司数据

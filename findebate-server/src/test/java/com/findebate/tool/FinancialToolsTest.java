@@ -65,16 +65,15 @@ class FinancialToolsTest {
     }
 
     /**
-     * 验证目标价换算与参数校验。
+     * 验证目标价按服务端固定倍数换算。
      */
     @Test
     void shouldComputePriceRange() {
         FinancialTools tools = tools();
-        String json = tools.getPriceRangeByPe(MAOTAI, 21.2, 24.8, 30.0);
+        String json = tools.getPriceRangeByPe(MAOTAI);
         assertTrue(json.contains("1455.17"), json);
         assertTrue(json.contains("1702.27"), json);
-        String invalid = tools.getPriceRangeByPe(MAOTAI, 0, 20, 30);
-        assertTrue(invalid.contains("市盈率需在"), invalid);
+        assertTrue(json.contains("服务端固定"), json);
     }
 
     /**
@@ -93,10 +92,10 @@ class FinancialToolsTest {
     void shouldRejectCallBeyondLimit() {
         FinancialTools tools = tools();
         //用满全部配额
-        for (int index = 0; index < 8; index++) {
+        for (int index = 0; index < 20; index++) {
             tools.getValuation(MAOTAI);
         }
-        //第 9 次被拒绝
+        //第 21 次被拒绝
         String exceeded = tools.getValuation(MAOTAI);
         assertTrue(exceeded.contains("TOOL_LIMIT_REACHED"), exceeded);
     }

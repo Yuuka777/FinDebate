@@ -79,18 +79,18 @@ findebate:
     timeout-seconds: 60
     max-retries: 2
     temperature:
-      business: 0.3
+      business: 0.6
       valuation: 0.1
-      risk: 0.3
-      long-term: 0.3
-      debate: 0.4
+      risk: 0.7
+      long-term: 0.6
+      debate: 0.7
       supervisor: 0.2
     # 透传给接口的额外参数，该模型默认开启思考模式，会吃满输出额度
     custom-parameters:
       enable_thinking: false
   budget:
     # 单任务 Token 硬上限
-    total-tokens: 30000
+    total-tokens: 200000
     # 达到该比例后停止新的模型调用
     fuse-ratio: 0.85
     # 字符数换算 Token 的估算系数，仅用于调用前预检
@@ -100,16 +100,16 @@ findebate:
     # 单视角池的可用比例
     perspective-reserve-ratio: 0.90
     # 研究阶段池，四个视角共用
-    research-total-tokens: 18000
+    research-total-tokens: 100000
     # 单视角上限，按实测 3600-5700 取值
-    research-per-perspective: 4500
-    debate-total-tokens: 6000
-    debate-per-side: 2500
-    synthesize-total-tokens: 6000
-    synthesize-compressed-tokens: 3500
-    compress-trigger-used: 21000
+    research-per-perspective: 25000
+    debate-total-tokens: 20000
+    debate-per-side: 8000
+    synthesize-total-tokens: 30000
+    synthesize-compressed-tokens: 12000
+    compress-trigger-used: 140000
     max-repair-times: 2
-    tool-result-max-chars: 400
+    tool-result-max-chars: 1600
   validate:
     # 报告数值与工具结果的相对误差容限
     numeric-tolerance: 0.02

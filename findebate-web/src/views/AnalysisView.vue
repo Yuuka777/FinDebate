@@ -70,7 +70,7 @@
           </div>
           <div class="meta">
             <span class="hint">Token</span>
-            <span class="mono">{{ task.tokenUsed ?? 0 }} / 30000</span>
+            <span class="mono">{{ task.tokenUsed ?? 0 }} / 200000</span>
           </div>
           <div class="meta">
             <span class="hint">结论</span>
